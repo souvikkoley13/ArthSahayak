@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Lexend, 'Segoe UI', system-ui, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34452f"/><stop offset="1" stop-color="#202a1f"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="90" y="110" width="560" height="410" rx="40" fill="#f7f8f3"/>
+  <circle cx="140" cy="166" r="12" fill="#ef5b4b"/><text x="166" y="177" font-size="34" font-weight="500" fill="#6b7062">Unknown sender</text>
+  <rect x="124" y="214" width="470" height="76" rx="18" fill="#f6b8ad"/>
+  <text x="146" y="269" font-size="52" font-weight="700" fill="#23261f">Earn ₹2,500/day</text>
+  <text x="124" y="352" font-size="46" font-weight="500" fill="#3a3f33">no interview needed</text>
+  <rect x="124" y="388" width="400" height="76" rx="18" fill="#f6b8ad"/>
+  <text x="146" y="443" font-size="52" font-weight="700" fill="#23261f">Pay ₹499 fee</text>
+  <path d="M684 300h74m-28-30 30 30-30 30" fill="none" stroke="#9fd37a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="790" y="120" width="330" height="250" rx="38" fill="#e8f1df"/>
+  <text x="820" y="178" font-size="30" font-weight="600" letter-spacing="3" fill="#3f6b3c">TRY INSTEAD</text>
+  <text x="820" y="244" font-size="50" font-weight="700" fill="#23261f">Poster gig</text>
+  <text x="820" y="322" font-size="62" font-weight="700" fill="#2c6a38">Rs 1,500</text>
+</svg>
