@@ -37,14 +37,13 @@ export default function ScoreDial({ score, band }: Props) {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setShown(target);
-      return;
-    }
+    // With reduced motion the duration collapses to zero, so the first frame
+    // lands directly on the target instead of animating towards it.
+    const duration = reduce ? 0 : DURATION_MS;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / DURATION_MS);
+      const t = duration === 0 ? 1 : Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
       setShown(target * eased);
       if (t < 1) raf = requestAnimationFrame(tick);
