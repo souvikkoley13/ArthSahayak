@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import Nav from "@/components/Nav";
+import Ambient from "@/components/Ambient";
+import Dock from "@/components/Dock";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f6f8",
+  themeColor: "#383b34",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,12 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main" className="mx-auto w-full max-w-4xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
+        <Ambient />
+        <Dock />
+        <main id="main" className="page-fit relative z-10 mx-auto w-full max-w-5xl px-5 sm:px-8">
           {children}
         </main>
       </body>
