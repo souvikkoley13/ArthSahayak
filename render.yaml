@@ -1,0 +1,30 @@
+# Render Blueprint (owner: P2). Render > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: arthsahayak-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8   # full x.y.z; if Render rejects it, use a version from render.com/docs/python-version
+      - key: GEMINI_API_KEY
+        sync: false          # you paste the value in the dashboard; never in git
+      - key: LLM_MODEL
+        value: gemini-3.6-flash
+      - key: LLM_EFFORT
+        value: low
+      - key: LLM_TIMEOUT_S
+        value: "10"
+      - key: USE_MOCK
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false          # e.g. https://arthsahayak.vercel.app,http://localhost:3000
+      - key: CORS_ORIGIN_REGEX
+        sync: false          # e.g. https://arthsahayak-.*\.vercel\.app
+      - key: WHOIS_LIVE
+        value: "true"
