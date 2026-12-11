@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+# node
+node_modules/
+.next/
+# eval outputs: per-message results are regenerated; the metrics_*.json summaries ARE committed
+backend/data/eval/results_*.json
+backend/data/eval/failures_*.csv
+# typescript build cache
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
