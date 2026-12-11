@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static third-party hero (MIT) served as-is; not our source to lint.
+    "public/**",
   ]),
 ]);
 
