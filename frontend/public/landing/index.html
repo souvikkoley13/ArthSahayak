@@ -19,7 +19,7 @@
 <link rel="preload" href="/landing/inner-green-assets/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/landing/inner-green-assets/card-how.svg" as="image">
 <link rel="preload" href="/landing/inner-green-assets/card-story.svg" as="image">
-<link rel="preload" href="/landing/inner-green-assets/three.min.js" as="script">
+<link rel="preload" href="/landing/inner-green-assets/three.min.js" as="script" media="(min-width:901px)">
 <script>document.documentElement.className += " js";</script>
 <style>
   @font-face{
@@ -682,6 +682,8 @@
         linear-gradient(180deg, rgba(238,243,231,0) 62%, rgba(238,243,231,.05) 100%);
     }
     .guides i:nth-child(3){ display:none; }
+    /* the recorded scene covers only the moss band of the frame */
+    #scene{ inset:auto; left:0; top:calc(502.613 * var(--u)); width:100%; height:auto; aspect-ratio:750 / 804; }
     /* one column scrolls: keep every card a flat, crisp layer (no perspective tilt) */
     .par, .portal-media{ transform:none !important; will-change:auto !important; }
     .guides i:nth-child(1){ left:calc(253 * var(--u)) !important; }
@@ -908,7 +910,7 @@
   </div>
 </main>
 
-<script src="/landing/inner-green-assets/three.min.js"></script>
+<script>if(!matchMedia("(max-width:900px)").matches)document.write('<script src="/landing/inner-green-assets/three.min.js"><\/script>');</script>
 <script>
 (function () {
   'use strict';
@@ -2219,7 +2221,118 @@ window.__seek   = v => { clock = v; drawn = null; };
   /* pointer in NDC, read by the moss shaders through a plane raycast */
   var ndc = { x: 10, y: 10 };
 
-  if (!window.THREE) { ready(); return; }
+
+  /* ================================================================== *
+   * phone scene: the same 3D scene, recorded once and played back.
+   * The recording is two stacked halves (premultiplied colour on top, alpha
+   * below) so it can sit transparently between the card and its buttons on
+   * every browser. A 4-line shader joins them. An intro plays once, then a
+   * seamless loop keeps the grass swaying and the butterflies flying.
+   * ================================================================== */
+  function startVideoScene() {
+    var cv = canvas;
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    cv.width = 600; cv.height = 644;               /* one half of the stacked frame */
+
+    var ua = navigator.userAgent;
+    var apple = /iPad|iPhone|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua));
+    var probe = document.createElement('video');
+    var vp9 = !!probe.canPlayType('video/webm; codecs="vp9"');
+    var q = /[?&]codec=(mp4|webm)/.exec(location.search);
+    var ext = q ? q[1] : (!apple && vp9 ? 'webm' : 'mp4');
+
+    function mk(name, loop) {
+      var v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = loop;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+      v.preload = 'auto';
+      v.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';
+      v.src = '/landing/video/hero-' + name + '.' + ext;
+      document.body.appendChild(v);
+      return v;
+    }
+    var intro = mk('intro', false), loop = mk('loop', true);
+
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER,
+      'attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER,
+      'precision mediump float; uniform sampler2D t; varying vec2 v;' +
+      'void main(){ vec3 c = texture2D(t, vec2(v.x, v.y*.5)).rgb; float a = texture2D(t, vec2(v.x, .5+v.y*.5)).r;' +
+      'gl_FragColor = vec4(min(c, vec3(a)), a); }'));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, cv.width, cv.height);
+
+    var cur = intro, lastT = -1;
+    function draw(v) {
+      if (v.readyState < 2) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    /* one upload per decoded frame where the browser can say so */
+    var rvfc = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+    var pumping = null;
+    function pump() {
+      var v = cur;
+      if (rvfc) {
+        pumping = v;
+        v.requestVideoFrameCallback(function again() {
+          if (pumping !== v) return;
+          draw(v);
+          v.requestVideoFrameCallback(again);
+        });
+      } else {
+        (function tickv() {
+          requestAnimationFrame(tickv);
+          if (cur.currentTime !== lastT && !cur.paused) { lastT = cur.currentTime; draw(cur); }
+        })();
+      }
+    }
+
+    /* a still of the grown scene: reduced motion, or autoplay refused */
+    var stilled = false;
+    function still() {
+      if (stilled) return; stilled = true;
+      cur = loop; pumping = null;
+      function show() { loop.pause(); draw(loop); }
+      if (loop.readyState >= 2) { loop.currentTime = 0.001; loop.addEventListener('seeked', show, { once: true }); }
+      else loop.addEventListener('loadeddata', function () { loop.currentTime = 0.001; loop.addEventListener('seeked', show, { once: true }); }, { once: true });
+    }
+
+    if (REDUCED) { still(); return; }
+
+    function play(v) {
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(still);
+    }
+    intro.addEventListener('ended', function () {
+      cur = loop; lastT = -1;
+      play(loop); pump();
+    });
+    intro.addEventListener('canplay', function onCan() {
+      intro.removeEventListener('canplay', onCan);
+      play(intro); pump();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (stilled) return;
+      if (document.hidden) cur.pause(); else play(cur);
+    });
+    intro.load(); loop.load();
+  }
+
+  if (!window.THREE) { if (NARROW.matches) startVideoScene(); ready(); return; }
 
   /* ================================================================== *
    * deterministic noise — the same meadow grows on every reload
@@ -3751,6 +3864,7 @@ window.__seek   = v => { clock = v; drawn = null; };
      the dock calls this, and it reuses the cursor emitter's pool */
   var burstNdc = { x: 0, y: 0 }, burstAtV = new THREE.Vector3();
   function burstAt(clientX, clientY) {
+    if (!window.THREE || !renderer) return;
     if (!spray || !camera || REDUCED) return;
     var r = hero.getBoundingClientRect();
     burstNdc.x =  ((clientX - r.left) / r.width) * 2 - 1;
