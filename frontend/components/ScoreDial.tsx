@@ -85,7 +85,7 @@ export default function ScoreDial({ score, band }: Props) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center pt-1">
-          <span className="text-4xl font-bold tracking-tight tabular-nums text-ink">
+          <span className="text-4xl font-medium tracking-tight tabular-nums text-ink">
             {Math.round(shown)}
           </span>
           <span className="text-xs font-medium text-mute">out of 100</span>

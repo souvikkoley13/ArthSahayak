@@ -44,7 +44,7 @@ export default function LoadingSteps({ image = false }: Props) {
   return (
     <div
       aria-live="polite"
-      className="rounded-3xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+      className="rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
     >
       <div className="mb-4 flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-ink">Checking now, this takes a few seconds</p>
@@ -60,7 +60,7 @@ export default function LoadingSteps({ image = false }: Props) {
             <li
               key={label}
               aria-current={current ? "step" : undefined}
-              className={`flex min-h-11 items-center gap-3 rounded-2xl border px-3.5 py-2 text-sm transition ${
+              className={`flex min-h-11 items-center gap-3 rounded-[24px] border px-3.5 py-2 text-sm transition ${
                 done
                   ? "border-emerald-200 bg-emerald-50/60 text-safe"
                   : current

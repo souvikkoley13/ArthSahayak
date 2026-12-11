@@ -37,7 +37,7 @@ export default function FlagList({ text, flags }: Props) {
           Number.isInteger(f.start) && Number.isInteger(f.end) && f.start >= 0 && f.end > f.start && f.end <= text.length;
         const quoted = valid ? text.slice(f.start, f.end) : "";
         return (
-          <li key={`${f.type}-${f.start}-${i}`} className="rounded-2xl border border-line bg-soft p-3.5">
+          <li key={`${f.type}-${f.start}-${i}`} className="rounded-[24px] border border-line bg-soft p-3.5">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold tabular-nums text-white">
                 {i + 1}

@@ -59,7 +59,7 @@ export default function UploadBox({ onChange, disabled = false }: Props) {
       />
 
       {preview ? (
-        <div className="flex items-center gap-3 rounded-2xl border border-line bg-soft p-2 pr-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-2 pr-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={preview}
@@ -69,7 +69,7 @@ export default function UploadBox({ onChange, disabled = false }: Props) {
             className="size-11 shrink-0 rounded-xl border border-line object-cover"
           />
           <div className="min-w-0 max-w-44">
-            <p className="truncate text-xs font-semibold text-ink">{fileName || "Screenshot"}</p>
+            <p className="truncate text-xs font-semibold text-onbg">{fileName || "Screenshot"}</p>
             <button
               type="button"
               onClick={remove}
@@ -97,11 +97,11 @@ export default function UploadBox({ onChange, disabled = false }: Props) {
           disabled={disabled || busy}
           className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition disabled:opacity-60 ${
             dragging
-              ? "border-ink bg-slate-100 text-ink"
-              : "border-line bg-soft text-ink hover:bg-slate-100"
+              ? "border-white/60 bg-white/15 text-onbg"
+              : "border-white/15 bg-white/[0.07] text-onbg hover:bg-white/15"
           }`}
         >
-          <svg viewBox="0 0 20 20" fill="none" className="size-4 shrink-0 text-mute" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" className="size-4 shrink-0 text-onbg-soft" aria-hidden="true">
             <path
               d="M15.5 9.8L9.6 15.7C8.2 17.1 5.9 17.1 4.5 15.7C3.1 14.3 3.1 12 4.5 10.6L10.8 4.3C11.7 3.4 13.2 3.4 14.1 4.3C15 5.2 15 6.7 14.1 7.6L8.2 13.5C7.8 13.9 7.1 13.9 6.7 13.5C6.3 13.1 6.3 12.4 6.7 12L12.1 6.6"
               stroke="currentColor"

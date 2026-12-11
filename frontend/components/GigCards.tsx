@@ -12,10 +12,10 @@ export default function GigCards({ alternatives }: { alternatives: Alternative[]
   return (
     <section aria-labelledby="gigs-heading">
       <div className="mb-3">
-        <h2 id="gigs-heading" className="text-lg font-bold tracking-tight text-ink">
+        <h2 id="gigs-heading" className="text-xl font-normal tracking-tight text-onbg">
           Safer ways to earn
         </h2>
-        <p className="mt-0.5 text-sm text-mute">Real options that never ask you to pay first.</p>
+        <p className="mt-0.5 text-sm text-onbg-soft">Real options that never ask you to pay first.</p>
       </div>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {alternatives.map((alt) => {
@@ -41,12 +41,12 @@ export default function GigCards({ alternatives }: { alternatives: Alternative[]
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block h-full min-h-12 rounded-2xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-ink/40"
+                  className="block h-full min-h-12 rounded-[24px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-ink/40"
                 >
                   {body}
                 </a>
               ) : (
-                <div className="h-full rounded-2xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <div className="h-full rounded-[24px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                   {body}
                 </div>
               )}

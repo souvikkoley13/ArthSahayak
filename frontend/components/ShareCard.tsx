@@ -37,7 +37,7 @@ export default function ShareCard({ score, band }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-paper p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:px-5">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-line bg-paper p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:px-5">
       <div>
         <p className="text-sm font-semibold text-ink">Warn a friend</p>
         <p className="text-xs text-mute">Shares only the score and link—never your message.</p>
