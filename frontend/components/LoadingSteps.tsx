@@ -10,10 +10,10 @@ const TEXT_STEPS = [
 ];
 
 const IMAGE_STEPS = [
-  "Extracting text (EasyOCR)",
-  "Translating to English",
-  "Running ML model",
-  "Final prediction",
+  "Reading the screenshot",
+  "Checking links and domain age",
+  "Looking for scam patterns",
+  "Scoring",
 ];
 
 interface Props {
