@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Before you buy" };
 
 export default function BuyPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-mute">Loading…</p>}>
+    <Suspense fallback={<p className="text-sm text-onbg-soft">Loading…</p>}>
       <BuyClient />
     </Suspense>
   );

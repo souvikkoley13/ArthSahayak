@@ -17,7 +17,7 @@ interface Props {
 export default function PickCards({ picks, originalPrice }: Props) {
   if (picks.length === 0) {
     return (
-      <p className="rounded-2xl border border-line bg-paper p-5 text-base text-mute shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <p className="rounded-[24px] border border-line bg-paper p-5 text-base text-mute shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         We couldn&apos;t find cheaper picks for this one. Try a more specific product name.
       </p>
     );
@@ -31,11 +31,11 @@ export default function PickCards({ picks, originalPrice }: Props) {
         return (
           <li
             key={`${p.name}-${p.url}`}
-            className="flex flex-col rounded-2xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+            className="flex flex-col rounded-[24px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
           >
             <h3 className="text-base font-semibold tracking-tight text-ink">{p.name}</h3>
             <div className="mt-2 flex flex-wrap items-baseline gap-2">
-              <p className="text-2xl font-bold tracking-tight tabular-nums text-ink">
+              <p className="text-2xl font-medium tracking-tight tabular-nums text-ink">
                 {rupees(p.price)}
               </p>
               {saves > 0 && (

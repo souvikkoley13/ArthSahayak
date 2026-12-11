@@ -125,16 +125,20 @@ export default function CheckClient() {
   const busy = loading;
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Scam check</h1>
-        <p className="mt-1 text-base text-mute">
-          Paste a job offer, DM or SMS, or attach a screenshot of it.
+    <div className="fit-stack">
+      <header className="rise max-w-2xl">
+        <h1 className="display display-fit text-onbg">
+          Paste it.
+          <br />
+          We&apos;ll check it.
+        </h1>
+        <p className="fit-lede max-w-xl leading-relaxed text-onbg-soft">
+          A job offer, a DM, an SMS or a screenshot. You get a score, the exact red flags, and something safer to do instead.
         </p>
       </header>
 
       <form
-        className="rounded-3xl border border-line bg-paper p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition focus-within:border-ink/40 focus-within:ring-2 focus-within:ring-ink/10 sm:p-4"
+        className="plate wipe p-4 transition focus-within:border-white/30 sm:p-6" style={{ ["--d" as string]: "80ms" }}
         onSubmit={(e) => {
           e.preventDefault();
           void run({ text, image, lang });
@@ -151,7 +155,7 @@ export default function CheckClient() {
           maxLength={5000}
           disabled={busy}
           placeholder="Paste the job offer, WhatsApp message, or SMS here…"
-          className="min-h-36 w-full resize-y border-0 bg-transparent p-2 text-base leading-relaxed text-ink placeholder:text-mute focus:outline-none disabled:opacity-60"
+          className="min-h-36 w-full resize-y border-0 bg-transparent p-2 text-base leading-relaxed text-onbg placeholder:text-white/55 focus:outline-none disabled:opacity-60"
         />
 
         <div className="mt-1 flex flex-wrap items-center gap-2 px-1">
@@ -162,7 +166,7 @@ export default function CheckClient() {
               setText(PRIYA.scam);
               setImage(null);
             }}
-            className="inline-flex min-h-11 items-center rounded-full border border-line bg-soft px-3.5 text-xs font-semibold text-ink transition hover:bg-slate-100 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.07] px-3.5 text-xs font-medium text-onbg transition hover:bg-white/15 disabled:opacity-60"
           >
             Use Priya&apos;s scam message
           </button>
@@ -173,13 +177,13 @@ export default function CheckClient() {
               setText(PRIYA.real);
               setImage(null);
             }}
-            className="inline-flex min-h-11 items-center rounded-full border border-line bg-soft px-3.5 text-xs font-semibold text-ink transition hover:bg-slate-100 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.07] px-3.5 text-xs font-medium text-onbg transition hover:bg-white/15 disabled:opacity-60"
           >
             Use a genuine offer
           </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line/80 pt-3">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <UploadBox onChange={setImage} disabled={busy} />
             <LangToggle value={lang} onChange={setLang} />
@@ -188,7 +192,9 @@ export default function CheckClient() {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.12)] transition hover:bg-slate-800 disabled:opacity-60 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rim-button rounded-full bg-paper px-6 text-sm font-semibold text-ink shadow-[0_10px_30px_rgba(10,14,8,0.35)] transition hover:bg-white disabled:opacity-60 sm:w-auto"
+            data-spec
+            suppressHydrationWarning
           >
             <span>{busy ? "Checking…" : "Check for scam"}</span>
             {!busy && (
@@ -209,19 +215,19 @@ export default function CheckClient() {
       {error && (
         <p
           role="alert"
-          className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-base font-medium text-scam"
+          className="rounded-[24px] border border-rose-200 bg-rose-50 p-4 text-base font-medium text-scam"
         >
           {error}
         </p>
       )}
 
-      <div aria-live="polite" className="space-y-5">
+      <div aria-live="polite" className="stagger space-y-6">
         {loading && <LoadingSteps image={usedImage} />}
 
         {result && !loading && (
           <>
             {result.mode === "rules_only" && (
-              <p className="rounded-2xl border border-line bg-paper p-3.5 text-sm text-mute shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <p className="rounded-[24px] border border-line bg-paper p-3.5 text-sm text-mute shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                 Our AI check was unavailable, so this result uses pattern rules only. Treat it as a first
                 pass and verify independently.
               </p>
@@ -230,12 +236,12 @@ export default function CheckClient() {
             <section aria-label="Result" className="space-y-4">
               {/* Top Bento Row */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="flex items-center justify-center rounded-3xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-5">
+                <div className="flex items-center justify-center rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-5">
                   <ScoreDial score={result.score} band={result.band} />
                 </div>
 
                 <div
-                  className={`flex flex-col justify-between gap-5 rounded-3xl border p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-7 ${MESH_CLASS[result.band]}`}
+                  className={`flex flex-col justify-between gap-5 rounded-[34px] border p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-7 ${MESH_CLASS[result.band]}`}
                 >
                   <div>
                     <span className="inline-flex items-center rounded-full border border-line/80 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-mute">
@@ -244,7 +250,7 @@ export default function CheckClient() {
                     <p className="mt-2.5 text-base leading-relaxed text-ink">{result.explanation}</p>
                   </div>
 
-                  <div className="space-y-2.5 rounded-2xl border border-line/70 bg-white/75 p-3.5">
+                  <div className="space-y-2.5 rounded-[24px] border border-line/70 bg-white/75 p-3.5">
                     <p className="text-xs font-semibold uppercase tracking-wide text-mute">
                       Signal breakdown
                     </p>
@@ -259,13 +265,13 @@ export default function CheckClient() {
               </div>
 
               {/* Middle Card: Highlighted Message */}
-              <div className="rounded-3xl border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                 <h2 className="mb-3 text-sm font-semibold text-mute">Message breakdown</h2>
-                <div className="rounded-2xl border border-line/80 bg-soft p-4">
+                <div className="rounded-[24px] border border-line/80 bg-soft p-4">
                   <HighlightedText text={result.text} flags={result.flags} />
                 </div>
 
-                <details className="mt-4 rounded-2xl border border-line bg-paper">
+                <details className="mt-4 rounded-[24px] border border-line bg-paper">
                   <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 text-sm font-semibold text-ink">
                     <span>Why this score</span>
                     <span className="rounded-full border border-line bg-soft px-2.5 py-0.5 text-xs font-semibold tabular-nums text-mute">
@@ -276,7 +282,7 @@ export default function CheckClient() {
                     <FlagList text={result.text} flags={result.flags} />
 
                     {result.domains.length > 0 && (
-                      <div className="rounded-2xl border border-line bg-soft p-3.5">
+                      <div className="rounded-[24px] border border-line bg-soft p-3.5">
                         <h3 className="text-xs font-semibold uppercase tracking-wide text-mute">
                           Domains found
                         </h3>
@@ -303,7 +309,7 @@ export default function CheckClient() {
               <div>
                 <Link
                   href="/buy?demo=priya"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-white transition hover:bg-slate-800 sm:w-auto"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-paper px-6 text-base font-semibold text-ink transition hover:bg-white sm:w-auto"
                 >
                   Next: Priya wants to buy earbuds →
                 </Link>

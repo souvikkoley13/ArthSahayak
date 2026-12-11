@@ -68,7 +68,7 @@ export default function HomePage() {
           <span className="size-1.5 rounded-full bg-safe" aria-hidden="true" />
           Built for students · Free &amp; private
         </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
+        <h1 className="mt-4 text-3xl font-medium tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
           Don&apos;t pay to get a job. Check first.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
@@ -77,7 +77,7 @@ export default function HomePage() {
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/check?demo=priya"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-white transition hover:bg-ink/85"
           >
             Try the demo student
           </Link>
@@ -95,7 +95,7 @@ export default function HomePage() {
         className="mesh-caution rounded-3xl border border-amber-200/80 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="priya-heading" className="text-lg font-bold tracking-tight text-ink">
+          <h2 id="priya-heading" className="text-lg font-medium tracking-tight text-ink">
             Meet {PRIYA.name}
           </h2>
           <span className="inline-flex items-center rounded-full border border-amber-200 bg-white/80 px-3 py-0.5 text-xs font-semibold text-caution">
