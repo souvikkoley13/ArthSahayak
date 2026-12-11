@@ -1,0 +1,10 @@
+{
+  "earbuds": ["Check the 'Renewed' section for the same model with warranty", "Wait for the next big sale; audio often drops 30 to 50 percent"],
+  "phone": ["Certified refurbished phones come with warranty", "Exchange your old phone for an instant discount"],
+  "laptop": ["Ask about education pricing with your college ID", "GitHub Student Developer Pack gives free dev tools with a college email"],
+  "watch": ["A basic band tracks steps and sleep for a third of the price"],
+  "shoes": ["End-of-season sales usually cut prices sharply"],
+  "speaker": ["Compact speakers are enough for a hostel room"],
+  "books": ["Check your college library and senior batches first"],
+  "_default": ["Wait 48 hours before buying; most impulse buys don't survive it", "Compare with a refurbished or older model"]
+}
