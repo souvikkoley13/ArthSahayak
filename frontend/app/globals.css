@@ -1,31 +1,51 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Same look as the landing page: olive ground, pale paper cards, moss accents, Lexend. */
 @theme {
-  --color-ink: #0f172a;
-  --color-mute: #64748b;
-  --color-line: #e2e8f0;
-  --color-paper: #ffffff;
-  --color-soft: #f5f6f8;
-  --color-brand: #1d4ed8;
-  --color-safe: #15803d;
-  --color-caution: #b45309;
-  --color-scam: #b91c1c;
+  --color-ink: #23261f;
+  --color-mute: #6a6f61;
+  --color-line: #d4d8ca;
+  --color-paper: #f2f3ef;
+  --color-soft: #e8ebe1;
+  --color-brand: #5d8f3e;
+  --color-safe: #2f6b3a;
+  --color-caution: #98660f;
+  --color-scam: #b5392b;
+  --color-ground: #383b34;
+  --color-onbg: #f1f3ec;
+  --color-onbg-soft: rgba(241, 243, 236, 0.68);
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
+  background: var(--color-ground);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-soft);
+  background:
+    radial-gradient(64% 52% at 27% 100%, rgba(232, 238, 222, 0.09) 0%, rgba(232, 238, 222, 0) 72%),
+    radial-gradient(70% 60% at 92% 0%, rgba(24, 28, 20, 0.12) 0%, rgba(24, 28, 20, 0) 68%),
+    #4a4d44;
+  background-attachment: fixed;
   color: var(--color-ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-brand);
+  outline: 3px solid #9ccf78;
   outline-offset: 2px;
 }
 
@@ -90,3 +110,201 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   Floating dock: ported 1:1 from the landing page (same sizes, springs,
+   rim light, entrance). --u is the landing's design unit.
+   ===================================================================== */
+.dock-wrap {
+  --u: min(calc(100vw / 1600), calc(100svh / 880));
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ink: #ffffff;
+  --ink-faint: rgba(255, 255, 255, 0.44);
+  --card: #f2f3ef;
+  --card-ink: #23261f;
+  position: fixed;
+  z-index: 50;
+  top: calc(38 * var(--u));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-family: "Lexend", ui-sans-serif, system-ui, sans-serif;
+}
+@media (min-width: 1900px) {
+  .dock-wrap { --u: min(calc(1900px / 1600), calc(100svh / 880)); }
+}
+.dock {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(3 * var(--u));
+  height: calc(46 * var(--u));
+  padding: calc(5 * var(--u));
+  border-radius: calc(14 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%), rgba(34, 40, 31, 0.74);
+  box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(10, 14, 8, 0.3), inset 0 1px rgba(255, 255, 255, 0.06);
+  isolation: isolate;
+}
+.dock-item {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: calc(36 * var(--u));
+  gap: calc(8 * var(--u));
+  padding: 0 calc(13 * var(--u));
+  transform-origin: 50% 0;
+  border: 1px solid transparent;
+  border-radius: calc(10 * var(--u));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-faint);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: calc(11 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(1.5 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: width, height, transform;
+  transition: color 0.18s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.dock-item[data-near="true"] {
+  z-index: 7;
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.19);
+  background: rgba(31, 37, 28, 0.94);
+  box-shadow: 0 calc(7 * var(--u)) calc(16 * var(--u)) rgba(10, 14, 8, 0.3);
+}
+.dock-item .glyph { width: calc(14 * var(--u)); height: calc(14 * var(--u)); flex: none; opacity: 0.66; transition: opacity 0.18s var(--ease); }
+.dock-item .glyph svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.dock-item[data-near="true"] .glyph { opacity: 1; }
+.dock-mark { width: calc(36 * var(--u)); padding: 0; background: #eef1e7; border-color: #eef1e7; color: #23261f; overflow: hidden; }
+.dock-mark svg { width: 58%; height: 58%; display: block; fill: currentColor; }
+.dock-mark[data-near="true"] { background: #fff; border-color: #fff; color: #1b1e18; }
+.dock-item.is-active { background: var(--card); border-color: var(--card); color: var(--card-ink); box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(12, 17, 9, 0.24); }
+.dock-item.is-active .glyph { opacity: 0.8; }
+.dock-item--enter { color: var(--ink); background: rgba(255, 255, 255, 0.075); }
+.dock-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: calc(4 * var(--u)); border-radius: calc(6 * var(--u)); }
+
+/* specular rim: a conic gradient masked to the border, pointing at the cursor */
+[data-spec] { --spec-angle: 2.4rad; --spec-bright: 0; position: relative; }
+[data-spec]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 5;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spec-bright);
+  background: conic-gradient(from var(--spec-angle) at 50% 50%,
+    rgba(240, 246, 232, 0) 0deg, rgba(240, 246, 232, 0.08) 14deg, rgba(240, 246, 232, 0.95) 28deg,
+    rgba(240, 246, 232, 0.16) 46deg, rgba(240, 246, 232, 0) 68deg, rgba(240, 246, 232, 0) 180deg,
+    rgba(240, 246, 232, 0.08) 194deg, rgba(240, 246, 232, 0.95) 208deg, rgba(240, 246, 232, 0.16) 226deg,
+    rgba(240, 246, 232, 0) 248deg, rgba(240, 246, 232, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* entrance: the capsule fades, then the pills wipe in tile by tile */
+.dock-wrap.pre .dock { opacity: 0; }
+.dock-wrap.ready .dock, .dock-wrap.done .dock { opacity: 1; transition: opacity 0.8s var(--ease) 80ms; }
+.dock-wrap.pre .dock-item { clip-path: inset(0 0 105% 0); }
+.dock-wrap.ready .dock-item {
+  clip-path: inset(0 0 -30% 0);
+  transition: clip-path 0.9s var(--ease-out) var(--d, 0ms), color 0.18s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.dock-wrap.done .dock-item { clip-path: none; }
+
+@media (max-width: 900px) {
+  .dock-wrap { --u: calc(100vw / 760); top: calc(30 * var(--u)); }
+  .dock { height: max(56px, calc(58 * var(--u))); padding: max(6px, calc(6 * var(--u))); gap: max(4px, calc(4 * var(--u))); border-radius: max(17px, calc(18 * var(--u))); }
+  .dock-item { height: max(44px, calc(46 * var(--u))); width: max(44px, calc(46 * var(--u))); padding: 0; border-radius: max(12px, calc(13 * var(--u))); }
+  .dock-item span:not(.glyph) { display: none; }
+  .dock-item .glyph { width: max(19px, calc(20 * var(--u))); height: max(19px, calc(20 * var(--u))); }
+  .dock-mark svg { width: 52%; height: 52%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-wrap .dock, .dock-wrap .dock-item { opacity: 1 !important; clip-path: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Atmosphere: moss, vapor, pollen trail
+   ===================================================================== */
+.ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ambient-moss {
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  width: max(92vw, 1000px);
+  height: auto;
+  max-width: none;
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0.98;
+  user-select: none;
+}
+.ambient-vapor, .ambient-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 700px) { .ambient-moss { width: max(170vw, 760px); bottom: -2%; } }
+
+/* =====================================================================
+   Page building blocks in the landing's language
+   ===================================================================== */
+.plate {
+  position: relative;
+  border-radius: 38px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 42%), rgba(22, 27, 19, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 70px rgba(10, 14, 8, 0.4), inset 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--color-onbg);
+}
+.display {
+  font-weight: 300;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.rim-button { position: relative; }
+@keyframes sy-wipe {
+  from { clip-path: inset(100% 0 0 0 round 38px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 38px); opacity: 1; }
+}
+@keyframes sy-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: sy-rise 0.6s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards; animation-delay: var(--d, 0ms); }
+.wipe { animation: sy-wipe 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: var(--d, 0ms); }
+.stagger > * { animation: sy-wipe 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.stagger > *:nth-child(2) { animation-delay: 70ms; }
+.stagger > *:nth-child(3) { animation-delay: 140ms; }
+.stagger > *:nth-child(4) { animation-delay: 210ms; }
+.stagger > *:nth-child(5) { animation-delay: 280ms; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .wipe, .stagger > * { animation: none !important; }
+  .ambient-vapor, .ambient-trail { display: none; }
+}
+
+/* =====================================================================
+   Fit to screen (same idea as the landing): spacing and type scale with the
+   viewport height, so the first view of every page fits without a scrollbar.
+   Only real content (results) may scroll.
+   ===================================================================== */
+.page-fit {
+  padding-top: clamp(5.5rem, 13svh, 9rem);
+  padding-bottom: clamp(1.25rem, 5svh, 5rem);
+  min-height: 100svh;
+}
+.display-fit { font-size: clamp(2.1rem, min(9vw, 7.4svh), 4.75rem); }
+.fit-lede { margin-top: clamp(0.6rem, 2svh, 1.25rem); font-size: clamp(0.95rem, 2.1svh, 1.125rem); }
+.fit-stack > * + * { margin-top: clamp(0.9rem, 3svh, 2.5rem); }
+.fit-stack .plate textarea { min-height: clamp(5.5rem, 14svh, 9rem); }
