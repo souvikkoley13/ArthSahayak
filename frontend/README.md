@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ArthSahayak frontend
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router, Turbopack), React 19, Tailwind 4, TypeScript strict.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local     # NEXT_PUBLIC_API_URL -> the FastAPI backend
+npm install
+npm run dev                    # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/` pages: `check`, `buy`, `how` (and `page.tsx`, the fallback behind the landing rewrite).
+- `components/Dock.tsx` the one floating dock shared by every page (spring magnify, rim light, pollen burst).
+- `components/Ambient.tsx` fixed background: moss roots image, vapor shader that parts around the cursor, pollen trail.
+- `public/landing/` the static 3D landing page served at `/` (see its README and `licenses/`). `public/bg/moss.webp` is a render of its roots.
+- `lib/` API client and zod contract, demo data, text segmenter, image helper.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design rule: spacing and type scale with viewport height (`.page-fit`, `.fit-stack`), so the first view fits without a scrollbar.
