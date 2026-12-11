@@ -24,9 +24,17 @@ interface Props {
 export default function LoadingSteps({ image = false }: Props) {
   const steps = image ? IMAGE_STEPS : TEXT_STEPS;
   const [active, setActive] = useState(0);
+  const [stepsFor, setStepsFor] = useState(image);
+
+  // Restart the counter when the pipeline switches. Adjusting state during
+  // render (React's recommended alternative to setState inside an effect)
+  // re-runs this component immediately, before anything is painted.
+  if (stepsFor !== image) {
+    setStepsFor(image);
+    setActive(0);
+  }
 
   useEffect(() => {
-    setActive(0);
     const id = setInterval(() => {
       setActive((i) => Math.min(i + 1, steps.length - 1));
     }, 1200);
