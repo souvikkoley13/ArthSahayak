@@ -1,0 +1,158 @@
+import { z } from "zod";
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+
+/* ---------- Schemas ---------- */
+
+export const FlagSchema = z.object({
+  start: z.number(),
+  end: z.number(),
+  type: z.string(),
+  reason: z.string(),
+  source: z.enum(["llm", "rule"]),
+});
+
+export const AnalyzeResponseSchema = z.object({
+  score: z.number().min(0).max(100),
+  band: z.enum(["safe", "caution", "scam"]),
+  text: z.string(),
+  flags: z.array(FlagSchema),
+  domains: z.array(z.object({ host: z.string(), age_days: z.number().nullable() })),
+  explanation: z.string(),
+  alternatives: z.array(
+    z.object({
+      title: z.string(),
+      pay: z.string(),
+      url: z.string(),
+      why: z.string(),
+    }),
+  ),
+  signals: z.object({
+    llm: z.number().nullable(),
+    rules: z.number(),
+    domain: z.number().nullable(),
+    model: z.number().nullable().optional(),
+  }),
+  mode: z.enum(["full", "rules_only", "mock", "cached"]),
+});
+
+export const BuyResponseSchema = z.object({
+  picks: z.array(
+    z.object({
+      name: z.string(),
+      price: z.number(),
+      why: z.string(),
+      url: z.string(),
+    }),
+  ),
+  perks: z.array(z.string()),
+  nudge: z.string(),
+  saving: z.number(),
+});
+
+const ErrorBodySchema = z.object({
+  detail: z.union([
+    z.string(),
+    z.array(z.object({ msg: z.string().optional() }).passthrough()),
+  ]),
+});
+
+/* ---------- Types ---------- */
+
+export type Flag = z.infer<typeof FlagSchema>;
+export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
+export type BuyResponse = z.infer<typeof BuyResponseSchema>;
+export type Band = AnalyzeResponse["band"];
+export type Lang = "en" | "hinglish";
+
+export interface AnalyzeRequest {
+  text?: string;
+  image_b64?: string;
+  lang: Lang;
+}
+
+export interface BuyRequest {
+  product: string;
+  price: number;
+  budget?: number;
+}
+
+/* ---------- Errors ---------- */
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status = 0) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+/* ---------- Transport ---------- */
+
+async function post<T>(
+  path: string,
+  body: unknown,
+  schema: z.ZodType<T>,
+  timeoutMs: number,
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new ApiError("This is taking too long. Please try again in a moment.");
+    }
+    throw new ApiError("Can't reach the server. Check your connection and try again.");
+  } finally {
+    clearTimeout(timer);
+  }
+
+  let payload: unknown = null;
+  try {
+    payload = await res.json();
+  } catch {
+    payload = null;
+  }
+
+  if (!res.ok) {
+    const parsed = ErrorBodySchema.safeParse(payload);
+    let message = `Something went wrong (error ${res.status}).`;
+    if (parsed.success) {
+      const d = parsed.data.detail;
+      message =
+        typeof d === "string"
+          ? d
+          : d
+              .map((e) => e.msg)
+              .filter(Boolean)
+              .join("; ") || message;
+    }
+    throw new ApiError(message, res.status);
+  }
+
+  const result = schema.safeParse(payload);
+  if (!result.success) {
+    throw new ApiError("The server sent an unexpected response. Please try again.", res.status);
+  }
+  return result.data;
+}
+
+/* ---------- Endpoints ---------- */
+
+export function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
+  return post("/analyze", req, AnalyzeResponseSchema, 35_000);
+}
+
+export function beforeYouBuy(req: BuyRequest): Promise<BuyResponse> {
+  return post("/before-you-buy", req, BuyResponseSchema, 15_000);
+}
