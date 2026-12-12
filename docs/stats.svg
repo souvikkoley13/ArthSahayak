@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4036"/><stop offset="1" stop-color="#1f2a24"/></linearGradient>
+<radialGradient id="moss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cbf5a" stop-opacity=".42"/><stop offset="1" stop-color="#7cbf5a" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".80"/><stop offset=".5" stop-color="#eef3e6" stop-opacity=".62"/><stop offset="1" stop-color="#cfe3bd" stop-opacity=".55"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".38"/></filter>
+<marker id="ah" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#f3f6f1"/></marker>
+<marker id="ai" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#12150f"/></marker></defs>
+<rect width="1200" height="430" fill="url(#bg)"/>
+<circle cx="144.0" cy="408.5" r="301.0" fill="url(#moss)"/><circle cx="1080.0" cy="43.0" r="236.50000000000003" fill="url(#moss)" opacity=".7"/>
+<g><rect x="30" y="26" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="30" y="26" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="31" y="27" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="324" y="46" width="34" height="14" rx="4" fill="#12150f"/><rect x="322" y="44" width="34" height="14" rx="4" fill="#ff5a49" stroke="#12150f" stroke-width="2"/></g>
+<text x="56" y="118" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">100/100</text>
+<text x="56" y="152" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">Priya's scam, caught</text>
+<text x="56" y="178" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">before she pays ₹499</text>
+<g><rect x="422" y="26" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="422" y="26" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="423" y="27" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="716" y="46" width="34" height="14" rx="4" fill="#12150f"/><rect x="714" y="44" width="34" height="14" rx="4" fill="#b8f24b" stroke="#12150f" stroke-width="2"/></g>
+<text x="448" y="118" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">6 / 6</text>
+<text x="448" y="152" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">unseen messages right</text>
+<text x="448" y="178" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">3 scams 88–99.5% · 3 genuine ≤ 24%</text>
+<g><rect x="814" y="26" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="814" y="26" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="815" y="27" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="1108" y="46" width="34" height="14" rx="4" fill="#12150f"/><rect x="1106" y="44" width="34" height="14" rx="4" fill="#ffd93d" stroke="#12150f" stroke-width="2"/></g>
+<text x="840" y="118" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">0 / 90</text>
+<text x="840" y="152" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">false alarms on the dev set</text>
+<text x="840" y="178" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">and 98 of 98 scams caught</text>
+<g><rect x="30" y="226" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="30" y="226" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="31" y="227" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="324" y="246" width="34" height="14" rx="4" fill="#12150f"/><rect x="322" y="244" width="34" height="14" rx="4" fill="#9bd8ff" stroke="#12150f" stroke-width="2"/></g>
+<text x="56" y="318" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">265 MB</text>
+<text x="56" y="352" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">peak RAM on a free server</text>
+<text x="56" y="378" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">limit 512 MB, 10% of a CPU</text>
+<g><rect x="422" y="226" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="422" y="226" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="423" y="227" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="716" y="246" width="34" height="14" rx="4" fill="#12150f"/><rect x="714" y="244" width="34" height="14" rx="4" fill="#ffa9cf" stroke="#12150f" stroke-width="2"/></g>
+<text x="448" y="318" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">11</text>
+<text x="448" y="352" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">red-flag types</text>
+<text x="448" y="378" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">each tied to the exact words</text>
+<g><rect x="814" y="226" width="352" height="172" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="814" y="226" width="352" height="86.0" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="815" y="227" width="350" height="170" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="1108" y="246" width="34" height="14" rx="4" fill="#12150f"/><rect x="1106" y="244" width="34" height="14" rx="4" fill="#fffdf3" stroke="#12150f" stroke-width="2"/></g>
+<text x="840" y="318" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">54</text>
+<text x="840" y="352" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">automated tests</text>
+<text x="840" y="378" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">CI on every push to main</text>
+</svg>
