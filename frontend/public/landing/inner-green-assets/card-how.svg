@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 500" font-family="Lexend, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34452f"/><stop offset="1" stop-color="#202a1f"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fbf6a" stop-opacity=".3"/><stop offset="1" stop-color="#8fbf6a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1240" height="500" fill="url(#bg)"/>
+  <circle cx="620" cy="250" r="270" fill="url(#glow)"/>
+  <g transform="translate(620 250) rotate(-90)">
+    <circle r="148" fill="rgba(0,0,0,.2)" stroke="#3b4a37" stroke-width="34"/>
+    <circle r="148" fill="none" stroke="#ef5b4b" stroke-width="34" stroke-linecap="round" stroke-dasharray="874 56"/>
+  </g>
+  <text x="620" y="288" text-anchor="middle" font-size="150" font-weight="700" fill="#f7f8f3">94</text>
+  <text x="620" y="352" text-anchor="middle" font-size="42" font-weight="500" fill="#c4cab8">/ 100</text>
+  <g font-size="46" font-weight="600" fill="#f7f8f3">
+    <rect x="110" y="150" width="318" height="84" rx="42" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><circle cx="154" cy="192" r="13" fill="#ef5b4b"/><text x="184" y="208">Pay first</text>
+    <rect x="110" y="266" width="318" height="84" rx="42" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><circle cx="154" cy="308" r="13" fill="#f0b85a"/><text x="184" y="324">Urgency</text>
+  </g>
+  <text x="840" y="228" font-size="80" font-weight="700" fill="#ff8f7e">Likely</text>
+  <text x="840" y="312" font-size="80" font-weight="700" fill="#ff8f7e">a scam</text>
+  <text x="842" y="372" font-size="44" font-weight="500" fill="#e1e6d6">Don't pay.</text>
+</svg>
