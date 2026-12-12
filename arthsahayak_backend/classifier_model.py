@@ -5,12 +5,9 @@ import json
 import joblib
 from dotenv import load_dotenv
 
-import easyocr
 import numpy as np
 
 from google import genai
-from fastembed import TextEmbedding
-from sklearn.preprocessing import normalize
 
 
 load_dotenv()
@@ -22,10 +19,6 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.getenv("SCAM_MODEL_PATH", os.path.join(BASE_DIR, "scam_classifier.pkl"))
-EMBEDDING_MODEL = os.getenv(
-    "EMBEDDING_MODEL",
-    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-)
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 USE_GPU = os.getenv("USE_GPU", "false").strip().lower() in {"1", "true", "yes"}
 
@@ -36,17 +29,26 @@ classifier = None
 encoder = None
 
 
-def _load_models():
-    """Load heavyweight resources once, on first request rather than API import."""
-    global reader, client, embedding_model, classifier, encoder
+def _load_ocr():
+    """Load the OCR reader once. Only screenshots need it, so text checks never pay for it."""
+    global reader
 
     if reader is None:
+        import easyocr  # imported here so the text path works without EasyOCR/PyTorch loaded
+
         print("Loading OCR model...")
         reader = easyocr.Reader(["en", "hi", "mr"], gpu=USE_GPU)
 
+
+def _load_models():
+    """Load the embedding model and classifier once, on first request rather than API import."""
+    global client, embedding_model, classifier, encoder
+
     if embedding_model is None:
         print("Loading embedding model...")
-        embedding_model = TextEmbedding(model_name=EMBEDDING_MODEL)
+        from app.embedder import SlimEmbedder  # memory-mapped ONNX model, see app/embedder.py
+
+        embedding_model = SlimEmbedder()
 
     if classifier is None or encoder is None:
         if not os.path.isfile(MODEL_PATH):
@@ -79,7 +81,7 @@ def _get_gemini_client():
 
 def detect_message_from_image(image_path):
 
-    _load_models()
+    _load_ocr()
     results = reader.readtext(
         image_path,
         detail=0,
@@ -173,7 +175,8 @@ def generate_embedding(text):
         dtype=np.float32
     ).reshape(1, -1)
 
-    embedding = normalize(embedding)
+    norm = np.linalg.norm(embedding, axis=1, keepdims=True)  # same as sklearn's normalize(): L2 per row
+    embedding = embedding / np.where(norm == 0, 1, norm)
 
     return embedding
 
