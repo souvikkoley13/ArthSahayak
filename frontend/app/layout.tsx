@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Ambient from "@/components/Ambient";
 import Dock from "@/components/Dock";
+import WarmUp from "@/components/WarmUp";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <WarmUp />
         <Ambient />
         <Dock />
         <main id="main" className="page-fit relative z-10 mx-auto w-full max-w-5xl px-5 sm:px-8">

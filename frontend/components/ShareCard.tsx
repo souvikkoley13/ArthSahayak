@@ -49,7 +49,7 @@ export default function ShareCard({ score, band }: Props) {
         <button
           type="button"
           onClick={() => void share()}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-soft px-5 text-sm font-semibold text-ink transition hover:bg-slate-100"
+          className="brut-btn"
         >
           Share result
         </button>

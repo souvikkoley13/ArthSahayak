@@ -261,7 +261,7 @@ body {
    ===================================================================== */
 .plate {
   position: relative;
-  border-radius: 38px;
+  border-radius: 34px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 42%), rgba(22, 27, 19, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 30px 70px rgba(10, 14, 8, 0.4), inset 0 1px rgba(255, 255, 255, 0.08);
@@ -275,8 +275,8 @@ body {
 }
 .rim-button { position: relative; }
 @keyframes sy-wipe {
-  from { clip-path: inset(100% 0 0 0 round 38px); opacity: 0; }
-  to { clip-path: inset(0 0 0 0 round 38px); opacity: 1; }
+  from { clip-path: inset(100% 0 0 0 round 34px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 34px); opacity: 1; }
 }
 @keyframes sy-rise {
   from { opacity: 0; transform: translateY(18px); }
@@ -308,3 +308,243 @@ body {
 .fit-lede { margin-top: clamp(0.6rem, 2svh, 1.25rem); font-size: clamp(0.95rem, 2.1svh, 1.125rem); }
 .fit-stack > * + * { margin-top: clamp(0.9rem, 3svh, 2.5rem); }
 .fit-stack .plate textarea { min-height: clamp(5.5rem, 14svh, 9rem); }
+
+/* =====================================================================
+   Liquid glass for every card on /check, /buy and /how (same material as the landing cards)
+   Four layers: depth (lit bevel top-left, dimmer bevel bottom-right, luminous inner edge), light (a
+   caustic from the top-left and a green bounce from the moss), a specular glare (::before) and, on the
+   big cards, a blur + saturation of what sits behind (the moss, the vapor). Text stays dark on a pale
+   glass, so the colours that were tuned for opaque paper are darkened locally to keep AA contrast.
+   The selectors match the surfaces that were `bg-paper` + `border-line` (pill buttons and chips excluded).
+   ===================================================================== */
+:is(.bg-paper.border-line:not(.rounded-full), .mesh-safe, .mesh-caution, .mesh-scam, .plate) {
+  --color-mute: #333829;
+  --color-safe: #1c4a25;
+  --color-caution: #5c3a04;
+  --color-scam: #811f17;
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, 0.62);
+  background:
+    var(--lg-tint, linear-gradient(transparent, transparent)),
+    radial-gradient(125% 95% at 4% 0%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 38%, rgba(255, 255, 255, 0) 66%),
+    radial-gradient(90% 70% at 100% 100%, rgba(172, 220, 146, 0.26) 0%, rgba(172, 220, 146, 0) 62%),
+    rgba(236, 240, 229, 0.56);
+  -webkit-backdrop-filter: blur(22px) saturate(2) brightness(1.3);
+  backdrop-filter: blur(22px) saturate(2) brightness(1.3);
+  box-shadow:
+    inset 3px 3px 4px -1.5px rgba(255, 255, 255, 0.95),
+    inset -3px -3px 4px -1.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 38px rgba(255, 255, 255, 0.28),
+    inset 0 -18px 40px -24px rgba(10, 14, 8, 0.22),
+    0 2px 6px rgba(10, 14, 8, 0.16),
+    0 26px 60px rgba(10, 14, 8, 0.30);
+  transition: box-shadow 0.5s var(--ease, ease), transform 0.5s var(--ease, ease);
+}
+.mesh-safe { --lg-tint: radial-gradient(120% 90% at 100% 0%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 60%); }
+.mesh-caution { --lg-tint: radial-gradient(120% 90% at 100% 0%, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0) 60%); }
+.mesh-scam { --lg-tint: radial-gradient(120% 90% at 100% 0%, rgba(244, 63, 94, 0.24) 0%, rgba(244, 63, 94, 0) 60%); }
+/* the glare: a soft diagonal sheen and the small hot point where the light meets the curve */
+:is(.bg-paper.border-line:not(.rounded-full), .mesh-safe, .mesh-caution, .mesh-scam, .plate)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 17% at 12% 5%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.24) 30%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0) 56%);
+  opacity: 0.9;
+  transition: opacity 0.5s var(--ease, ease);
+}
+:is(.bg-paper.border-line:not(.rounded-full), .mesh-safe, .mesh-caution, .mesh-scam, .plate):hover::before { opacity: 1; }
+a:is(.bg-paper.border-line):hover {
+  box-shadow:
+    inset 3px 3px 3px -1.5px #fff,
+    inset -3px -3px 3px -1.5px rgba(96, 108, 86, 0.42),
+    inset 0 0 36px rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(10, 14, 8, 0.2),
+    0 34px 70px rgba(10, 14, 8, 0.4);
+  transform: translateY(-2px);
+}
+/* recessed panels inside a card (the message box, the signal breakdown): a shallow glass well */
+:is([class~="bg-soft"], [class~="bg-white/75"])[class*="border-line"] {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 3px 7px rgba(40, 48, 34, 0.16),
+    inset 0 -2px 2px rgba(255, 255, 255, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.4);
+}
+/* the form and info plates are the same pale glass as the result cards, so the text inside flips to ink */
+.plate {
+  --color-onbg: #12150f;
+  --color-onbg-soft: #333829;
+  color: #12150f;
+}
+.plate ::placeholder { color: rgba(51, 56, 41, 0.62); opacity: 1; }
+.plate textarea, .plate input { caret-color: #12150f; }
+
+/* a small control (chip, toggle, attach button): the same liquid recipe as the cards, scaled down */
+.lg-chip {
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  background:
+    radial-gradient(120% 140% at 6% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
+    rgba(236, 240, 229, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(1.9) brightness(1.2);
+  backdrop-filter: blur(14px) saturate(1.9) brightness(1.2);
+  box-shadow:
+    inset 2px 2px 3px -1px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 3px -1px rgba(255, 255, 255, 0.4),
+    0 2px 8px rgba(10, 14, 8, 0.16);
+  color: #12150f;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.lg-chip:hover:not(:disabled) { background: radial-gradient(120% 140% at 6% 0%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 60%), rgba(244, 247, 238, 0.6); }
+/* an input: the shallow glass well */
+.lg-field {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 3px 7px rgba(40, 48, 34, 0.14), inset 0 -2px 2px rgba(255, 255, 255, 0.7), 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #12150f;
+}
+.lg-field:focus { border-color: rgba(18, 21, 15, 0.75); outline: none; box-shadow: inset 0 3px 7px rgba(40, 48, 34, 0.14), 0 0 0 2px rgba(255, 217, 61, 0.9); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-chip { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--color-paper); }
+  :is(.bg-paper.border-line:not(.rounded-full), .mesh-safe, .mesh-caution, .mesh-scam, .plate) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(.bg-paper.border-line:not(.rounded-full), .mesh-safe, .mesh-caution, .mesh-scam, .plate) { background-color: var(--color-paper); }
+}
+
+
+/* =====================================================================
+   Glass is the surface, brutalism is the signal
+   Glass: translucent, large soft corners, fluid. Brutalism: solid flat colour, small hard corners, a dark
+   outline and a hard shadow down-right (the dim side of the glass bevel), and it snaps instead of fading.
+   Two tiers only:
+     hairline  (.brut-tag)                  1.5px outline, no shadow: labels and number badges
+     block     (.brut-stamp .brut .brut-btn  2px outline + 2px hard shadow: the few things to notice
+                .brut-pop .flag-mark)
+   Colour means one thing: red = scam / flagged, yellow = look closer, lime = safe / saved, paper = neutral.
+   ===================================================================== */
+:root {
+  --brut-ink: #12150f;
+  --brut-red: #ff5a49;
+  --brut-yellow: #ffd93d;
+  --brut-lime: #b8f24b;
+  --brut-sky: #9bd8ff;
+  --brut-pink: #ffa9cf;
+  --brut-paper: #fffdf3;
+  --brut-shadow: 2px 2px 0 var(--brut-ink);
+}
+/* hairline tier */
+.brut-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--brut-ink);
+  border-radius: 6px;
+  padding: 0.12rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--brut-ink);
+  background: var(--brut-paper);
+}
+.brut-tag.normal-case { text-transform: none; }
+.brut-tag.tracking-normal { letter-spacing: normal; }
+
+/* block tier */
+.brut-pop { border-width: 2px; box-shadow: var(--brut-shadow); }
+.brut {
+  border: 2px solid var(--brut-ink);
+  border-radius: 8px;
+  box-shadow: var(--brut-shadow);
+  color: var(--brut-ink);
+  background: var(--brut-paper);
+}
+.brut-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  border: 2px solid var(--brut-ink);
+  border-radius: 8px;
+  box-shadow: var(--brut-shadow);
+  padding: 0 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brut-ink);
+  background: var(--brut-yellow);
+  transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end);
+}
+.brut-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--brut-ink); }
+.brut-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--brut-ink); }
+/* the verdict stamp: it lands with a thud once the gauge has filled */
+.brut-stamp {
+  display: inline-block;
+  border: 2px solid var(--brut-ink);
+  border-radius: 6px;
+  box-shadow: var(--brut-shadow);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--brut-ink);
+  transform: rotate(-1deg);
+  animation: brut-thud 0.16s cubic-bezier(0.2, 1.5, 0.4, 1) 0.8s both;
+}
+@keyframes brut-thud {
+  from { opacity: 0; transform: rotate(-1deg) scale(1.3); }
+  to { opacity: 1; transform: rotate(-1deg) scale(1); }
+}
+/* the highlighted phrases: stamped on one after another (the delay is set inline per phrase) */
+.flag-mark {
+  background: var(--brut-yellow);
+  color: var(--brut-ink);
+  border: 1.5px solid var(--brut-ink);
+  border-radius: 4px;
+  box-shadow: 1.5px 1.5px 0 var(--brut-ink);
+  padding: 0 0.28rem;
+  font-weight: 500;
+  margin: 0 1px;
+  animation: flag-stamp 0.16s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.flag-mark[aria-expanded="true"] { background: var(--brut-red); }
+@keyframes flag-stamp {
+  from { opacity: 0; transform: scale(1.25); }
+  to { opacity: 1; transform: none; }
+}
+/* the score and headlines */
+.brut-num { font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; color: var(--brut-ink); }
+.brut-headline { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--brut-ink); }
+/* a panel inside a card: shallow glass well, no outline (this is glass, not brutalism) */
+.brut-well {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 3px 7px rgba(40, 48, 34, 0.14), inset 0 -2px 2px rgba(255, 255, 255, 0.7), 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: var(--brut-ink);
+}
+/* solid fills: after the components above so they win */
+.brut-red { background: var(--brut-red); }
+.brut-yellow { background: var(--brut-yellow); }
+.brut-lime { background: var(--brut-lime); }
+.brut-sky { background: var(--brut-sky); }
+.brut-pink { background: var(--brut-pink); }
+.brut-white { background: var(--brut-paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brut-stamp, .flag-mark { animation: none; }
+  .brut-btn, .brut-btn:hover, .brut-btn:active { transition: none; }
+}

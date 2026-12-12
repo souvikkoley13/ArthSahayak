@@ -16,3 +16,4 @@ backend/data/eval/failures_*.csv
 # typescript build cache
 frontend/tsconfig.tsbuildinfo
 frontend/next-env.d.ts
+models/

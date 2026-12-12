@@ -1,0 +1,18 @@
+# Runtime for a 512 MB host (Render free). No PyTorch, no EasyOCR, no FastEmbed:
+# the embedding model runs on ONNX Runtime (memory-mapped) and screenshots are read by Gemini.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.9
+pydantic>=2.7,<3
+requests>=2.31
+beautifulsoup4>=4.12
+ddgs>=9.0
+numpy>=1.26
+scikit-learn==1.8.0  # must match the version scam_classifier.pkl was trained with
+joblib>=1.4
+onnxruntime>=1.20
+sentencepiece>=0.2
+huggingface_hub>=0.24  # downloads the embedding model once, at build time (scripts/fetch_models.py)
+google-genai>=1.0
+python-dotenv>=1.0
+python-whois>=0.9

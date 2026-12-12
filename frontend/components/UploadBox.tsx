@@ -59,7 +59,7 @@ export default function UploadBox({ onChange, disabled = false }: Props) {
       />
 
       {preview ? (
-        <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-2 pr-3">
+        <div className="lg-chip flex items-center gap-3 rounded-2xl p-2 pr-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={preview}
@@ -95,10 +95,8 @@ export default function UploadBox({ onChange, disabled = false }: Props) {
             if (!disabled) void handleFile(e.dataTransfer.files?.[0]);
           }}
           disabled={disabled || busy}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition disabled:opacity-60 ${
-            dragging
-              ? "border-white/60 bg-white/15 text-onbg"
-              : "border-white/15 bg-white/[0.07] text-onbg hover:bg-white/15"
+          className={`lg-chip inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold disabled:opacity-60 ${
+            dragging ? "!bg-[#fffdf3] ring-2 ring-[#ffd93d]" : ""
           }`}
         >
           <svg viewBox="0 0 20 20" fill="none" className="size-4 shrink-0 text-onbg-soft" aria-hidden="true">

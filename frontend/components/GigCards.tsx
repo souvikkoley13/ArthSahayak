@@ -12,8 +12,8 @@ export default function GigCards({ alternatives }: { alternatives: Alternative[]
   return (
     <section aria-labelledby="gigs-heading">
       <div className="mb-3">
-        <h2 id="gigs-heading" className="text-xl font-normal tracking-tight text-onbg">
-          Safer ways to earn
+        <h2 id="gigs-heading" className="flex flex-wrap items-center gap-3 text-xl font-normal tracking-tight text-onbg">
+          Safer ways to earn <span className="brut-tag brut-lime">No fee</span>
         </h2>
         <p className="mt-0.5 text-sm text-onbg-soft">Real options that never ask you to pay first.</p>
       </div>
@@ -23,13 +23,12 @@ export default function GigCards({ alternatives }: { alternatives: Alternative[]
           const body = (
             <div className="flex h-full flex-col">
               <span className="block text-base font-semibold tracking-tight text-ink">{alt.title}</span>
-              <span className="mt-2 inline-flex w-fit items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-safe">
-                {alt.pay}
-              </span>
+              <span className="brut-tag brut-lime mt-2.5 w-fit normal-case tracking-normal">{alt.pay}</span>
               <span className="mt-2.5 flex-1 text-sm leading-relaxed text-mute">{alt.why}</span>
               {href && (
-                <span className="mt-4 inline-flex items-center text-sm font-semibold text-ink">
-                  Open <span className="sr-only">{alt.title} </span>(new tab) →
+                <span className="brut-btn brut-yellow mt-4 w-fit">
+                  Open <span className="sr-only">{alt.title} </span>→
+                  <span className="sr-only">(new tab)</span>
                 </span>
               )}
             </div>

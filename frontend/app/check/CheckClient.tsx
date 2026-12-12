@@ -25,6 +25,9 @@ function formatAge(days: number | null): string {
   return `${(days / 365).toFixed(1)} years old`;
 }
 
+/** How many flags "Why this score" shows before the "show more" button. */
+const FLAG_PREVIEW = 2;
+
 const MESH_CLASS: Record<Band, string> = {
   safe: "mesh-safe border-emerald-200/80",
   caution: "mesh-caution border-amber-200/80",
@@ -32,10 +35,16 @@ const MESH_CLASS: Record<Band, string> = {
 };
 
 const BAR_COLOR: Record<Band, string> = {
-  safe: "bg-safe",
-  caution: "bg-caution",
-  scam: "bg-scam",
+  safe: "bg-[#b8f24b]",
+  caution: "bg-[#ffd93d]",
+  scam: "bg-[#ff4b3a]",
 };
+
+/** "100/100: likely a scam. 6 warning signs..." -> the headline sentence and the rest. */
+function splitExplanation(text: string): [string, string] {
+  const m = /^(\d{1,3}\/100: [^.]+\.)\s*([\s\S]*)$/.exec(text);
+  return m ? [m[1], m[2]] : ["", text];
+}
 
 function SignalBar({
   label,
@@ -53,8 +62,8 @@ function SignalBar({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-medium text-mute">{label}</span>
-        <span className="font-semibold tabular-nums text-ink">{formatSignal(value)}</span>
+        <span className="font-semibold uppercase tracking-wide text-mute">{label}</span>
+        <span className="font-bold tabular-nums text-ink">{formatSignal(value)}</span>
       </div>
       <div
         aria-hidden="true"
@@ -65,8 +74,8 @@ function SignalBar({
           return (
             <span
               key={idx}
-              className={`h-1.5 rounded-full transition-colors ${
-                active ? BAR_COLOR[band] : "bg-slate-200/80"
+              className={`h-3 rounded-[2px] border-[1.5px] border-[#12150f] transition-colors ${
+                active ? BAR_COLOR[band] : "bg-[#fffdf3]"
               }`}
             />
           );
@@ -87,6 +96,7 @@ export default function CheckClient() {
   const [usedImage, setUsedImage] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
+  const [showAllFlags, setShowAllFlags] = useState(false);
   const autoRan = useRef(false);
 
   async function run(input: { text: string; image: string | null; lang: Lang }) {
@@ -106,6 +116,7 @@ export default function CheckClient() {
         ...(input.image ? { image_b64: input.image } : {}),
       });
       setResult(res);
+      setShowAllFlags(false);
     } catch (e) {
       setError(
         e instanceof ApiError ? e.message : "Something went wrong. Please try again.",
@@ -158,7 +169,11 @@ export default function CheckClient() {
           className="min-h-36 w-full resize-y border-0 bg-transparent p-2 text-base leading-relaxed text-onbg placeholder:text-white/55 focus:outline-none disabled:opacity-60"
         />
 
-        <div className="mt-1 flex flex-wrap items-center gap-2 px-1">
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 px-1">
+          <span className="brut-tag brut-pop brut-yellow -rotate-2" aria-hidden="true">
+            Demo
+          </span>
+          <p className="sr-only">Two demo messages to try:</p>
           <button
             type="button"
             disabled={busy}
@@ -166,7 +181,7 @@ export default function CheckClient() {
               setText(PRIYA.scam);
               setImage(null);
             }}
-            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.07] px-3.5 text-xs font-medium text-onbg transition hover:bg-white/15 disabled:opacity-60"
+            className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
           >
             Use Priya&apos;s scam message
           </button>
@@ -177,10 +192,19 @@ export default function CheckClient() {
               setText(PRIYA.real);
               setImage(null);
             }}
-            className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.07] px-3.5 text-xs font-medium text-onbg transition hover:bg-white/15 disabled:opacity-60"
+            className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
           >
             Use a genuine offer
           </button>
+          <p className="ml-auto flex max-w-[19rem] items-center gap-2 text-right text-xs leading-snug text-onbg-soft">
+            <span>
+              Or <strong className="font-bold text-onbg">paste any message</strong> you want to check and we&apos;ll
+              show its scam probability.
+            </span>
+            <span className="brut-tag brut-pop brut-yellow shrink-0" aria-hidden="true">
+              Your turn
+            </span>
+          </p>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
@@ -192,7 +216,7 @@ export default function CheckClient() {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rim-button rounded-full bg-paper px-6 text-sm font-semibold text-ink shadow-[0_10px_30px_rgba(10,14,8,0.35)] transition hover:bg-white disabled:opacity-60 sm:w-auto"
+            className="brut-btn rim-button min-h-12 w-full gap-2 px-6 disabled:opacity-60 sm:w-auto"
             data-spec
             suppressHydrationWarning
           >
@@ -215,9 +239,10 @@ export default function CheckClient() {
       {error && (
         <p
           role="alert"
-          className="rounded-[24px] border border-rose-200 bg-rose-50 p-4 text-base font-medium text-scam"
+          className="brut brut-white flex items-start gap-3 p-4 text-base font-medium"
         >
-          {error}
+          <span className="brut-tag brut-red shrink-0">Oops</span>
+          <span>{error}</span>
         </p>
       )}
 
@@ -236,7 +261,7 @@ export default function CheckClient() {
             <section aria-label="Result" className="space-y-4">
               {/* Top Bento Row */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <div className="flex items-center justify-center rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-5">
+                <div className={`flex items-center justify-center rounded-[34px] border p-5 sm:col-span-5 ${MESH_CLASS[result.band]}`}>
                   <ScoreDial score={result.score} band={result.band} />
                 </div>
 
@@ -244,14 +269,20 @@ export default function CheckClient() {
                   className={`flex flex-col justify-between gap-5 rounded-[34px] border p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:col-span-7 ${MESH_CLASS[result.band]}`}
                 >
                   <div>
-                    <span className="inline-flex items-center rounded-full border border-line/80 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-mute">
-                      Verdict
-                    </span>
-                    <p className="mt-2.5 text-base leading-relaxed text-ink">{result.explanation}</p>
+                    <span className="brut-tag brut-white">Verdict</span>
+                    {(() => {
+                      const [headline, rest] = splitExplanation(result.explanation);
+                      return (
+                        <>
+                          {headline && <p className="brut-headline mt-3 text-[1.45rem] sm:text-[1.7rem]">{headline}</p>}
+                          <p className="mt-2.5 text-base leading-relaxed text-ink">{rest}</p>
+                        </>
+                      );
+                    })()}
                   </div>
 
-                  <div className="space-y-2.5 rounded-[24px] border border-line/70 bg-white/75 p-3.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-mute">
+                  <div className="brut-well space-y-3 p-3.5">
+                    <p className="text-xs font-bold uppercase tracking-widest text-ink">
                       Signal breakdown
                     </p>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -266,38 +297,70 @@ export default function CheckClient() {
 
               {/* Middle Card: Highlighted Message */}
               <div className="rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                <h2 className="mb-3 text-sm font-semibold text-mute">Message breakdown</h2>
-                <div className="rounded-[24px] border border-line/80 bg-soft p-4">
+                <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-mute">
+                  <span className="brut-tag brut-white">Message breakdown</span>
+                  {result.flags.length > 0 && <span className="text-xs">flagged phrases are highlighted</span>}
+                </h2>
+                <div className="brut-well p-4">
                   <HighlightedText text={result.text} flags={result.flags} />
                 </div>
 
-                <details className="mt-4 rounded-[24px] border border-line bg-paper">
-                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 text-sm font-semibold text-ink">
-                    <span>Why this score</span>
-                    <span className="rounded-full border border-line bg-soft px-2.5 py-0.5 text-xs font-semibold tabular-nums text-mute">
+                <section aria-labelledby="why-heading" className="mt-4 rounded-[24px] border border-line bg-paper p-4">
+                  <div className="flex min-h-10 items-center justify-between gap-2">
+                    <h3 id="why-heading" className="text-base font-semibold text-ink">
+                      Why this score
+                    </h3>
+                    <span className={`brut-tag tabular-nums ${result.flags.length > 0 ? "brut-red" : "brut-lime"}`}>
                       {result.flags.length} {result.flags.length === 1 ? "flag" : "flags"}
                     </span>
-                  </summary>
-                  <div className="space-y-4 border-t border-line p-4">
-                    <FlagList text={result.text} flags={result.flags} />
+                  </div>
+
+                  <div className="mt-3 space-y-4">
+                    <FlagList
+                      text={result.text}
+                      flags={result.flags}
+                      limit={showAllFlags ? undefined : FLAG_PREVIEW}
+                    />
+
+                    {result.flags.length > FLAG_PREVIEW && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllFlags((v) => !v)}
+                        aria-expanded={showAllFlags}
+                        className="brut-btn brut-yellow"
+                      >
+                        {showAllFlags
+                          ? "Show fewer"
+                          : `Show ${result.flags.length - FLAG_PREVIEW} more ${
+                              result.flags.length - FLAG_PREVIEW === 1 ? "flag" : "flags"
+                            }`}
+                        <span aria-hidden="true">{showAllFlags ? "↑" : "↓"}</span>
+                      </button>
+                    )}
 
                     {result.domains.length > 0 && (
-                      <div className="rounded-[24px] border border-line bg-soft p-3.5">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-mute">
+                      <div className="brut-well p-3.5">
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-ink">
                           Domains found
-                        </h3>
-                        <ul className="mt-2 space-y-1.5 text-sm text-mute">
+                        </h4>
+                        <ul className="mt-2.5 space-y-2 text-sm text-ink">
                           {result.domains.map((d) => (
-                            <li key={d.host} className="break-all">
-                              <span className="font-semibold text-ink">{d.host}</span>:{" "}
-                              <span className="tabular-nums">{formatAge(d.age_days)}</span>
+                            <li key={d.host} className="flex flex-wrap items-center gap-2 break-all">
+                              <span className="font-bold">{d.host}</span>
+                              <span
+                                className={`brut-tag tabular-nums normal-case tracking-normal ${
+                                  d.age_days !== null && d.age_days < 180 ? "brut-red" : "brut-white"
+                                }`}
+                              >
+                                {formatAge(d.age_days)}
+                              </span>
                             </li>
                           ))}
                         </ul>
                       </div>
                     )}
                   </div>
-                </details>
+                </section>
               </div>
             </section>
 
