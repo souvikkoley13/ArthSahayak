@@ -27,7 +27,8 @@ def _list(name: str, default: str) -> list[str]:
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
-    llm_model: str = os.getenv("LLM_MODEL", "gemini-3.6-flash").strip()
+    llm_model: str = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip()
+    llm_fallback_model: str = os.getenv("LLM_FALLBACK_MODEL", "gemini-3.5-flash").strip()
     llm_effort: str = os.getenv("LLM_EFFORT", "low").strip()
     llm_timeout_s: float = float(os.getenv("LLM_TIMEOUT_S", "10"))
     use_mock: bool = _bool("USE_MOCK", False)
