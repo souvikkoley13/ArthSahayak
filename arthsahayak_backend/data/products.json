@@ -1,0 +1,20 @@
+[
+  {"name": "Premium TWS earbuds with ANC", "category": "earbuds", "price": 4000, "tags": "earbuds wireless bluetooth tws anc noise cancelling boat", "url": ""},
+  {"name": "Entry TWS earbuds, 30 h battery", "category": "earbuds", "price": 1399, "tags": "earbuds wireless bluetooth tws budget", "url": "https://www.amazon.in/s?k=tws+earbuds+under+1500"},
+  {"name": "Budget TWS earbuds", "category": "earbuds", "price": 999, "tags": "earbuds wireless bluetooth tws budget cheap", "url": "https://www.amazon.in/s?k=tws+earbuds+under+1000"},
+  {"name": "Wired earphones with mic", "category": "earbuds", "price": 499, "tags": "earphones wired mic budget", "url": "https://www.amazon.in/s?k=wired+earphones+with+mic"},
+  {"name": "Neckband earphones", "category": "earbuds", "price": 1199, "tags": "neckband bluetooth earphones wireless", "url": "https://www.amazon.in/s?k=bluetooth+neckband"},
+  {"name": "Mid-range smartphone", "category": "phone", "price": 18000, "tags": "phone smartphone mobile android 5g", "url": ""},
+  {"name": "Budget 5G smartphone", "category": "phone", "price": 11000, "tags": "phone smartphone mobile android 5g budget", "url": "https://www.flipkart.com/search?q=5g+phone+under+12000"},
+  {"name": "Certified refurbished smartphone", "category": "phone", "price": 9000, "tags": "phone smartphone refurbished renewed warranty", "url": "https://www.amazon.in/s?k=renewed+smartphone"},
+  {"name": "Smartwatch with AMOLED", "category": "watch", "price": 3500, "tags": "smartwatch watch fitness band amoled", "url": ""},
+  {"name": "Basic fitness band", "category": "watch", "price": 1299, "tags": "fitness band smartwatch steps", "url": "https://www.amazon.in/s?k=fitness+band"},
+  {"name": "Branded sneakers", "category": "shoes", "price": 6000, "tags": "sneakers shoes running nike adidas puma", "url": ""},
+  {"name": "Running shoes, value range", "category": "shoes", "price": 1999, "tags": "sneakers shoes running sports budget", "url": "https://www.flipkart.com/search?q=running+shoes+under+2000"},
+  {"name": "Thin-and-light laptop", "category": "laptop", "price": 65000, "tags": "laptop notebook student coding thin light", "url": ""},
+  {"name": "Student laptop, i5 / Ryzen 5", "category": "laptop", "price": 45000, "tags": "laptop notebook student coding budget", "url": "https://www.flipkart.com/search?q=student+laptop"},
+  {"name": "Certified refurbished laptop", "category": "laptop", "price": 28000, "tags": "laptop refurbished renewed warranty student", "url": "https://www.amazon.in/s?k=renewed+laptop"},
+  {"name": "Bluetooth speaker", "category": "speaker", "price": 2500, "tags": "speaker bluetooth portable jbl", "url": ""},
+  {"name": "Compact Bluetooth speaker", "category": "speaker", "price": 899, "tags": "speaker bluetooth portable budget", "url": "https://www.amazon.in/s?k=bluetooth+speaker+under+1000"},
+  {"name": "Used textbook set", "category": "books", "price": 400, "tags": "books textbook used second hand", "url": ""}
+]
