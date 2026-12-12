@@ -143,8 +143,8 @@ original (about 13% faster by default, 23% with back-face culling on a mid-range
 1,000 labelled messages (500 scam, 500 genuine) in English and Hinglish, with flag types and explanations in both languages.
 They are **synthetic** and templated, forming about 51 families of near-identical messages, so we do not hide behind them:
 
-- `backend/scripts/prepare_dataset.py` removes label-leaking placeholders and splits by **family**: train 570, dev 188, test 242.
-- `backend/data/hard_cases.jsonl` holds 24 hand-written messages that are not from the dataset, an honest "new wording" check.
+- `arthsahayak_backend/scripts/prepare_dataset.py` removes label-leaking placeholders and splits by **family**: train 570, dev 188, test 242.
+- `arthsahayak_backend/data/eval/hard_cases.jsonl` holds 24 hand-written messages that are not from the dataset, an honest "new wording" check.
 - Rule: train for fitting (rules written from it, calibration fitted on it), dev for choosing, **test only for final numbers (run once)**.
 
 `cd arthsahayak_backend && python scripts/calibrate_fusion.py` reproduces every number below with the real classifier.
@@ -180,7 +180,7 @@ What this shows, without spin:
 |---|---|
 | Frontend (landing, `/check`, `/buy`, `/how`) | Built. Lint, typecheck and production build pass. |
 | API (`arthsahayak_backend/`): classifier, OCR, rules, fusion, domain age, catalogue, frontend adapter | Built, 42 tests pass, run end to end against the frontend locally. |
-| Dataset pipeline and classifier tooling (`backend/`) | Built; used for the evaluation above. |
+| Dataset pipeline and evaluation data (`arthsahayak_backend/data/eval/`) | Built; used for the evaluation above. |
 | Deployment (Vercel + Render free), live URL, demo video | Config ready (`render.yaml`, keep-alive workflow); not deployed yet. |
 
 ---
@@ -211,17 +211,16 @@ build time. A free service sleeps after 15 minutes without traffic, so `.github/
 
 ```bash
 cd arthsahayak_backend && pip install -r requirements-test.txt && python -m pytest -q   # 42 tests, no ML stack needed
-cd backend && python scripts/prepare_dataset.py --check && python -m pytest -q tests/test_classifier.py
+cd arthsahayak_backend && python scripts/prepare_dataset.py --check
 cd frontend && npm run lint && npm run typecheck && npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs the three jobs `backend`, `data-tools` and `frontend` on every pull request and every push to `main`.
+CI (`.github/workflows/ci.yml`) runs the three jobs `backend` and `frontend` on every pull request and every push to `main`.
 
 ## Repository map
 
 ```
 arthsahayak_backend/  the API: FastAPI app, classifier module, slim embedder, red-flag rules, fusion, catalogue, tests
-backend/              dataset, splits, hashed-feature classifier, eval tooling (research and evaluation data)
 frontend/             Next.js 16 app: app/ (pages), components/ (Dock, Ambient, cards), lib/ (API client, zod contract, demo data)
                       public/landing/  the static 3D landing page, with its licences
 render.yaml           Render blueprint for the API
