@@ -9,13 +9,25 @@ Two independent services are exposed through one FastAPI app:
 
 The original non-AI deal-finder implementation is preserved in `model2.py`. The scam model's OCR, embedding, classifier and Gemini client are loaded lazily in `classifier_model.py` so importing the API does not immediately load all ML resources. Gemini is only used for the existing image-message translation step; text prediction uses the trained classifier.
 
-## Required model artifact
+## Frontend routes (what the Next.js app calls)
 
-Place the trained `scam_classifier.pkl` in this directory, or set `SCAM_MODEL_PATH` to its location. This file was not part of the source uploads, so it is intentionally not fabricated or replaced.
+- `POST /analyze`: text or a base64 screenshot -> `{ score, band, text, flags[], domains[], explanation, alternatives[], signals, mode }`
+- `POST /before-you-buy`: `{ product, price, budget? }` -> `{ picks[], perks[], nudge, saving }`
+
+They mirror `frontend/lib/api.ts` field for field and are built from the saved classifier, the red-flag rules (`app/services/red_flags.py`),
+domain age (`app/services/domain_age.py`), fusion (`app/services/analyze.py`) and the catalogue (`app/services/catalog.py`).
+See section 10 of `BACKEND_DOCUMENTATION.md`. `python scripts/calibrate_fusion.py` reproduces the evaluation numbers.
+
+## Model artifact
+
+`scam_classifier.pkl` (a scikit-learn `LogisticRegression` plus label encoder, trained with scikit-learn 1.8.0, hence the pin in
+`requirements.txt`) is committed here. Set `SCAM_MODEL_PATH` to use another file. The classifier needs the multilingual MiniLM
+embedding model: `python scripts/fetch_models.py` downloads it once into `models/minilm/` (git-ignored) and converts it so it can be
+memory-mapped (see `app/model_store.py`). The API loads it in the background at startup and fetches it itself if it is missing.
 
 ## Setup (Windows PowerShell)
 
-Use Python 3.11 or 3.12 for the first deployment build and verify that EasyOCR/PyTorch wheels are available for your chosen runtime. The current project was developed on Python 3.14; the entire ML dependency stack must be tested before selecting that runtime.
+Use Python 3.11 or 3.12 for the first deployment build and verify that EasyOCR/PyTorch wheels are available for your chosen runtime. Python 3.12 is verified (all tests pass and the full stack runs); other versions must be tested before use. The runtime fits in 512 MB (peak 265 MB measured), so it runs on Render's free plan.
 
 ```powershell
 py -3.11 -m venv .venv
