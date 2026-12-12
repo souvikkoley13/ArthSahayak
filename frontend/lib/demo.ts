@@ -2,9 +2,8 @@ export const PRIYA = {
   name: "Priya",
   context:
     "Priya is a second-year student with ₹1,800 left for the next 12 days. She gets part-time job DMs every week, and she is eyeing ₹4,000 earbuds.",
-  // The scam and real texts must match backend/app/mock.py (PRIYA_SCAM) and
-  // backend/scripts/warm_cache.py character for character, so the demo is
-  // served from the pre-warmed cache.
+  // The scam and real texts must match arthsahayak_backend/tests/test_adapter.py (PRIYA_SCAM) character for character,
+  // so the demo story and the tests stay in sync.
   scam:
     "Hi Priya! Work from home job: like YouTube videos and earn ₹2,500 per day. Pay ₹499 registration fee to join. DM us on Telegram now, only 10 seats left! Register at earn-daily.xyz/join",
   real:
