@@ -7,7 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="https://arthsahayak.vercel.app"><img alt="Home" src="https://img.shields.io/badge/HOME-arthsahayak.vercel.app-FFD93D?style=for-the-badge&labelColor=12150F"></a>
   <a href="https://arthsahayak-api.onrender.com/health"><img alt="API health" src="https://img.shields.io/badge/API-HEALTH%20OK-B8F24B?style=for-the-badge&labelColor=12150F"></a>
 </p>
 <p align="center"><sub>The API runs on a free server: if it has been idle, the very first check can take a few seconds to wake it (a keep-alive ping runs every 10 minutes).</sub></p>
