@@ -35,13 +35,9 @@ export default function PickCards({ picks, originalPrice }: Props) {
           >
             <h3 className="text-base font-semibold tracking-tight text-ink">{p.name}</h3>
             <div className="mt-2 flex flex-wrap items-baseline gap-2">
-              <p className="text-2xl font-medium tracking-tight tabular-nums text-ink">
-                {rupees(p.price)}
-              </p>
+              <p className="brut-num text-3xl tabular-nums">{rupees(p.price)}</p>
               {saves > 0 && (
-                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-safe">
-                  Saves {rupees(saves)}
-                </span>
+                <span className="brut-tag brut-lime tabular-nums normal-case tracking-normal">Saves {rupees(saves)}</span>
               )}
             </div>
             <p className="mt-2.5 flex-1 text-sm leading-relaxed text-mute">{p.why}</p>
@@ -50,7 +46,7 @@ export default function PickCards({ picks, originalPrice }: Props) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                className="brut-btn brut-yellow mt-4 w-fit"
               >
                 View {p.name} →
                 <span className="sr-only"> (opens in a new tab)</span>

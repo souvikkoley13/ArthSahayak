@@ -4,20 +4,20 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "Three independent checks, one explainable score: AI reads it, rules verify it, and every flag points at the exact words.",
+    "Three independent checks, one explainable score: a trained classifier scores it, rules verify it, and every flag points at the exact words.",
 };
 
 const STEPS = [
   {
     n: "01",
     title: "Read",
-    body: "An AI model reads your message or screenshot and quotes the exact lines that look wrong. Nothing is guessed from a vibe.",
+    body: "A trained classifier scores the whole message. A screenshot is read and translated by Gemini first, then scored the same way. Nothing is guessed from a vibe.",
     tag: "Text or screenshot",
   },
   {
     n: "02",
     title: "Verify",
-    body: "Plain rules check hard facts: fees to join, pay that is too good, rushed deadlines, Telegram-only contact. A small model trained on our own data gives a second opinion, and every link's age is looked up.",
+    body: "Plain rules check hard facts: fees to join, pay that is too good, rushed deadlines, Telegram-only contact. The classifier only reaches \"likely a scam\" when at least one visible red flag backs it up, and every link's age is looked up.",
     tag: "11 red-flag types",
   },
   {
@@ -29,10 +29,10 @@ const STEPS = [
 ] as const;
 
 const SIGNALS = [
-  { name: "AI reading", note: "The main signal. Reads text and screenshots and quotes the suspicious phrases." },
-  { name: "Rule engine", note: "11 red-flag patterns written as plain rules, so every hit is explainable." },
-  { name: "Learned model", note: "Logistic regression trained on 1,000 labelled English and Hinglish messages." },
-  { name: "Domain age", note: "Looks up every link. A website made last week adds risk." },
+  { name: "Trained classifier", tag: "Main signal", note: "Scores the whole message from labelled scam and genuine examples. It is over-confident on genuine messages, so we calibrate it and cap it when nothing visible backs it up." },
+  { name: "Rule engine", tag: "Explains", note: "11 red-flag patterns written as plain rules, so every hit is explainable and lands on the exact words." },
+  { name: "Screenshot reading", tag: "Gemini", note: "Reads a screenshot and translates it to English, then the picture is scored like pasted text." },
+  { name: "Domain age", tag: "Links", note: "Looks up every link. A website made last week adds risk." },
 ] as const;
 
 const FLAGS = [
@@ -50,9 +50,9 @@ const FLAGS = [
 ] as const;
 
 const BANDS = [
-  { range: "0 – 34", label: "Looks safe", tone: "#8fbf6a", text: "No strong warning signs. Still confirm the company yourself before sharing details." },
-  { range: "35 – 69", label: "Be careful", tone: "#e0b85a", text: "Some signs worth a second look. Verify through the company's own website, not the message." },
-  { range: "70 – 100", label: "Likely a scam", tone: "#d96a5a", text: "Do not pay or reply. Report the number at cybercrime.gov.in." },
+  { range: "0 – 34", label: "Looks safe", tone: "brut-lime", text: "No strong warning signs. Still confirm the company yourself before sharing details." },
+  { range: "35 – 69", label: "Be careful", tone: "brut-yellow", text: "Some signs worth a second look. Verify through the company's own website, not the message." },
+  { range: "70 – 100", label: "Likely a scam", tone: "brut-red", text: "Do not pay or reply. Report the number at cybercrime.gov.in." },
 ] as const;
 
 const delay = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
@@ -67,17 +67,17 @@ export default function HowPage() {
           One honest score.
         </h1>
         <p className="fit-lede max-w-xl leading-relaxed text-onbg-soft">
-          AI and rules, not a chatbot. If the AI is down, the rules and the trained model still answer, and the app says so.
+          A trained model and plain rules, not a chatbot. If the classifier cannot load, the rules and the link check still answer, and the app says so.
         </p>
       </header>
 
       <ol className="grid gap-4 sm:grid-cols-3">
         {STEPS.map((s, i) => (
           <li key={s.n} className="plate wipe flex flex-col p-[clamp(1.1rem,3.2svh,1.9rem)]" style={delay(80 + i * 90)}>
-            <span className="text-sm tracking-[0.2em] text-[#8fbf6a]">{s.n}</span>
+            <span className="brut-tag brut-pop brut-white w-fit tabular-nums">{s.n}</span>
             <h2 className="mt-2 text-[clamp(1.5rem,4.2svh,1.95rem)] font-light tracking-tight text-onbg">{s.title}</h2>
             <p className="mt-2 flex-1 text-[clamp(0.8rem,1.95svh,0.95rem)] leading-relaxed text-onbg-soft">{s.body}</p>
-            <span className="mt-[clamp(0.6rem,2svh,1.25rem)] inline-flex w-fit rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-xs font-medium text-onbg">
+            <span className="brut-tag brut-white mt-[clamp(0.6rem,2svh,1.25rem)] w-fit normal-case tracking-normal">
               {s.tag}
             </span>
           </li>
@@ -88,19 +88,20 @@ export default function HowPage() {
       <section className="rise pt-[clamp(2rem,9svh,5rem)]" aria-labelledby="signals-h" style={delay(200)}>
         <h2 id="signals-h" className="display text-[clamp(1.8rem,5vw,3rem)] text-onbg">Four signals, blended</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-onbg-soft">
-          No single check decides alone. The AI is the main voice; the rules, the trained model and the link lookup keep it honest and
-          keep working when the AI is unavailable.
+          No single check decides alone. The classifier is the main voice; the rules and the link lookup keep it honest and keep
+          working if the classifier is unavailable.
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {SIGNALS.map((s) => (
             <li key={s.name} className="plate p-5 sm:p-6">
-              <h3 className="text-xl font-light text-onbg">{s.name}</h3>
+              <span className="brut-tag brut-white">{s.tag}</span>
+              <h3 className="mt-3 text-xl font-light text-onbg">{s.name}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-onbg-soft">{s.note}</p>
             </li>
           ))}
         </ul>
         <p className="mt-4 text-sm text-onbg-soft">
-          Blend: 70% AI + 30% rules, then 30% learned model, plus a bump for brand-new domains.
+          Blend: the calibrated classifier and the rule score combine (either can raise the score), the classifier is capped when no rule fires, plus a bump for brand-new domains.
         </p>
       </section>
 
@@ -110,10 +111,15 @@ export default function HowPage() {
           Each one is highlighted on the exact words that triggered it, with a one-line reason you can read in English or Hinglish.
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {FLAGS.map(([title, why]) => (
-            <li key={title} className="rounded-[24px] border border-white/10 bg-[rgba(22,27,19,0.78)] p-4 backdrop-blur-sm">
-              <h3 className="text-base font-medium text-onbg">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-onbg-soft">{why}</p>
+          {FLAGS.map(([title, why], i) => (
+            <li key={title} className="rounded-[24px] border border-line bg-paper p-4">
+              <div className="flex items-center gap-2.5">
+                <span className="brut-tag brut-red !size-7 shrink-0 justify-center !px-0 !py-0 text-xs tabular-nums">
+                  {i + 1}
+                </span>
+                <h3 className="text-base font-semibold text-ink">{title}</h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-mute">{why}</p>
             </li>
           ))}
         </ul>
@@ -124,9 +130,8 @@ export default function HowPage() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           {BANDS.map((b) => (
             <li key={b.range} className="plate p-5 sm:p-6">
-              <span className="inline-block h-2 w-10 rounded-full" style={{ background: b.tone }} />
-              <p className="mt-4 text-sm tracking-[0.18em] text-onbg-soft">{b.range}</p>
-              <h3 className="mt-1 text-2xl font-light text-onbg">{b.label}</h3>
+              <span className={`brut-stamp ${b.tone}`}>{b.range}</span>
+              <h3 className="mt-4 text-2xl font-light text-onbg">{b.label}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-onbg-soft">{b.text}</p>
             </li>
           ))}
@@ -141,7 +146,8 @@ export default function HowPage() {
             something real: how many canteen lunches it costs you.
           </p>
           <p className="mt-4 text-sm text-onbg-soft">
-            Limits we are upfront about: the dataset is synthetic, rules are patterns that can miss new wording, WHOIS can fail, and
+            <span className="brut-tag brut-white mr-2">Limits</span>
+            What we are upfront about: the dataset is synthetic, rules are patterns that can miss new wording, WHOIS can fail, and
             English plus Hinglish only. A low score is a signal, never a guarantee.
           </p>
         </div>
@@ -152,7 +158,7 @@ export default function HowPage() {
           href="/check?demo=priya"
           data-spec
           suppressHydrationWarning
-          className="rim-button inline-flex min-h-12 items-center rounded-full bg-paper px-7 text-sm font-semibold text-ink shadow-[0_10px_30px_rgba(10,14,8,0.35)] transition hover:bg-white"
+          className="brut-btn rim-button min-h-12 px-7"
         >
           Try the demo student
         </Link>
@@ -160,7 +166,7 @@ export default function HowPage() {
           href="/check"
           data-spec
           suppressHydrationWarning
-          className="rim-button inline-flex min-h-12 items-center rounded-full border border-white/20 bg-white/[0.07] px-7 text-sm font-semibold text-onbg transition hover:bg-white/15"
+          className="lg-chip rim-button inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold"
         >
           Check a message
         </Link>
@@ -168,7 +174,7 @@ export default function HowPage() {
           href="/buy"
           data-spec
           suppressHydrationWarning
-          className="rim-button inline-flex min-h-12 items-center rounded-full border border-white/20 bg-white/[0.07] px-7 text-sm font-semibold text-onbg transition hover:bg-white/15"
+          className="lg-chip rim-button inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold"
         >
           Before you buy
         </Link>

@@ -38,8 +38,8 @@ export default function HighlightedText({ text, flags }: Props) {
 
       <div role="status" className="mt-3">
         {activeFlag && activeFlag.kind === "flag" && (
-          <p className="rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5 text-sm leading-relaxed text-ink">
-            <span className="font-semibold text-scam">Why this is flagged: </span>
+          <p className="brut-well p-3.5 text-sm leading-relaxed">
+            <span className="brut-tag brut-red mr-2">Why flagged</span>
             {activeFlag.flag.reason}
           </p>
         )}

@@ -23,33 +23,37 @@ function titleFor(type: string): string {
 interface Props {
   text: string;
   flags: Flag[];
+  /** Show only the first `limit` flags (numbering is kept); the caller offers a "more" control for the rest. */
+  limit?: number;
 }
 
-export default function FlagList({ text, flags }: Props) {
+export default function FlagList({ text, flags, limit }: Props) {
   if (flags.length === 0) {
     return <p className="text-sm text-mute">No specific warning signs were found in this message.</p>;
   }
 
   return (
     <ol className="space-y-3">
-      {flags.map((f, i) => {
+      {(limit === undefined ? flags : flags.slice(0, limit)).map((f, i) => {
         const valid =
           Number.isInteger(f.start) && Number.isInteger(f.end) && f.start >= 0 && f.end > f.start && f.end <= text.length;
         const quoted = valid ? text.slice(f.start, f.end) : "";
         return (
-          <li key={`${f.type}-${f.start}-${i}`} className="rounded-[24px] border border-line bg-soft p-3.5">
+          <li key={`${f.type}-${f.start}-${i}`} className="brut-well p-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold tabular-nums text-white">
+              <span
+                className="brut-tag brut-red !size-7 shrink-0 justify-center !px-0 !py-0 text-sm tabular-nums"
+              >
                 {i + 1}
               </span>
               <p className="text-sm font-semibold text-ink">{titleFor(f.type)}</p>
             </div>
             {quoted && (
-              <blockquote className="mt-2 break-words border-l-2 border-scam pl-3 text-sm italic text-mute">
+              <blockquote className="mt-2.5 inline-block max-w-full break-words rounded-[4px] border-[1.5px] border-[#12150f] bg-[#ffd93d] px-2 py-0.5 text-sm font-medium text-[#12150f]">
                 &ldquo;{quoted}&rdquo;
               </blockquote>
             )}
-            <p className="mt-2 text-sm leading-relaxed text-ink">{f.reason}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink">{f.reason}</p>
           </li>
         );
       })}
