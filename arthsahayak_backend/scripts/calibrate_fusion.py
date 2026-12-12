@@ -3,8 +3,8 @@
     python scripts/calibrate_fusion.py                 # fit on train, report train / dev / hard
     python scripts/calibrate_fusion.py --split test    # final numbers: run ONCE, after the code is frozen
 
-It runs the REAL saved classifier on our labelled messages (backend/data/dataset/*.jsonl and
-backend/data/hard_cases.jsonl), fits the Platt scaling constants (PLATT_A, PLATT_B in
+It runs the REAL saved classifier on our labelled messages (data/eval/dataset/*.jsonl and
+data/eval/hard_cases.jsonl), fits the Platt scaling constants (PLATT_A, PLATT_B in
 app/services/analyze.py) on the TRAIN split only, then reports the fused score exactly as the
 API computes it (classifier + red-flag rules; WHOIS off, no domain bump).
 Rule of the project: train = fit, dev = tune, test = final numbers once, hard = honest check.
@@ -28,7 +28,7 @@ from sklearn.linear_model import LogisticRegression  # noqa: E402
 import classifier_model  # noqa: E402
 from app.services import analyze, red_flags  # noqa: E402
 
-DATA = ROOT.parent / "backend" / "data"
+DATA = ROOT / "data" / "eval"
 FILES = {"train": DATA / "dataset" / "train.jsonl", "dev": DATA / "dataset" / "dev.jsonl",
          "test": DATA / "dataset" / "test.jsonl", "hard": DATA / "hard_cases.jsonl"}
 

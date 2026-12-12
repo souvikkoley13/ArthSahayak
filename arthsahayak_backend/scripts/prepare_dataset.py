@@ -1,6 +1,6 @@
 """Validate, clean and split the 1,000-message dataset (owner: P2).
 
-Usage (from backend/):
+Usage (from arthsahayak_backend/):
     python scripts/prepare_dataset.py            # writes data/dataset/{train,dev,test}.jsonl
     python scripts/prepare_dataset.py --check    # only validate, write nothing (CI uses this)
 
@@ -23,9 +23,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw" / "indian_student_scam_dataset_1000.jsonl"
-OUT = ROOT / "data" / "dataset"
+ROOT = Path(__file__).resolve().parent.parent / "data" / "eval"
+RAW = ROOT / "raw" / "indian_student_scam_dataset_1000.jsonl"
+OUT = ROOT / "dataset"
 
 REQUIRED = {"id": str, "text": str, "label": str, "risk_score": int, "flag_types": list,
             "explanation_en": str, "explanation_hinglish": str}
