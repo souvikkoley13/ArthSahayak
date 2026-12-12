@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arthsahayak.vercel.app/check?demo=priya"><img src="docs/live-button.svg" alt="Open the live app: arthsahayak.vercel.app" width="100%"></a>
+  <a href="https://arthsahayak.vercel.app/"><img src="docs/live-button.svg" alt="Open the live app: arthsahayak.vercel.app" width="100%"></a>
 </p>
 
 <p align="center">
