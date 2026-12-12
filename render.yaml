@@ -15,7 +15,9 @@ services:
       - key: GEMINI_API_KEY
         sync: false          # you paste the value in the dashboard; never in git
       - key: LLM_MODEL
-        value: gemini-3.6-flash
+        value: gemini-3.5-flash-lite   # fastest (~0.7 s); probed 12 Dec 2026
+      - key: LLM_FALLBACK_MODEL
+        value: gemini-3.5-flash        # used when the primary returns 429/5xx (own quota bucket)
       - key: LLM_EFFORT
         value: low
       - key: LLM_TIMEOUT_S
