@@ -1,0 +1,86 @@
+{
+ "caught": 90,
+ "missed": 8,
+ "false_alarms": 0,
+ "correct_real": 90,
+ "precision": 1.0,
+ "recall": 0.918,
+ "f1": 0.957,
+ "false_alarm_rate": 0.0,
+ "split": "dev",
+ "messages": 188,
+ "modes": {
+  "rules_only": 188
+ },
+ "bands": {
+  "scam": {
+   "scam": 90,
+   "caution": 8
+  },
+  "real": {
+   "safe": 90
+  }
+ },
+ "per_flag_type": {
+  "impersonation": {
+   "found": 17,
+   "of": 47,
+   "recall": 0.36
+  },
+  "no_interview": {
+   "found": 43,
+   "of": 54,
+   "recall": 0.8
+  },
+  "off_platform_contact": {
+   "found": 33,
+   "of": 33,
+   "recall": 1.0
+  },
+  "personal_data": {
+   "found": 31,
+   "of": 31,
+   "recall": 1.0
+  },
+  "short_link": {
+   "found": 40,
+   "of": 40,
+   "recall": 1.0
+  },
+  "suspicious_link": {
+   "found": 25,
+   "of": 25,
+   "recall": 1.0
+  },
+  "task_scam": {
+   "found": 33,
+   "of": 33,
+   "recall": 1.0
+  },
+  "unrealistic_pay": {
+   "found": 51,
+   "of": 51,
+   "recall": 1.0
+  },
+  "upfront_fee": {
+   "found": 11,
+   "of": 11,
+   "recall": 1.0
+  },
+  "upi_collect": {
+   "found": 16,
+   "of": 16,
+   "recall": 1.0
+  },
+  "urgency": {
+   "found": 54,
+   "of": 76,
+   "recall": 0.71
+  }
+ },
+ "seconds": {
+  "median": 0.005,
+  "p95": 0.82,
+  "max": 4.02
+ }
+}
