@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+/* Public address of the deployed API (not a secret). It is the fallback for production builds, so the site works even when
+   NEXT_PUBLIC_API_URL is not set on the host; set that variable to point somewhere else. In development it is localhost. */
+const PRODUCTION_API = "https://arthsahayak-api.onrender.com";
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "production" ? PRODUCTION_API : "http://localhost:8000")
+).replace(/\/+$/, "");
 
 /* ---------- Schemas ---------- */
 
