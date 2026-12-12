@@ -1,0 +1,87 @@
+# ArthSahayak FastAPI backend
+
+Two independent services are exposed through one FastAPI app:
+
+- Scam detection: `POST /api/scam/text`, `POST /api/scam/image`
+- Student deal finder: `POST /api/deals/search`
+- Health: `GET /health`
+- Interactive API documentation: `/docs`
+
+The original non-AI deal-finder implementation is preserved in `model2.py`. The scam model's OCR, embedding, classifier and Gemini client are loaded lazily in `classifier_model.py` so importing the API does not immediately load all ML resources. Gemini is only used for the existing image-message translation step; text prediction uses the trained classifier.
+
+## Required model artifact
+
+Place the trained `scam_classifier.pkl` in this directory, or set `SCAM_MODEL_PATH` to its location. This file was not part of the source uploads, so it is intentionally not fabricated or replaced.
+
+## Setup (Windows PowerShell)
+
+Use Python 3.11 or 3.12 for the first deployment build and verify that EasyOCR/PyTorch wheels are available for your chosen runtime. The current project was developed on Python 3.14; the entire ML dependency stack must be tested before selecting that runtime.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+# Edit .env and set GEMINI_API_KEY if image translation is required.
+uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` for interactive API docs.
+
+## Run tests
+
+```powershell
+pytest -v
+```
+
+Tests mock model/search calls; they do not scrape retailers or download ML models. Run separate manual smoke tests for live integrations.
+
+## API examples
+
+### Text scam check
+
+```json
+{"message":"Your account is blocked. Verify your details immediately."}
+```
+
+### Deal search
+
+```json
+{
+  "product":"Sony WH-CH720N headphones",
+  "found_price":7990,
+  "budget":6500,
+  "product_url":null
+}
+```
+
+### Screenshot upload
+
+Send `multipart/form-data` with field name `file`. JPEG, PNG and WebP are accepted, up to `MAX_IMAGE_BYTES`.
+
+## Frontend configuration
+
+Set the Vercel environment variable `NEXT_PUBLIC_API_URL` to the deployed API origin. Set `FRONTEND_ORIGINS` on the backend to the exact Vercel origin (and localhost origins for development). Do not put Gemini keys in frontend environment variables.
+
+The frontend can send a JSON `POST` to `${NEXT_PUBLIC_API_URL}/api/scam/text` with
+`{"message":"..."}`. Successful text and image scam responses include the existing
+`prediction`, `scam_probability` (percentage), and `risk` fields, plus:
+
+- `reasoning`: a readable summary of the classifier result and detected indicators.
+- `signals`: matched indicator labels, which can be displayed as evidence badges.
+
+The classifier does not provide per-word feature attribution. The indicators are
+English-language pattern checks, not proof; a `LEGIT` result is not a safety guarantee.
+Image requests use `POST ${NEXT_PUBLIC_API_URL}/api/scam/image` with a
+`multipart/form-data` field named `file`.
+
+## Deployment notes
+
+- Deploy this folder as a Python service, not as a Vercel static frontend function.
+- Ensure the host has enough memory and disk for EasyOCR, FastEmbed and their model assets.
+- Set `USE_GPU=false` unless the host provides a supported CUDA GPU.
+- Set `GEMINI_API_KEY` only on the backend if image translation is needed.
+- Retailer scraping is inherently best-effort; anti-bot/robots restrictions are not bypassed. `No better deals found yet.` is a user-facing summary, not proof that no deal exists anywhere.
+- The in-process cache is not shared between multiple worker processes. Start with one worker unless you move caching to a shared service.
+- Add hosting-level request timeouts/rate limits and monitor memory before increasing worker count.
