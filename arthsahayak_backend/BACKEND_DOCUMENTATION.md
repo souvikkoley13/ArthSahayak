@@ -351,9 +351,8 @@ finder is conventional search and data extraction.
 | Saved scam classifier and label encoder | Classifies the normalized vector and calculates class probabilities | Predicted label, scam-class probability, and risk band | `joblib.load()` reads `model` and `encoder` from `scam_classifier.pkl` or `SCAM_MODEL_PATH`; prediction uses the estimator's `predict_proba()` and `predict()` | `classifier_model.predict_scam()` |
 | Explanation rules | Adds transparent English-language pattern indicators to the model output | `reasoning` string and `signals` array | Local compiled regular expressions; no AI API | `app.services.scam_explanation.explain_prediction()` |
 
-The code does not establish a specific estimator family for the serialized
-classifier. This document therefore describes it as the saved
-scikit-learn-compatible classifier rather than guessing its algorithm.
+The serialized classifier is a scikit-learn `LogisticRegression` (with a `LabelEncoder`) trained with
+scikit-learn 1.8.0; `requirements.txt` pins that version so unpickling is exact.
 
 ### Scam text workflow
 
@@ -1046,3 +1045,29 @@ OCR, Gemini, and hosted CORS flows still need manual verification.
   multipart boundary.
 - Handle `422`, `413`, `415`, and `503` responses and show a useful retry or
   validation message to the user.
+
+## 10. Frontend adapter (`/analyze`, `/before-you-buy`)
+
+Added 13 Dec 2026 so the Next.js app can use this API unchanged (`frontend/lib/api.ts` is the contract).
+Code: `app/api/adapter_routes.py`, `app/schemas/adapter.py`, `app/services/{analyze,red_flags,domain_age,catalog}.py`,
+data in `data/`, tests in `tests/test_adapter.py`.
+
+- **`POST /analyze`** `{text?, image_b64?, lang}`: a screenshot (raw base64 or data URL; size and file signature checked) goes through
+  the existing OCR + translation pipeline and the translated text is then scored like pasted text. The score fuses the calibrated
+  classifier probability, the red-flag rule score (noisy-OR) and a young-domain bump. `flags` carry exact UTF-16 character offsets,
+  sorted and non-overlapping, with English or Hinglish reasons (`lang`). `mode` is `full`, or `rules_only` when the classifier cannot load.
+- **`POST /before-you-buy`**: category and cheaper picks come from the curated catalogue in `data/`; with `LIVE_DEALS=true` verified
+  listings from `deal_service` (8 s limit, any failure ignored) are put first.
+- **Screenshots:** by default Gemini (vision) reads and translates the picture (`app/services/vision_reader.py`; primary
+  `GEMINI_MODEL`, fallback `LLM_FALLBACK_MODEL` on 429/5xx). `OCR_ENGINE=easyocr` switches back to the original EasyOCR pipeline
+  (`requirements-ocr.txt`, about 1 GB more RAM).
+- **Startup:** the embedding model and classifier are loaded in a background thread (`scam_service.warm_up`), so the first scam
+  check is not slow.
+- **Memory (fits Render free, 512 MB):** peak 265 MB measured under a 512 MB cgroup with 10% of a CPU, 30 concurrent requests and a
+  screenshot, no OOM kills. How: the ONNX weights are memory-mapped (`app/model_store.py`, `app/embedder.py`: 330 MB -> 110 MB), the
+  vocabulary is loaded by SentencePiece instead of the Hugging Face tokenizer (290 MB -> 55 MB), PyTorch/EasyOCR/FastEmbed are not
+  installed, and the model is downloaded once at build time (`scripts/fetch_models.py`). The embeddings are identical to the original
+  FastEmbed pipeline on 125 test texts; token ids match the Hugging Face tokenizer except 4 rare tie-breaks in 4,564 strings, and the
+  evaluation numbers are unchanged.
+- **Evaluation:** `python scripts/calibrate_fusion.py` (see the root README for the numbers and their limits).
+- **Extra env vars:** `FRONTEND_ORIGIN_REGEX` (optional CORS regex), `WHOIS_LIVE`, `LIVE_DEALS`, `LIVE_DEALS_TIMEOUT_S`, `OCR_ENGINE`, `EMBEDDING_MODEL_DIR`, `VISION_TIMEOUT_S`; see `.env.example`.
