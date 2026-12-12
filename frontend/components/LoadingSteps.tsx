@@ -60,22 +60,18 @@ export default function LoadingSteps({ image = false }: Props) {
             <li
               key={label}
               aria-current={current ? "step" : undefined}
-              className={`flex min-h-11 items-center gap-3 rounded-[24px] border px-3.5 py-2 text-sm transition ${
-                done
-                  ? "border-emerald-200 bg-emerald-50/60 text-safe"
-                  : current
-                    ? "border-ink/20 bg-soft font-semibold text-ink"
-                    : "border-line/70 bg-paper text-mute"
+              className={`flex min-h-11 items-center gap-3 px-3.5 py-2 text-sm transition ${
+                current
+                  ? "brut brut-yellow font-bold"
+                  : done
+                    ? "brut-well font-semibold text-ink"
+                    : "brut-well text-mute"
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums ${
-                  done
-                    ? "border-safe bg-safe text-white"
-                    : current
-                      ? "border-ink bg-ink text-white"
-                      : "border-line text-mute"
+                className={`brut-tag !size-6 shrink-0 justify-center !px-0 !py-0 text-xs tabular-nums ${
+                  done ? "brut-lime" : current ? "brut-white" : "brut-white opacity-60"
                 }`}
               >
                 {done ? "✓" : i + 1}

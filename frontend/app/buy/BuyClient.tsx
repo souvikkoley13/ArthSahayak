@@ -96,7 +96,7 @@ export default function BuyClient() {
             disabled={loading}
             maxLength={120}
             placeholder="e.g. boAt earbuds"
-            className="min-h-12 w-full rounded-[24px] border border-white/15 bg-white/[0.07] px-4 text-base text-onbg placeholder:text-white/55 focus:border-white/40 disabled:opacity-60"
+            className="lg-field min-h-12 w-full px-4 text-base disabled:opacity-60"
           />
         </div>
 
@@ -114,7 +114,7 @@ export default function BuyClient() {
               onChange={(e) => setPrice(digitsOnly(e.target.value))}
               disabled={loading}
               placeholder="4000"
-              className="min-h-12 w-full rounded-[24px] border border-white/15 bg-white/[0.07] px-4 text-base tabular-nums text-onbg placeholder:text-white/55 focus:border-white/40 disabled:opacity-60"
+              className="lg-field min-h-12 w-full px-4 text-base tabular-nums disabled:opacity-60"
             />
           </div>
           <div>
@@ -130,7 +130,7 @@ export default function BuyClient() {
               onChange={(e) => setBudget(digitsOnly(e.target.value))}
               disabled={loading}
               placeholder="1800"
-              className="min-h-12 w-full rounded-[24px] border border-white/15 bg-white/[0.07] px-4 text-base tabular-nums text-onbg placeholder:text-white/55 focus:border-white/40 disabled:opacity-60"
+              className="lg-field min-h-12 w-full px-4 text-base tabular-nums disabled:opacity-60"
             />
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function BuyClient() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-12 w-full items-center justify-center rim-button rounded-full bg-paper px-7 text-sm font-semibold text-ink shadow-[0_10px_30px_rgba(10,14,8,0.35)] transition hover:bg-white disabled:opacity-60 sm:w-auto"
+            className="brut-btn rim-button min-h-12 w-full px-7 disabled:opacity-60 sm:w-auto"
             data-spec
             suppressHydrationWarning
           >
@@ -151,9 +151,10 @@ export default function BuyClient() {
       {error && (
         <p
           role="alert"
-          className="rounded-[24px] border border-rose-200 bg-rose-50 p-4 text-base font-medium text-scam"
+          className="brut brut-white flex items-start gap-3 p-4 text-base font-medium"
         >
-          {error}
+          <span className="brut-tag brut-red shrink-0">Oops</span>
+          <span>{error}</span>
         </p>
       )}
 
@@ -174,12 +175,8 @@ export default function BuyClient() {
                       result.saving > 0 ? "sm:col-span-8" : "sm:col-span-12"
                     }`}
                   >
-                    <span className="inline-flex items-center rounded-full border border-amber-200 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-caution">
-                      Insight
-                    </span>
-                    <p className="mt-2.5 text-base font-medium leading-relaxed text-ink">
-                      {result.nudge}
-                    </p>
+                    <span className="brut-tag brut-white">Insight</span>
+                    <p className="brut-headline mt-3 text-xl sm:text-2xl">{result.nudge}</p>
                   </div>
                 )}
 
@@ -189,10 +186,8 @@ export default function BuyClient() {
                       result.nudge ? "sm:col-span-4" : "sm:col-span-12"
                     }`}
                   >
-                    <span className="inline-flex w-fit items-center rounded-full border border-emerald-200 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-safe">
-                      Potential savings
-                    </span>
-                    <p className="mt-3 text-3xl font-medium tracking-tight tabular-nums text-safe">
+                    <span className="brut-tag brut-white w-fit">Potential savings</span>
+                    <p className="brut brut-lime mt-3 w-fit px-4 py-2 text-4xl font-bold tracking-tight tabular-nums">
                       {rupees(result.saving)}
                     </p>
                   </div>
@@ -220,7 +215,7 @@ export default function BuyClient() {
                     <li key={perk} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-medium text-safe"
+                        className="brut-tag brut-lime mt-0.5 !size-6 shrink-0 justify-center !px-0 !py-0 text-xs"
                       >
                         ✓
                       </span>
