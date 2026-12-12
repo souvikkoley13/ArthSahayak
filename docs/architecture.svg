@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4036"/><stop offset="1" stop-color="#1f2a24"/></linearGradient>
+<radialGradient id="moss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cbf5a" stop-opacity=".42"/><stop offset="1" stop-color="#7cbf5a" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".80"/><stop offset=".5" stop-color="#eef3e6" stop-opacity=".62"/><stop offset="1" stop-color="#cfe3bd" stop-opacity=".55"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".38"/></filter>
+<marker id="ah" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#f3f6f1"/></marker>
+<marker id="ai" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#12150f"/></marker></defs>
+<rect width="1200" height="640" fill="url(#bg)"/>
+<circle cx="144.0" cy="608.0" r="448.0" fill="url(#moss)"/><circle cx="1080.0" cy="64.0" r="352.0" fill="url(#moss)" opacity=".7"/>
+<g><rect x="24" y="40" width="150" height="92" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="24" y="40" width="150" height="46.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="25" y="41" width="148" height="90" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<text x="99" y="80" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="800" fill="#12150f" text-anchor="middle" opacity="1">PHONE</text>
+<text x="99" y="106" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="middle" opacity="1">or laptop</text>
+<line x1="184" y1="86" x2="230" y2="86" stroke="#f3f6f1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>
+<g><rect x="240" y="40" width="200" height="92" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="240" y="40" width="200" height="46.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="241" y="41" width="198" height="90" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<text x="340" y="78" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f" text-anchor="middle" opacity="1">NEXT.JS</text>
+<text x="340" y="104" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#4b5044" text-anchor="middle" opacity="1">on Vercel</text>
+<line x1="450" y1="86" x2="500" y2="86" stroke="#f3f6f1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>
+<g><rect x="510" y="20" width="666" height="430" rx="30" fill="url(#glass)" filter="url(#sh)"/><rect x="510" y="20" width="666" height="215.0" rx="30" fill="url(#gloss)" opacity=".5"/><rect x="511" y="21" width="664" height="428" rx="29" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="532" y="40" width="246" height="36" rx="8" fill="#12150f"/><rect x="530" y="38" width="246" height="36" rx="8" fill="#12150f" stroke="#12150f" stroke-width="2"/></g>
+<text x="653" y="62" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#fffdf3" text-anchor="middle" opacity="1">FASTAPI  ·  RENDER FREE</text>
+<g><rect x="532" y="96" width="300" height="116" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="532" y="96" width="300" height="58.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="533" y="97" width="298" height="114" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="550" y="114" width="26" height="26" rx="5" fill="#12150f"/><rect x="548" y="112" width="26" height="26" rx="5" fill="#ff5a49" stroke="#12150f" stroke-width="2"/></g>
+<text x="586" y="133" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">CLASSIFIER</text>
+<text x="550" y="168" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">MiniLM embedding + sklearn</text>
+<text x="550" y="192" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">scores the whole message</text>
+<g><rect x="856" y="96" width="300" height="116" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="856" y="96" width="300" height="58.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="857" y="97" width="298" height="114" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="874" y="114" width="26" height="26" rx="5" fill="#12150f"/><rect x="872" y="112" width="26" height="26" rx="5" fill="#ffd93d" stroke="#12150f" stroke-width="2"/></g>
+<text x="910" y="133" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">RED-FLAG RULES</text>
+<text x="874" y="168" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">11 types, exact words</text>
+<text x="874" y="192" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">EN + Hinglish reasons</text>
+<g><rect x="532" y="232" width="300" height="116" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="532" y="232" width="300" height="58.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="533" y="233" width="298" height="114" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="550" y="250" width="26" height="26" rx="5" fill="#12150f"/><rect x="548" y="248" width="26" height="26" rx="5" fill="#ffa9cf" stroke="#12150f" stroke-width="2"/></g>
+<text x="586" y="269" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">DOMAIN AGE</text>
+<text x="550" y="304" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">every link checked</text>
+<text x="550" y="328" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">new site = risk bump</text>
+<g><rect x="856" y="232" width="300" height="116" rx="20" fill="url(#glass)" filter="url(#sh)"/><rect x="856" y="232" width="300" height="58.0" rx="20" fill="url(#gloss)" opacity=".5"/><rect x="857" y="233" width="298" height="114" rx="19" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="874" y="250" width="26" height="26" rx="5" fill="#12150f"/><rect x="872" y="248" width="26" height="26" rx="5" fill="#9bd8ff" stroke="#12150f" stroke-width="2"/></g>
+<text x="910" y="269" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">GEMINI VISION</text>
+<text x="874" y="304" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#2b3024" text-anchor="start" opacity="1">reads screenshots</text>
+<text x="874" y="328" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#4b5044" text-anchor="start" opacity="1">screenshots only</text>
+<line x1="680" y1="356" x2="680" y2="386" stroke="#12150f" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ai)"/>
+<g><rect x="535" y="391" width="300" height="48" rx="10" fill="#12150f"/><rect x="532" y="388" width="300" height="48" rx="10" fill="#12150f" stroke="#12150f" stroke-width="2"/></g>
+<text x="682" y="420" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#fffdf3" text-anchor="middle" opacity="1">FUSION</text>
+<line x1="842" y1="412" x2="900" y2="412" stroke="#12150f" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ai)"/>
+<g><rect x="911" y="385" width="256" height="60" rx="8" fill="#12150f"/><rect x="908" y="382" width="256" height="60" rx="8" fill="#b8f24b" stroke="#12150f" stroke-width="3"/></g>
+<text x="1036" y="410" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="800" fill="#12150f" text-anchor="middle" opacity="1">0–100 SCORE</text>
+<text x="1036" y="431" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#12150f" text-anchor="middle" opacity="1">+ exact flags + safer gigs</text>
+<g><rect x="24" y="160" width="440" height="150" rx="22" fill="url(#glass)" filter="url(#sh)"/><rect x="24" y="160" width="440" height="75.0" rx="22" fill="url(#gloss)" opacity=".5"/><rect x="25" y="161" width="438" height="148" rx="21" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<text x="44" y="196" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">FITS THE FREE TIER</text>
+<text x="44" y="226" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#2b3024" text-anchor="start" opacity="1">▸ peak 265 MB (limit 512 MB)</text>
+<text x="44" y="252" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#2b3024" text-anchor="start" opacity="1">▸ model memory-mapped, no PyTorch</text>
+<text x="44" y="278" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#2b3024" text-anchor="start" opacity="1">▸ Gemini reads pictures, not local OCR</text>
+<g><rect x="24" y="328" width="440" height="122" rx="22" fill="url(#glass)" filter="url(#sh)"/><rect x="24" y="328" width="440" height="61.0" rx="22" fill="url(#gloss)" opacity=".5"/><rect x="25" y="329" width="438" height="120" rx="21" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<text x="44" y="362" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">IF A PART FAILS</text>
+<text x="44" y="392" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#2b3024" text-anchor="start" opacity="1">▸ classifier down: rules + links still answer</text>
+<text x="44" y="418" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#2b3024" text-anchor="start" opacity="1">▸ and the app says so (rules-only mode)</text>
+<text x="24" y="500" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="800" fill="#f3f6f1" text-anchor="start" opacity="1">WHAT THE SCORE MEANS</text>
+<g><rect x="24" y="516" width="352" height="92" rx="22" fill="url(#glass)" filter="url(#sh)"/><rect x="24" y="516" width="352" height="46.0" rx="22" fill="url(#gloss)" opacity=".5"/><rect x="25" y="517" width="350" height="90" rx="21" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="47" y="537" width="62" height="56" rx="7" fill="#12150f"/><rect x="44" y="534" width="62" height="56" rx="7" fill="#b8f24b" stroke="#12150f" stroke-width="2.5"/></g>
+<text x="125" y="566" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">0 – 34</text>
+<text x="125" y="592" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="800" fill="#2b3024" text-anchor="start" opacity="1">LOOKS SAFE</text>
+<g><rect x="416" y="516" width="352" height="92" rx="22" fill="url(#glass)" filter="url(#sh)"/><rect x="416" y="516" width="352" height="46.0" rx="22" fill="url(#gloss)" opacity=".5"/><rect x="417" y="517" width="350" height="90" rx="21" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="439" y="537" width="62" height="56" rx="7" fill="#12150f"/><rect x="436" y="534" width="62" height="56" rx="7" fill="#ffd93d" stroke="#12150f" stroke-width="2.5"/></g>
+<text x="517" y="566" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">35 – 69</text>
+<text x="517" y="592" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="800" fill="#2b3024" text-anchor="start" opacity="1">BE CAREFUL</text>
+<g><rect x="808" y="516" width="352" height="92" rx="22" fill="url(#glass)" filter="url(#sh)"/><rect x="808" y="516" width="352" height="46.0" rx="22" fill="url(#gloss)" opacity=".5"/><rect x="809" y="517" width="350" height="90" rx="21" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="831" y="537" width="62" height="56" rx="7" fill="#12150f"/><rect x="828" y="534" width="62" height="56" rx="7" fill="#ff5a49" stroke="#12150f" stroke-width="2.5"/></g>
+<text x="909" y="566" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#12150f" text-anchor="start" opacity="1">70 – 100</text>
+<text x="909" y="592" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="800" fill="#2b3024" text-anchor="start" opacity="1">LIKELY A SCAM</text>
+</svg>

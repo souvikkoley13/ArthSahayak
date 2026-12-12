@@ -21,7 +21,7 @@ Design rule: spacing and type scale with viewport height (`.page-fit`, `.fit-sta
 
 ## Design system (liquid glass + neo-brutalism)
 
-Glass is the surface, brutalism is the signal (details and rules in the root README, "Visual system"). In `app/globals.css`:
+Glass is the surface, brutalism is the signal (details and rules in `docs/DETAILS.md`, "Visual system"). In `app/globals.css`:
 
 - **Glass:** the pale liquid-glass recipe is applied to `.plate`, `.mesh-*` and every `bg-paper border-line` card (bevel, glare,
   blur/saturate). `.lg-chip` is the same recipe for small controls, `.lg-field` / `.brut-well` for inputs and wells.
