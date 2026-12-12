@@ -7,9 +7,9 @@
   <circle cx="620" cy="250" r="270" fill="url(#glow)"/>
   <g transform="translate(620 250) rotate(-90)">
     <circle r="148" fill="rgba(0,0,0,.2)" stroke="#3b4a37" stroke-width="34"/>
-    <circle r="148" fill="none" stroke="#ef5b4b" stroke-width="34" stroke-linecap="round" stroke-dasharray="874 56"/>
+    <circle r="148" fill="none" stroke="#ef5b4b" stroke-width="34" stroke-linecap="round" stroke-dasharray="929.9 0"/>
   </g>
-  <text x="620" y="288" text-anchor="middle" font-size="150" font-weight="700" fill="#f7f8f3">94</text>
+  <text x="620" y="282" text-anchor="middle" font-size="124" font-weight="700" fill="#f7f8f3">100</text>
   <text x="620" y="352" text-anchor="middle" font-size="42" font-weight="500" fill="#c4cab8">/ 100</text>
   <g font-size="46" font-weight="600" fill="#f7f8f3">
     <rect x="110" y="150" width="318" height="84" rx="42" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><circle cx="154" cy="192" r="13" fill="#ef5b4b"/><text x="184" y="208">Pay first</text>
