@@ -1,0 +1,98 @@
+"""Routes the Next.js frontend calls: `POST /analyze` and `POST /before-you-buy`.
+
+They keep the contract in `frontend/lib/api.ts` and delegate to the scam classifier
+(`scam_service`), the red-flag rules and the catalogue. The lower-level routes
+(`/api/scam/*`, `/api/deals/search`) stay available for direct use.
+"""
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import tempfile
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException
+from starlette.concurrency import run_in_threadpool
+
+from app.config import MAX_IMAGE_BYTES, UPLOAD_DIR
+from app.schemas.adapter import AnalyzeRequest, AnalyzeResponse, BuyRequest, BuyResponse
+from app.services import analyze, catalog, scam_service
+
+router = APIRouter(tags=["Frontend contract"])
+logger = logging.getLogger(__name__)
+MAX_TEXT_CHARS = 5000
+
+
+def _flag(name: str, default: str = "false") -> bool:
+    return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "on"}
+
+
+@router.post("/analyze", response_model=AnalyzeResponse)
+async def analyze_message(payload: AnalyzeRequest):
+    text = (payload.text or "").strip()
+    image = (payload.image_b64 or "").strip()
+    if not text and not image:
+        raise HTTPException(status_code=422, detail="Paste a message or upload a screenshot.")
+
+    model_pct: float | None
+    if image:  # a screenshot wins: its text is read, translated and then scored like a pasted message
+        try:
+            data, suffix = analyze.decode_image(image, MAX_IMAGE_BYTES)
+        except analyze.ImageError as exc:
+            raise HTTPException(status_code=exc.status, detail=str(exc)) from None
+        os.makedirs(UPLOAD_DIR, exist_ok=True)
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix, dir=UPLOAD_DIR) as tmp:
+                tmp.write(data)
+                temp_path = tmp.name
+            result = await run_in_threadpool(scam_service.process_image, temp_path)
+        except ValueError as exc:  # no text found in the picture
+            raise HTTPException(status_code=422, detail=str(exc)) from None
+        except Exception:  # noqa: BLE001 - never leak paths, keys or stack traces
+            logger.exception("Screenshot analysis failed")
+            raise HTTPException(status_code=503, detail="Screenshot reading is temporarily unavailable. Paste the text instead.") from None
+        finally:
+            if temp_path:
+                Path(temp_path).unlink(missing_ok=True)
+        text = (result.get("translated_text") or "").strip()[:MAX_TEXT_CHARS]
+        model_pct = float(result["scam_probability"])
+    else:
+        try:
+            prediction = await run_in_threadpool(scam_service.predict_text, text)
+            model_pct = float(prediction["scam_probability"])
+        except Exception:  # noqa: BLE001 - fall back to rules + domain age, and say so in `mode`
+            logger.exception("Classifier unavailable, answering from rules only")
+            model_pct = None
+
+    return await run_in_threadpool(analyze.build_response, text, model_pct, payload.lang)
+
+
+@router.post("/before-you-buy", response_model=BuyResponse)
+async def before_you_buy(payload: BuyRequest):
+    product = payload.product.strip()
+    if len(product) < 2:
+        raise HTTPException(status_code=422, detail="Tell us what you want to buy.")
+
+    live: list[dict] = []
+    if _flag("LIVE_DEALS"):
+        live = await _live_picks(product, payload.price, payload.budget)
+    return catalog.before_you_buy(product, payload.price, payload.budget, live)
+
+
+async def _live_picks(product: str, price: float, budget: float | None) -> list[dict]:
+    """Verified cheaper listings from the retailer search, or [] on any problem or timeout."""
+    try:
+        from app.services import deal_service  # imported lazily: model2 is big and does network I/O
+
+        timeout = float(os.getenv("LIVE_DEALS_TIMEOUT_S", "8"))
+        result = await asyncio.wait_for(
+            run_in_threadpool(deal_service.find_deals, product, price, budget or price, None), timeout
+        )
+        results = result.get("deal_results", {})
+        deals = results.get("result_groups", {}).get("verified_cheaper_deals", results.get("deals", []))
+        return catalog.live_picks_from_deals(deals, price)
+    except Exception:  # noqa: BLE001 - live search is a bonus; the catalogue answer is always returned
+        logger.warning("Live deal search skipped", exc_info=True)
+        return []

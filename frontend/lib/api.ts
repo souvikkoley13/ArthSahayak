@@ -156,3 +156,9 @@ export function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
 export function beforeYouBuy(req: BuyRequest): Promise<BuyResponse> {
   return post("/before-you-buy", req, BuyResponseSchema, 15_000);
 }
+
+/** Fire-and-forget request that wakes a sleeping free-tier API while the visitor is still reading the page. */
+export function warmUp(): void {
+  if (typeof window === "undefined") return;
+  fetch(`${API_URL}/health`, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+}

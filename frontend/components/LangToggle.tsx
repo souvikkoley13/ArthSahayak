@@ -29,7 +29,7 @@ export default function LangToggle({ value, onChange }: Props) {
     <div
       role="radiogroup"
       aria-label="Explanation language"
-      className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.07] p-1"
+      className="lg-chip inline-flex items-center gap-1 rounded-full p-2"
     >
       {OPTIONS.map((opt) => {
         const checked = value === opt.value;
@@ -42,10 +42,10 @@ export default function LangToggle({ value, onChange }: Props) {
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(opt.value)}
             onKeyDown={onKeyDown}
-            className={`min-h-11 rounded-full px-4 text-sm font-semibold transition ${
+            className={`min-h-10 px-4 text-sm font-semibold transition ${
               checked
-                ? "bg-paper text-ink shadow-[0_6px_16px_rgba(10,14,8,0.3)]"
-                : "text-onbg-soft hover:text-onbg"
+                ? "rounded-full border-2 border-[#12150f] bg-[#fffdf3] text-[#12150f] shadow-[2px_2px_0_#12150f]"
+                : "rounded-full border-2 border-transparent text-[#333829] hover:text-[#12150f]"
             }`}
           >
             {opt.label}

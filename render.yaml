@@ -1,11 +1,20 @@
-# Render Blueprint (owner: P2). Render > New > Blueprint > pick this repo.
+# Render Blueprint (owner: P2). Render > New > Blueprint > pick this repo. Free plan.
+# The API is arthsahayak_backend/: FastAPI + the saved scam classifier + red-flag rules.
+#
+# Sized for the free plan (512 MB): measured peak 265 MB with 10% of a CPU, no OOM (13 Dec 2026).
+#  - the embedding model runs on ONNX Runtime, memory-mapped (no PyTorch, no FastEmbed);
+#  - screenshots are read by Gemini, not by a local OCR;
+#  - the model is downloaded once at BUILD time (scripts/fetch_models.py), so a restart or a wake-up
+#    from sleep needs no download.
+# A free service sleeps after 15 minutes without traffic; .github/workflows/keepalive.yml pings /health
+# every 10 minutes to keep it awake (set the repo variable API_URL after the first deploy).
 services:
   - type: web
     name: arthsahayak-api
     runtime: python
     plan: free
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
+    rootDir: arthsahayak_backend
+    buildCommand: pip install -r requirements.txt && python scripts/fetch_models.py
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     autoDeploy: true
@@ -13,20 +22,16 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8   # full x.y.z; if Render rejects it, use a version from render.com/docs/python-version
       - key: GEMINI_API_KEY
-        sync: false          # you paste the value in the dashboard; never in git
-      - key: LLM_MODEL
-        value: gemini-3.5-flash-lite   # fastest (~0.7 s); probed 12 Dec 2026
+        sync: false          # you paste the value in the dashboard; never in git (needed for screenshots only)
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite   # reads + translates screenshots; probed 12 Dec 2026 (0.7 s)
       - key: LLM_FALLBACK_MODEL
-        value: gemini-3.5-flash        # used when the primary returns 429/5xx (own quota bucket)
-      - key: LLM_EFFORT
-        value: low
-      - key: LLM_TIMEOUT_S
-        value: "10"
-      - key: USE_MOCK
-        value: "false"
-      - key: CORS_ORIGINS
-        sync: false          # e.g. https://arthsahayak.vercel.app,http://localhost:3000
-      - key: CORS_ORIGIN_REGEX
-        sync: false          # e.g. https://arthsahayak-.*\.vercel\.app
+        value: gemini-3.5-flash        # used when the primary returns 429/5xx
+      - key: FRONTEND_ORIGINS
+        sync: false          # exact origins, no trailing slash: https://arthsahayak.vercel.app,http://localhost:3000
+      - key: FRONTEND_ORIGIN_REGEX
+        sync: false          # optional, Vercel previews: https://arthsahayak-.*\.vercel\.app
       - key: WHOIS_LIVE
         value: "true"
+      - key: LIVE_DEALS
+        value: "false"       # "true": Before-you-buy also tries the slow live retailer search
