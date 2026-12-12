@@ -415,33 +415,57 @@
   .stat dd{ font-size:calc(13.5 * var(--u)); font-weight:600; color:var(--ink); line-height:calc(21 * var(--u)); }
 
   /* ── cards ───────────────────────────────────────────────────────────── */
-  /* Frosted glass. No border (it would shift the absolutely placed copy):
-     the rim is an inset ring, lit along the top edge. The sheen is a fixed
-     diagonal highlight. Card 2 sits over the moss, so it also blurs it;
-     card 1 sits under the moss, over flat ground, so it does not need to. */
+  /* Liquid glass. Four things make the material, none of them a flat tint:
+       1. depth: a lit bevel on the top-left edge and a dimmer one on the bottom-right, plus a soft
+          luminous inner edge, so the slab has thickness (the inset shadows);
+       2. light: a broad caustic from the top-left, a faint green bounce from the moss at the
+          bottom-right, and a hot specular point (the ::before);
+       3. a rim that follows the pointer (the shared [data-spec] conic ring, thicker here);
+       4. refraction: where the glass sits over detail (the Ethos card over the moss) it blurs,
+          over-saturates and, in Chromium, bends the picture behind it at the edges with an SVG
+          displacement map (#liquid-lens, switched on by the .lens class below).
+     No border (it would shift the absolutely placed copy). Card 1 sits under the moss over flat
+     ground, so it carries no backdrop filter: there is nothing behind it to bend, and the page
+     repaints a canvas every frame. */
   .card{
     position:absolute;
-    background:
-      linear-gradient(152deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.06) 36%, rgba(255,255,255,.03) 100%),
-      rgba(214,226,200,.13);
     border-radius:calc(46 * var(--u));
+    background:
+      radial-gradient(125% 95% at 4% 0%, rgba(255,255,255,.27) 0%, rgba(255,255,255,.08) 36%, rgba(255,255,255,0) 64%),
+      radial-gradient(90% 70% at 100% 100%, rgba(176,222,150,.14) 0%, rgba(176,222,150,0) 62%),
+      rgba(224,236,212,.075);
     box-shadow:
-      inset 0 0 0 1px rgba(255,255,255,.17),
-      inset 0 calc(1.5 * var(--u)) 0 rgba(255,255,255,.34),
-      inset 0 calc(-24 * var(--u)) calc(44 * var(--u)) rgba(10,14,8,.16),
+      inset 0 0 0 1px rgba(255,255,255,.13),
+      inset calc(2.5 * var(--u)) calc(2.5 * var(--u)) calc(3 * var(--u)) calc(-1 * var(--u)) rgba(255,255,255,.62),
+      inset calc(-2.5 * var(--u)) calc(-2.5 * var(--u)) calc(3 * var(--u)) calc(-1 * var(--u)) rgba(255,255,255,.30),
+      inset 0 0 calc(30 * var(--u)) calc(2 * var(--u)) rgba(255,255,255,.075),
+      inset 0 calc(-34 * var(--u)) calc(52 * var(--u)) calc(-22 * var(--u)) rgba(10,14,8,.16),
+      0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(10,14,8,.20),
       0 calc(30 * var(--u)) calc(70 * var(--u)) rgba(10,14,8,.34);
     transition:box-shadow .8s var(--ease);
   }
   .card--stove{
-    -webkit-backdrop-filter:blur(calc(20 * var(--u))) saturate(1.45);
-    backdrop-filter:blur(calc(20 * var(--u))) saturate(1.45);
+    -webkit-backdrop-filter:blur(calc(13 * var(--u))) saturate(1.85) brightness(1.07);
+    backdrop-filter:blur(calc(13 * var(--u))) saturate(1.85) brightness(1.07);
   }
+  /* the specular layer: a soft diagonal glare, and the small hot point where the light hits the curve */
   .card::before{
     content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-    background:linear-gradient(118deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.13) 34%, rgba(255,255,255,.02) 46%, rgba(255,255,255,0) 58%);
-    opacity:.85; transition:opacity .6s var(--ease);
+    background:
+      radial-gradient(calc(58 * var(--u)) calc(30 * var(--u)) at 13% 6.5%, rgba(255,255,255,.62) 0%, rgba(255,255,255,.16) 46%, rgba(255,255,255,0) 100%),
+      linear-gradient(118deg, rgba(255,255,255,0) 17%, rgba(255,255,255,.17) 29%, rgba(255,255,255,.035) 43%, rgba(255,255,255,0) 56%);
+    opacity:.8; transition:opacity .6s var(--ease);
   }
   .card:hover::before{ opacity:1; }
+  /* the pointer-lit rim: the dock's conic ring, thicker, and kept in the card's own layer so the
+     moss still drapes over the card's shoulder */
+  .card[data-spec]::after{ z-index:auto; padding:calc(1.7 * var(--u)); }
+  /* Chromium only (backdrop-filter does not accept url() elsewhere). The class is set by the script
+     below, and removed again on a machine that cannot hold the frame rate. */
+  .lens .card--stove{
+    -webkit-backdrop-filter:url(#liquid-lens) blur(calc(10 * var(--u))) saturate(1.9) brightness(1.08);
+    backdrop-filter:url(#liquid-lens) blur(calc(10 * var(--u))) saturate(1.9) brightness(1.08);
+  }
   /* No z-index here on purpose. z-index:auto keeps the card out of its own
      stacking context, so the body paints under #scene (the moss drapes over
      its shoulder) while .knob, at z 4, still sits in front of the moss. */
@@ -544,7 +568,16 @@
   .card--stove .knob{ width:calc(54 * var(--u)); height:calc(54 * var(--u)); right:calc(26 * var(--u)); bottom:calc(26 * var(--u)); }
   .card .knob svg, .knob--about svg{ width:calc(19 * var(--u)); height:calc(19 * var(--u)); display:block; color:#3f453a; }
   .card .knob:hover, .knob--about:hover{ transform:scale(1.1) rotate(8deg); background:#fff; }
-  .card:hover{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), inset 0 calc(1.5 * var(--u)) 0 rgba(255,255,255,.44), inset 0 calc(-24 * var(--u)) calc(44 * var(--u)) rgba(10,14,8,.16), 0 calc(38 * var(--u)) calc(84 * var(--u)) rgba(10,14,8,.42); }
+  .card:hover{
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.2),
+      inset calc(2.5 * var(--u)) calc(2.5 * var(--u)) calc(3 * var(--u)) calc(-1 * var(--u)) rgba(255,255,255,.78),
+      inset calc(-2.5 * var(--u)) calc(-2.5 * var(--u)) calc(3 * var(--u)) calc(-1 * var(--u)) rgba(255,255,255,.40),
+      inset 0 0 calc(34 * var(--u)) calc(3 * var(--u)) rgba(255,255,255,.11),
+      inset 0 calc(-34 * var(--u)) calc(52 * var(--u)) calc(-22 * var(--u)) rgba(10,14,8,.16),
+      0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(10,14,8,.22),
+      0 calc(38 * var(--u)) calc(84 * var(--u)) rgba(10,14,8,.42);
+  }
 
   /* ── scroll cue (z 4) ────────────────────────────────────────────────── */
   .scroll{
@@ -750,7 +783,7 @@
     }
     .liquid-stage--explore{ --h:calc(74.4152 * var(--u)); }
     .play-wrap{ left:calc(515 * var(--u)); top:calc(315 * var(--u)); }
-    .play-wrap::after{ content:'Try the demo'; position:absolute; left:50%; top:calc(50% + 56 * var(--u)); transform:translateX(-50%);
+    .play-wrap::after{ content:'Before you buy'; position:absolute; left:50%; top:calc(50% + 56 * var(--u)); transform:translateX(-50%);
       font-size:calc(15 * var(--u)); letter-spacing:calc(.4 * var(--u)); color:var(--ink-soft); white-space:nowrap; pointer-events:none; }
 
     .stat{ gap:calc(11 * var(--u)); }
@@ -766,7 +799,7 @@
     .card{ border-radius:calc(44 * var(--u)); }
     .card--about{ left:calc(34 * var(--u)); top:calc(1050 * var(--u)); width:calc(692 * var(--u)); height:calc(384 * var(--u)); }
     .card--stove{ left:calc(34 * var(--u)); top:calc(1458 * var(--u)); width:calc(692 * var(--u)); height:calc(384 * var(--u)); }
-    .card--stove{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .card--stove, .lens .card--stove{ -webkit-backdrop-filter:none; backdrop-filter:none; }
     .card figure, .card--about figure, .card--stove figure{
       left:calc(16 * var(--u)); right:calc(16 * var(--u)); top:calc(16 * var(--u)); bottom:auto;
       width:auto; height:calc(240 * var(--u)); border-radius:calc(30 * var(--u));
@@ -788,6 +821,16 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Edge refraction map for the Ethos card: R bends x, G bends y, neutral (128) in the middle and
+       pulling the picture from further inside near each edge, which reads as a thick glass lip. -->
+  <filter id="liquid-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28255%2C0%2C0%29%22%2F%3E%3Cstop%20offset%3D%22.17%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22%2F%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22rgb%28128%2C0%2C0%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="mx"/>
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%280%2C255%2C0%29%22%2F%3E%3Cstop%20offset%3D%22.17%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22%2F%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22rgb%280%2C128%2C0%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%280%2C0%2C0%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="my"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <main class="hero" id="hero">
   <canvas id="scene"></canvas>
@@ -838,9 +881,9 @@
     <div class="ghost fade" style="--d:1150ms" aria-hidden="true">ARTH</div>
 
     <!-- card 1 sits *behind* the canvas so the moss drapes over its shoulder -->
-    <article class="card card--about mask" id="how" style="--d:760ms; --pd:10; --pr:2.2">
+    <article class="card card--about mask" id="how" data-spec style="--d:760ms; --pd:10; --pr:2.2">
       <figure class="portal" data-delay="920">
-        <span class="portal-media"><img src="/landing/inner-green-assets/card-how.svg" alt="Illustration of an ArthSahayak result: score 94 out of 100, likely a scam, with three red flags" loading="eager" decoding="async"></span>
+        <span class="portal-media"><img src="/landing/inner-green-assets/card-how.svg" alt="Illustration of an ArthSahayak result: score 100 out of 100, likely a scam, with three red flags" loading="eager" decoding="async"></span>
         <canvas class="pixel-reveal" aria-hidden="true"></canvas>
       </figure>
       <p class="label">How it works</p>
@@ -891,7 +934,7 @@
           <span class="liquid-stage liquid-stage--play" data-liquid-metal="play">
             <span class="liquid-plate plate" aria-hidden="true"></span>
             <canvas class="liquid-fx" aria-hidden="true"></canvas>
-            <button class="liquid-button liquid-button--play btn" type="button" data-href="/check?demo=priya" aria-label="Try the demo student">
+            <button class="liquid-button liquid-button--play btn" type="button" data-href="/buy?demo=priya" aria-label="Before you buy: try the earbuds example">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5.2v13.6L19 12z" fill="currentColor"/>
               </svg>
@@ -926,7 +969,7 @@
       <div><dt>Explained in</dt><dd>English + Hinglish</dd></div>
     </dl>
 
-    <article class="card card--stove mask" style="--d:880ms; --pd:22; --pr:2.4">
+    <article class="card card--stove mask" data-spec style="--d:880ms; --pd:22; --pr:2.4">
       <p class="label">Priya's story · Rs 2,601 saved</p>
       <h2>Scam skipped.</h2>
       <figure class="portal" data-delay="1080">
@@ -2054,6 +2097,25 @@ window.__seek   = v => { clock = v; drawn = null; };
     return !REDUCED && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   }
 
+  /* The edge refraction bends the live canvas behind the Ethos card, which costs a filter pass per
+     frame. It is a Chromium-only feature, so it is only switched on there, with a fine pointer and
+     without reduced motion, and it switches itself off again if the page cannot hold ~28 fps. */
+  function initLens() {
+    var ua = navigator.userAgent;
+    if (!fineHover() || !/Chrom(e|ium)\//.test(ua) || /Edg\/|OPR\//.test(ua)) return;
+    var root = document.documentElement;
+    root.classList.add('lens');
+    var frames = 0, t0 = 0;
+    function probe(t) {
+      if (!t0) { t0 = t; }
+      frames++;
+      if (t - t0 < 3000) { requestAnimationFrame(probe); return; }
+      if (document.hidden) { frames = 0; t0 = 0; requestAnimationFrame(probe); return; }
+      if (frames / ((t - t0) / 1000) < 28) root.classList.remove('lens');
+    }
+    setTimeout(function () { requestAnimationFrame(probe); }, 4500);   // after the intro has played
+  }
+
   function measureDock() {
     if (!DOCK.root) return;
     DOCK.on = fineHover();
@@ -2180,6 +2242,7 @@ window.__seek   = v => { clock = v; drawn = null; };
                reach: el.classList.contains('dock') ? 250 : 185 };
     });
     SPEC.on = fineHover();
+    initLens();
 
     measureDock();
     /* the labels set the pill widths, so the base measure is wrong until the
