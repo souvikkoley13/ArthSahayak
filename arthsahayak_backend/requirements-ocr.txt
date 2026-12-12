@@ -1,0 +1,3 @@
+# OPTIONAL: only for OCR_ENGINE=easyocr (the original local OCR). Needs about 1 GB of extra RAM; not for Render free.
+-r requirements.txt
+easyocr>=1.7
