@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="Open the live app: arthsahayak.vercel.app">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4036"/><stop offset="1" stop-color="#1f2a24"/></linearGradient>
+<radialGradient id="moss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cbf5a" stop-opacity=".5"/><stop offset="1" stop-color="#7cbf5a" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#cfe3bd" stop-opacity=".55"/></linearGradient>
+<style>@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}.arrow{animation:nudge 1.2s ease-in-out infinite}</style>
+</defs>
+<rect width="1200" height="190" fill="url(#bg)"/><circle cx="140" cy="190" r="190" fill="url(#moss)"/><circle cx="1090" cy="0" r="160" fill="url(#moss)" opacity=".7"/>
+<rect x="24" y="22" width="1152" height="146" rx="34" fill="url(#glass)"/><rect x="25" y="23" width="1150" height="144" rx="33" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+<rect x="62" y="48" width="520" height="100" rx="14" fill="#12150f"/>
+<rect x="54" y="40" width="520" height="100" rx="14" fill="#ffd93d" stroke="#12150f" stroke-width="4"/>
+<path d="M88 70 L88 110 L122 90 Z" fill="#12150f"/>
+<text x="140" y="103" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="37" font-weight="900" fill="#12150f">OPEN THE LIVE APP</text>
+<g class="arrow"><path d="M596 90 H640 M620 68 L642 90 L620 112" fill="none" stroke="#12150f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="676" y="86" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#12150f">arthsahayak.vercel.app</text>
+<text x="676" y="122" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" fill="#333829">no sign-up · works on your phone</text>
+</svg>

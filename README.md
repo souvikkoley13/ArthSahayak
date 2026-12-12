@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://arthsahayak.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/%E2%96%B6%20LIVE%20APP-arthsahayak.vercel.app-FFD93D?style=for-the-badge&labelColor=12150F"></a>
+  <a href="https://arthsahayak.vercel.app/check?demo=priya"><img src="docs/live-button.svg" alt="Open the live app: arthsahayak.vercel.app" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://arthsahayak.vercel.app"><img alt="Home" src="https://img.shields.io/badge/HOME-arthsahayak.vercel.app-FFD93D?style=for-the-badge&labelColor=12150F"></a>
   <a href="https://arthsahayak.vercel.app/check?demo=priya"><img alt="Try the demo" src="https://img.shields.io/badge/TRY%20PRIYA'S%20SCAM-1%20CLICK-FF5A49?style=for-the-badge&labelColor=12150F"></a>
   <a href="https://arthsahayak-api.onrender.com/health"><img alt="API health" src="https://img.shields.io/badge/API-HEALTH%20OK-B8F24B?style=for-the-badge&labelColor=12150F"></a>
 </p>
