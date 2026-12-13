@@ -1,3 +1,8 @@
+
+
+
+
+
 <p align="center">
   <img src="docs/banner.svg" alt="ArthSahayak: check it before you pay" width="100%">
 </p>
@@ -10,7 +15,10 @@
   <a href="https://arthsahayak-api.onrender.com/health"><img alt="API health" src="https://img.shields.io/badge/API-HEALTH%20OK-B8F24B?style=for-the-badge&labelColor=12150F"></a>
 </p>
 <p align="center"><sub>The API runs on a free server: if it has been idle, the very first check can take a few seconds to wake it (a keep-alive ping runs every 10 minutes).</sub></p>
-<!-- DEMO VIDEO: add a badge here at submission, e.g. [![Demo video](https://img.shields.io/badge/%E2%96%B6%20DEMO%20VIDEO-3%20MIN-9BD8FF?style=for-the-badge&labelColor=12150F)](VIDEO_URL) -->
+
+## Watch the demo
+
+https://github.com/user-attachments/assets/631b8c9f-b2f0-4555-97ed-eb19208791e8
 
 ## ⚡ The Pitch
 
