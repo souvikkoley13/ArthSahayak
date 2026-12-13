@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
+
+from app.services import price_intel
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 LUNCH_RUPEES = 160  # one canteen thali: 4000 / 160 = 25 lunches
@@ -82,33 +85,46 @@ def detect_category(product: str) -> str | None:
     return best
 
 
-def catalogue_picks(product: str, price: float, k: int = 3) -> tuple[str | None, list[dict]]:
+def catalogue_picks(product: str, price: float, k: int = 3, label: str = "option") -> tuple[str | None, list[dict]]:
+    """Cheaper catalogue items in the same category. `price` is what picks are compared with (see `before_you_buy`)."""
     category = detect_category(product)
     if not category:
         return None, []
-    cheaper = [p for p in PRODUCTS if p["category"] == category and p["price"] < price]
+    cheaper = [p for p in PRODUCTS if p["category"] == category and p["price"] <= price * 0.95]  # skip token savings
     cheaper.sort(key=lambda p: -p["price"])  # closest to what they wanted first
     picks = []
     for p in cheaper[:k]:
         save = price - p["price"]
         picks.append({
             "name": p["name"], "price": p["price"], "url": p.get("url", ""),
-            "why": f"{round(100 * save / price)}% cheaper than the {rupees(price)} option",
+            "why": f"{round(100 * save / price)}% cheaper than the {rupees(price)} {label}",
         })
     return category, picks
 
 
-def before_you_buy(product: str, price: float, budget: float | None, live_picks: list[dict] | None = None) -> dict:
-    category, picks = catalogue_picks(product, price)
+def _budget_phrase(price: float, budget: float) -> str:
+    ratio = price / budget
+    return f"{ratio:.0f}× your {rupees(budget)} budget" if ratio >= 10 else f"{round(100 * ratio)}% of your {rupees(budget)} budget"
+
+
+def before_you_buy(product: str, price: float, budget: float | None, live_picks: list[dict] | None = None,
+                   today: date | None = None) -> dict:
+    info = price_intel.analyse(product, price, live_picks, today)
+    ref = info.pop("reference")
+    # An absurd price (a typo, a rip-off) is no yardstick: compare picks and savings with the top of the normal range.
+    anchor = min(price, ref["high"]) if ref and info["price_check"]["verdict"] in ("robbery", "overpriced") else price
+    category, picks = catalogue_picks(product, anchor, label="option" if anchor == price else "top-of-range price")
     if live_picks:
         picks = (live_picks + picks)[:4]
     perks = PERKS.get(category or "", []) + PERKS["_default"][:1]
     lunches = int(price // LUNCH_RUPEES)
     nudge = f"{rupees(price)} = {lunches} canteen lunches"
     if budget:
-        nudge += f", or {round(100 * price / budget)}% of your {rupees(budget)} budget"
-    saving = price - picks[0]["price"] if picks else 0
-    return {"picks": picks, "perks": perks, "nudge": nudge, "saving": max(saving, 0)}
+        nudge += f", or {_budget_phrase(price, budget)}"
+    saving = anchor - picks[0]["price"] if picks else 0
+    if info["price_check"] and info["price_check"]["verdict"] == "too_good":
+        saving = 0  # "potential savings" beside a scam warning makes no sense
+    return {"picks": picks, "perks": perks, "nudge": nudge, "saving": max(saving, 0), "anchor_price": anchor, **info}
 
 
 def live_picks_from_deals(deals: list[dict], price: float) -> list[dict]:
@@ -120,6 +136,7 @@ def live_picks_from_deals(deals: list[dict], price: float) -> list[dict]:
             continue
         picks.append({
             "name": str(d.get("name") or "Verified listing"), "price": float(p), "url": url,
+            "store": str(d.get("store") or ""),
             "why": f"Price verified on {d.get('store', 'a retailer')} just now",
         })
     return picks
