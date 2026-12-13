@@ -53,6 +53,49 @@ export const BuyResponseSchema = z.object({
   perks: z.array(z.string()),
   nudge: z.string(),
   saving: z.number(),
+  /* Newer fields are optional so an older API still parses. */
+  anchor_price: z.number().nullish(),
+  price_check: z
+    .object({
+      verdict: z.enum(["robbery", "overpriced", "high", "fair", "good", "too_good"]),
+      headline: z.string(),
+      detail: z.string(),
+      product: z.string(),
+      typical: z.number(),
+      low: z.number(),
+      high: z.number(),
+      ratio: z.number(),
+    })
+    .nullish(),
+  trend: z
+    .object({
+      direction: z.enum(["rising", "falling", "stable"]),
+      change_30d: z.number(),
+      change_90d: z.number(),
+      points: z.array(z.object({ label: z.string(), price: z.number() })),
+      lowest: z.object({ label: z.string(), price: z.number() }),
+      basis: z.string(),
+      next_sale: z.object({ name: z.string(), in_days: z.number(), on_now: z.boolean() }).nullish(),
+    })
+    .nullish(),
+  advice: z
+    .object({
+      action: z.enum(["skip", "careful", "buy_now", "wait", "ok", "unknown"]),
+      headline: z.string(),
+      detail: z.string(),
+    })
+    .nullish(),
+  stores: z
+    .array(
+      z.object({
+        store: z.string(),
+        url: z.string(),
+        price: z.number().nullable(),
+        kind: z.enum(["verified", "search"]),
+        note: z.string(),
+      }),
+    )
+    .optional(),
 });
 
 const ErrorBodySchema = z.object({

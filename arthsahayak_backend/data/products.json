@@ -16,5 +16,8 @@
   {"name": "Certified refurbished laptop", "category": "laptop", "price": 28000, "tags": "laptop refurbished renewed warranty student", "url": "https://www.amazon.in/s?k=renewed+laptop"},
   {"name": "Bluetooth speaker", "category": "speaker", "price": 2500, "tags": "speaker bluetooth portable jbl", "url": ""},
   {"name": "Compact Bluetooth speaker", "category": "speaker", "price": 899, "tags": "speaker bluetooth portable budget", "url": "https://www.amazon.in/s?k=bluetooth+speaker+under+1000"},
-  {"name": "Used textbook set", "category": "books", "price": 400, "tags": "books textbook used second hand", "url": ""}
+  {"name": "Used textbook set", "category": "books", "price": 400, "tags": "books textbook used second hand", "url": ""},
+  {"name": "Premium ionic hair dryer", "category": "haircare", "price": 3999, "tags": "hair dryer hairdryer ionic styling dyson", "url": "https://www.amazon.in/s?k=ionic+hair+dryer"},
+  {"name": "Branded 1800 W hair dryer", "category": "haircare", "price": 1499, "tags": "hair dryer hairdryer dryer styling", "url": "https://www.amazon.in/s?k=hair+dryer+1800w"},
+  {"name": "Compact travel hair dryer", "category": "haircare", "price": 699, "tags": "hair dryer hairdryer dryer travel compact budget", "url": "https://www.amazon.in/s?k=travel+hair+dryer"}
 ]
