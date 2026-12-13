@@ -1,0 +1,844 @@
+{
+ "_comment": "Curated, INDICATIVE market ranges for common student purchases in India (INR). Not live prices. `typical` is the usual street price now, `low`..`high` the normal range across variants, `history` six monthly points oldest->newest ending at `as_of`. Edit freely; the API and tests read this file.",
+ "as_of": "2026-12",
+ "items": [
+  {
+   "id": "boat-earbuds",
+   "name": "boAt earbuds",
+   "category": "earbuds",
+   "phrases": [
+    "boat airdopes",
+    "boat airdope",
+    "boat earbuds",
+    "boat tws",
+    "boat earbud"
+   ],
+   "typical": 1800,
+   "low": 700,
+   "high": 4500,
+   "history": [
+    1850,
+    1840,
+    1820,
+    1800,
+    1800,
+    1800
+   ],
+   "electronics": true
+  },
+  {
+   "id": "airpods",
+   "name": "Apple AirPods",
+   "category": "earbuds",
+   "phrases": [
+    "airpods",
+    "airpod"
+   ],
+   "typical": 14000,
+   "low": 9000,
+   "high": 26000,
+   "history": [
+    14420,
+    14280,
+    14140,
+    14000,
+    14000,
+    14000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "wired-earphones",
+   "name": "Wired earphones",
+   "category": "earbuds",
+   "phrases": [
+    "wired earphones",
+    "wired earphone",
+    "wired headphones"
+   ],
+   "typical": 500,
+   "low": 150,
+   "high": 2500,
+   "history": [
+    520,
+    510,
+    500,
+    500,
+    500,
+    500
+   ],
+   "electronics": true
+  },
+  {
+   "id": "neckband",
+   "name": "Neckband earphones",
+   "category": "earbuds",
+   "phrases": [
+    "neckband"
+   ],
+   "typical": 1200,
+   "low": 500,
+   "high": 3000,
+   "history": [
+    1240,
+    1220,
+    1210,
+    1200,
+    1200,
+    1200
+   ],
+   "electronics": true
+  },
+  {
+   "id": "earbuds",
+   "name": "True-wireless earbuds",
+   "category": "earbuds",
+   "phrases": [
+    "earbuds",
+    "earbud",
+    "tws",
+    "airdopes"
+   ],
+   "typical": 1800,
+   "low": 500,
+   "high": 6000,
+   "history": [
+    1850,
+    1840,
+    1820,
+    1800,
+    1800,
+    1800
+   ],
+   "electronics": true
+  },
+  {
+   "id": "sony-xm",
+   "name": "Sony WH-1000XM headphones",
+   "category": "earbuds",
+   "phrases": [
+    "sony xm5",
+    "sony xm4",
+    "1000xm5",
+    "1000xm4",
+    "sony wh"
+   ],
+   "typical": 25000,
+   "low": 18000,
+   "high": 35000,
+   "history": [
+    25750,
+    25500,
+    25250,
+    25000,
+    25000,
+    25000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "headphones",
+   "name": "Headphones",
+   "category": "earbuds",
+   "phrases": [
+    "headphones",
+    "headphone",
+    "headset"
+   ],
+   "typical": 2500,
+   "low": 700,
+   "high": 30000,
+   "history": [
+    2580,
+    2550,
+    2520,
+    2500,
+    2500,
+    2500
+   ],
+   "electronics": true
+  },
+  {
+   "id": "apple-watch",
+   "name": "Apple Watch",
+   "category": "watch",
+   "phrases": [
+    "apple watch"
+   ],
+   "typical": 32000,
+   "low": 22000,
+   "high": 90000,
+   "history": [
+    32960,
+    32640,
+    32320,
+    32000,
+    32000,
+    32000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "fitness-band",
+   "name": "Fitness band",
+   "category": "watch",
+   "phrases": [
+    "fitness band",
+    "smart band",
+    "mi band"
+   ],
+   "typical": 1800,
+   "low": 800,
+   "high": 4500,
+   "history": [
+    1850,
+    1840,
+    1820,
+    1800,
+    1800,
+    1800
+   ],
+   "electronics": true
+  },
+  {
+   "id": "smartwatch",
+   "name": "Smartwatch",
+   "category": "watch",
+   "phrases": [
+    "smartwatch",
+    "smart watch",
+    "noise colorfit",
+    "colorfit"
+   ],
+   "typical": 3000,
+   "low": 1000,
+   "high": 12000,
+   "history": [
+    3390,
+    3330,
+    3240,
+    3150,
+    3090,
+    3000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "iphone",
+   "name": "iPhone",
+   "category": "phone",
+   "phrases": [
+    "iphone"
+   ],
+   "typical": 65000,
+   "low": 35000,
+   "high": 170000,
+   "history": [
+    66950,
+    66300,
+    65650,
+    65000,
+    65000,
+    65000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "android-mid",
+   "name": "Redmi / Realme / Poco / OnePlus Nord phone",
+   "category": "phone",
+   "phrases": [
+    "redmi",
+    "realme",
+    "poco",
+    "oneplus nord",
+    "samsung galaxy m"
+   ],
+   "typical": 16000,
+   "low": 7000,
+   "high": 40000,
+   "history": [
+    14400,
+    14720,
+    15040,
+    15360,
+    15680,
+    16000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "smartphone",
+   "name": "Smartphone",
+   "category": "phone",
+   "phrases": [
+    "smartphone",
+    "phone",
+    "mobile",
+    "samsung galaxy",
+    "galaxy"
+   ],
+   "typical": 18000,
+   "low": 7000,
+   "high": 160000,
+   "history": [
+    16200,
+    16560,
+    16920,
+    17280,
+    17640,
+    18000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "macbook",
+   "name": "MacBook",
+   "category": "laptop",
+   "phrases": [
+    "macbook"
+   ],
+   "typical": 95000,
+   "low": 70000,
+   "high": 200000,
+   "history": [
+    85500,
+    87400,
+    89300,
+    91200,
+    93100,
+    95000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "branded-laptop",
+   "name": "HP / Dell / Lenovo / Asus laptop",
+   "category": "laptop",
+   "phrases": [
+    "hp pavilion",
+    "dell inspiron",
+    "lenovo ideapad",
+    "asus vivobook",
+    "acer aspire",
+    "thinkpad"
+   ],
+   "typical": 55000,
+   "low": 30000,
+   "high": 110000,
+   "history": [
+    49500,
+    50600,
+    51700,
+    52800,
+    53900,
+    55000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop",
+   "category": "laptop",
+   "phrases": [
+    "laptop",
+    "notebook",
+    "chromebook"
+   ],
+   "typical": 50000,
+   "low": 25000,
+   "high": 150000,
+   "history": [
+    45000,
+    46000,
+    47000,
+    48000,
+    49000,
+    50000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "ipad",
+   "name": "iPad",
+   "category": "tablet",
+   "phrases": [
+    "ipad"
+   ],
+   "typical": 38000,
+   "low": 30000,
+   "high": 120000,
+   "history": [
+    39140,
+    38760,
+    38380,
+    38000,
+    38000,
+    38000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "tablet",
+   "name": "Tablet",
+   "category": "tablet",
+   "phrases": [
+    "tablet"
+   ],
+   "typical": 18000,
+   "low": 8000,
+   "high": 60000,
+   "history": [
+    18540,
+    18360,
+    18180,
+    18000,
+    18000,
+    18000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "kindle",
+   "name": "Amazon Kindle",
+   "category": "tablet",
+   "phrases": [
+    "kindle"
+   ],
+   "typical": 11000,
+   "low": 7000,
+   "high": 21000,
+   "history": [
+    11330,
+    11220,
+    11110,
+    11000,
+    11000,
+    11000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "dyson-supersonic",
+   "name": "Dyson Supersonic hair dryer",
+   "category": "haircare",
+   "phrases": [
+    "dyson supersonic"
+   ],
+   "typical": 40000,
+   "low": 33000,
+   "high": 45000,
+   "history": [
+    41200,
+    40800,
+    40400,
+    40000,
+    40000,
+    40000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "dyson",
+   "name": "Dyson appliance",
+   "category": "haircare",
+   "phrases": [
+    "dyson"
+   ],
+   "typical": 38000,
+   "low": 15000,
+   "high": 70000,
+   "history": [
+    39140,
+    38760,
+    38380,
+    38000,
+    38000,
+    38000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "hair-dryer",
+   "name": "Hair dryer",
+   "category": "haircare",
+   "phrases": [
+    "hair dryer",
+    "hairdryer",
+    "hair drier"
+   ],
+   "typical": 1500,
+   "low": 500,
+   "high": 6000,
+   "history": [
+    1540,
+    1530,
+    1520,
+    1500,
+    1500,
+    1500
+   ],
+   "electronics": true
+  },
+  {
+   "id": "trimmer",
+   "name": "Trimmer / shaver",
+   "category": "haircare",
+   "phrases": [
+    "trimmer",
+    "shaver"
+   ],
+   "typical": 1200,
+   "low": 500,
+   "high": 5000,
+   "history": [
+    1240,
+    1220,
+    1210,
+    1200,
+    1200,
+    1200
+   ],
+   "electronics": true
+  },
+  {
+   "id": "jbl-premium",
+   "name": "JBL Flip / Charge speaker",
+   "category": "speaker",
+   "phrases": [
+    "jbl flip",
+    "jbl charge"
+   ],
+   "typical": 9000,
+   "low": 6000,
+   "high": 16000,
+   "history": [
+    9270,
+    9180,
+    9090,
+    9000,
+    9000,
+    9000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "jbl",
+   "name": "JBL speaker",
+   "category": "speaker",
+   "phrases": [
+    "jbl"
+   ],
+   "typical": 4000,
+   "low": 1000,
+   "high": 25000,
+   "history": [
+    4120,
+    4080,
+    4040,
+    4000,
+    4000,
+    4000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "speaker",
+   "name": "Bluetooth speaker",
+   "category": "speaker",
+   "phrases": [
+    "bluetooth speaker",
+    "speaker"
+   ],
+   "typical": 2000,
+   "low": 600,
+   "high": 20000,
+   "history": [
+    2120,
+    2100,
+    2000,
+    1860,
+    1900,
+    2000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "power-bank",
+   "name": "Power bank",
+   "category": "accessory",
+   "phrases": [
+    "power bank",
+    "powerbank"
+   ],
+   "typical": 1300,
+   "low": 500,
+   "high": 5000,
+   "history": [
+    1340,
+    1330,
+    1310,
+    1300,
+    1300,
+    1300
+   ],
+   "electronics": true
+  },
+  {
+   "id": "mouse",
+   "name": "Mouse",
+   "category": "accessory",
+   "phrases": [
+    "mouse"
+   ],
+   "typical": 600,
+   "low": 200,
+   "high": 6000,
+   "history": [
+    620,
+    610,
+    610,
+    600,
+    600,
+    600
+   ],
+   "electronics": true
+  },
+  {
+   "id": "keyboard",
+   "name": "Keyboard",
+   "category": "accessory",
+   "phrases": [
+    "keyboard"
+   ],
+   "typical": 1200,
+   "low": 300,
+   "high": 12000,
+   "history": [
+    1240,
+    1220,
+    1210,
+    1200,
+    1200,
+    1200
+   ],
+   "electronics": true
+  },
+  {
+   "id": "monitor",
+   "name": "Monitor",
+   "category": "accessory",
+   "phrases": [
+    "monitor"
+   ],
+   "typical": 10000,
+   "low": 6000,
+   "high": 60000,
+   "history": [
+    9000,
+    9200,
+    9400,
+    9600,
+    9800,
+    10000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "ssd",
+   "name": "SSD / hard drive",
+   "category": "accessory",
+   "phrases": [
+    "ssd",
+    "hard drive",
+    "hard disk"
+   ],
+   "typical": 4500,
+   "low": 2000,
+   "high": 15000,
+   "history": [
+    4050,
+    4140,
+    4230,
+    4320,
+    4410,
+    4500
+   ],
+   "electronics": true
+  },
+  {
+   "id": "pendrive",
+   "name": "Pen drive",
+   "category": "accessory",
+   "phrases": [
+    "pendrive",
+    "pen drive",
+    "flash drive"
+   ],
+   "typical": 700,
+   "low": 300,
+   "high": 3000,
+   "history": [
+    630,
+    640,
+    660,
+    670,
+    690,
+    700
+   ],
+   "electronics": true
+  },
+  {
+   "id": "ps5",
+   "name": "PlayStation 5",
+   "category": "console",
+   "phrases": [
+    "ps5",
+    "playstation 5"
+   ],
+   "typical": 50000,
+   "low": 42000,
+   "high": 62000,
+   "history": [
+    45000,
+    46000,
+    47000,
+    48000,
+    49000,
+    50000
+   ],
+   "electronics": true
+  },
+  {
+   "id": "calculator",
+   "name": "Scientific calculator",
+   "category": "study",
+   "phrases": [
+    "calculator",
+    "casio fx"
+   ],
+   "typical": 1100,
+   "low": 500,
+   "high": 2500,
+   "history": [
+    1130,
+    1120,
+    1110,
+    1100,
+    1100,
+    1100
+   ],
+   "electronics": false
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "category": "study",
+   "phrases": [
+    "backpack",
+    "laptop bag"
+   ],
+   "typical": 1200,
+   "low": 400,
+   "high": 5000,
+   "history": [
+    1240,
+    1220,
+    1210,
+    1200,
+    1200,
+    1200
+   ],
+   "electronics": false
+  },
+  {
+   "id": "chair",
+   "name": "Study / office chair",
+   "category": "study",
+   "phrases": [
+    "office chair",
+    "study chair",
+    "chair"
+   ],
+   "typical": 6000,
+   "low": 2000,
+   "high": 30000,
+   "history": [
+    6360,
+    6300,
+    6000,
+    5580,
+    5700,
+    6000
+   ],
+   "electronics": false
+  },
+  {
+   "id": "textbook",
+   "name": "Textbook",
+   "category": "study",
+   "phrases": [
+    "textbook",
+    "book"
+   ],
+   "typical": 450,
+   "low": 80,
+   "high": 2000,
+   "history": [
+    460,
+    460,
+    450,
+    450,
+    450,
+    450
+   ],
+   "electronics": false
+  },
+  {
+   "id": "branded-shoes",
+   "name": "Nike / Adidas / Puma shoes",
+   "category": "shoes",
+   "phrases": [
+    "nike",
+    "adidas",
+    "puma"
+   ],
+   "typical": 6000,
+   "low": 2500,
+   "high": 18000,
+   "history": [
+    6360,
+    6300,
+    6000,
+    5580,
+    5700,
+    6000
+   ],
+   "electronics": false
+  },
+  {
+   "id": "sneakers",
+   "name": "Sneakers",
+   "category": "shoes",
+   "phrases": [
+    "sneakers",
+    "sneaker",
+    "running shoes",
+    "shoes",
+    "shoe"
+   ],
+   "typical": 2800,
+   "low": 800,
+   "high": 12000,
+   "history": [
+    2970,
+    2940,
+    2800,
+    2600,
+    2660,
+    2800
+   ],
+   "electronics": false
+  }
+ ]
+}

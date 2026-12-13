@@ -66,8 +66,59 @@ class Pick(BaseModel):
     url: str
 
 
+class PriceCheck(BaseModel):
+    verdict: Literal["robbery", "overpriced", "high", "fair", "good", "too_good"]
+    headline: str
+    detail: str
+    product: str
+    typical: float
+    low: float
+    high: float
+    ratio: float
+
+
+class TrendPoint(BaseModel):
+    label: str
+    price: float
+
+
+class NextSale(BaseModel):
+    name: str
+    in_days: int
+    on_now: bool
+
+
+class Trend(BaseModel):
+    direction: Literal["rising", "falling", "stable"]
+    change_30d: float
+    change_90d: float
+    points: list[TrendPoint]
+    lowest: TrendPoint
+    basis: str
+    next_sale: NextSale | None = None
+
+
+class Advice(BaseModel):
+    action: Literal["skip", "careful", "buy_now", "wait", "ok", "unknown"]
+    headline: str
+    detail: str
+
+
+class Store(BaseModel):
+    store: str
+    url: str
+    price: float | None = None
+    kind: Literal["verified", "search"]
+    note: str
+
+
 class BuyResponse(BaseModel):
     picks: list[Pick]
     perks: list[str]
     nudge: str
     saving: float
+    anchor_price: float | None = None  # what picks and savings are measured against (the typed price unless absurd)
+    price_check: PriceCheck | None = None
+    trend: Trend | None = None
+    advice: Advice | None = None
+    stores: list[Store] = []
