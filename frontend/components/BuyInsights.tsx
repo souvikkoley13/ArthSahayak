@@ -23,7 +23,7 @@ const ACTION_LABEL: Record<NonNullable<BuyResponse["advice"]>["action"], { text:
 
 /** The verdict on the price the student typed, plus a wait-or-buy call. Shown first: it is the answer. */
 export function PriceVerdict({ check, advice }: { check?: BuyResponse["price_check"]; advice?: BuyResponse["advice"] }) {
-  if (!check && !advice) return null;
+  if (!check && (!advice || advice.action === "unknown")) return null;
   const style = check ? VERDICT_STYLE[check.verdict] : { mesh: "mesh-caution", border: "border-amber-200/80", tag: "brut-white" };
   const action = advice ? ACTION_LABEL[advice.action] : null;
   return (
@@ -150,7 +150,7 @@ export function StoreLinks({ stores }: { stores?: BuyResponse["stores"] }) {
   return (
     <section aria-labelledby="stores-heading">
       <h2 id="stores-heading" className="mb-1 text-xl font-normal tracking-tight text-onbg">
-        Check it on other trusted stores
+        Check the same item on trusted stores
       </h2>
       <p className="mb-3 text-sm text-onbg-soft">Established retailers only. Always compare the final price at checkout.</p>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -179,6 +179,62 @@ export function StoreLinks({ stores }: { stores?: BuyResponse["stores"] }) {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/** What we understood the product to be, and whether the same item is sold for less. */
+export function SameItemNote({
+  understood,
+  sameItem,
+}: {
+  understood?: BuyResponse["understood"];
+  sameItem?: BuyResponse["same_item"];
+}) {
+  if (!understood && !sameItem) return null;
+  const tag =
+    sameItem?.status === "cheaper" ? { text: "Cheaper elsewhere", cls: "brut-yellow" } : { text: "Same item", cls: "brut-white" };
+  return (
+    <section
+      aria-label="This exact item"
+      className="rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
+    >
+      {understood && (
+        <p className="text-sm text-mute">
+          We read this as{" "}
+          <strong className="font-semibold text-ink">{understood.name}</strong>
+          {understood.category ? <> · {understood.category}</> : null}
+        </p>
+      )}
+      {sameItem && (
+        <div className="mt-3 flex flex-col items-start gap-2 sm:flex-row sm:gap-3">
+          <span className={`brut-tag ${tag.cls} shrink-0`}>{tag.text}</span>
+          <p className="text-base leading-relaxed text-ink">{sameItem.text}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** "Best <thing> under ₹X" searches on the two biggest stores: always somewhere useful to go. */
+export function BudgetLinks({ links }: { links?: BuyResponse["budget_links"] }) {
+  if (!links || links.length === 0) return null;
+  return (
+    <section aria-labelledby="budget-heading" className="rounded-[34px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6">
+      <h2 id="budget-heading" className="text-lg font-medium tracking-tight text-ink">
+        {links[0].label}
+      </h2>
+      <p className="mt-1 text-sm text-mute">Opens the store&apos;s own search, already limited to your price.</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        {links.map((l) => {
+          const href = safeHref(l.url);
+          return href ? (
+            <a key={l.store} href={href} target="_blank" rel="noopener noreferrer" className="brut-btn brut-yellow w-fit">
+              {l.store} →<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null;
+        })}
+      </div>
     </section>
   );
 }

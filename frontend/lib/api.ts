@@ -48,6 +48,8 @@ export const BuyResponseSchema = z.object({
       price: z.number(),
       why: z.string(),
       url: z.string(),
+      source: z.enum(["live", "ai", "catalogue"]).nullish(),
+      approx: z.boolean().optional(),
     }),
   ),
   perks: z.array(z.string()),
@@ -65,6 +67,7 @@ export const BuyResponseSchema = z.object({
       low: z.number(),
       high: z.number(),
       ratio: z.number(),
+      source: z.enum(["reference", "ai"]).optional(),
     })
     .nullish(),
   trend: z
@@ -96,6 +99,12 @@ export const BuyResponseSchema = z.object({
       }),
     )
     .optional(),
+  same_item: z.object({ status: z.enum(["cheaper", "not_cheaper", "unknown"]), text: z.string() }).nullish(),
+  budget_links: z.array(z.object({ store: z.string(), label: z.string(), url: z.string() })).optional(),
+  understood: z
+    .object({ name: z.string(), category: z.string().nullish(), source: z.enum(["ai", "reference", "typed"]) })
+    .nullish(),
+  ai_note: z.string().nullish(),
 });
 
 const ErrorBodySchema = z.object({
@@ -123,6 +132,8 @@ export interface BuyRequest {
   product: string;
   price: number;
   budget?: number;
+  /** The scripted Priya demo: the API answers from its offline catalogue so the story's numbers never change. */
+  demo?: boolean;
 }
 
 /* ---------- Errors ---------- */
@@ -202,7 +213,7 @@ export function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
 }
 
 export function beforeYouBuy(req: BuyRequest): Promise<BuyResponse> {
-  return post("/before-you-buy", req, BuyResponseSchema, 15_000);
+  return post("/before-you-buy", req, BuyResponseSchema, 30_000); // Gemini + a possible free-tier wake-up
 }
 
 /** Fire-and-forget request that wakes a sleeping free-tier API while the visitor is still reading the page. */

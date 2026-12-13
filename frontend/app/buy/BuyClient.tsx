@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { beforeYouBuy, ApiError, type BuyResponse } from "@/lib/api";
 import { PRIYA } from "@/lib/demo";
 import PickCards from "@/components/PickCards";
-import { PriceVerdict, StoreLinks, TrendCard } from "@/components/BuyInsights";
+import { BudgetLinks, PriceVerdict, SameItemNote, StoreLinks, TrendCard } from "@/components/BuyInsights";
 
 const digitsOnly = (v: string) => v.replace(/\D/g, "").slice(0, 9);
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -21,9 +21,10 @@ export default function BuyClient() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<BuyResponse | null>(null);
   const [checkedPrice, setCheckedPrice] = useState(0);
+  const [checkedBudget, setCheckedBudget] = useState<number | null>(null);
   const autoRan = useRef(false);
 
-  async function run(p: string, pr: string, b: string) {
+  async function run(p: string, pr: string, b: string, demo = false) {
     const name = p.trim();
     const priceNum = Number(pr);
     const budgetNum = b ? Number(b) : undefined;
@@ -45,8 +46,10 @@ export default function BuyClient() {
         product: name,
         price: priceNum,
         ...(budgetNum && budgetNum > 0 ? { budget: budgetNum } : {}),
+        ...(demo ? { demo: true } : {}),
       });
       setCheckedPrice(priceNum);
+      setCheckedBudget(budgetNum && budgetNum > 0 ? budgetNum : null);
       setResult(res);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
@@ -62,7 +65,7 @@ export default function BuyClient() {
     setProduct(p);
     setPrice(String(pr));
     setBudget(String(b));
-    void run(p, String(pr), String(b));
+    void run(p, String(pr), String(b), true);
   }, [isDemo]);
 
   return (
@@ -162,13 +165,24 @@ export default function BuyClient() {
       <div aria-live="polite" className="stagger space-y-6">
         {loading && (
           <p className="rounded-[34px] border border-line bg-paper p-5 text-base text-mute shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            Comparing prices and student perks…
+            Working out what this is and what fits your budget… (the first check after a quiet spell can take ~30 s)
           </p>
         )}
 
         {result && !loading && (
           <>
+            <SameItemNote understood={result.understood} sameItem={result.same_item} />
             <PriceVerdict check={result.price_check} advice={result.advice} />
+
+            <section aria-labelledby="picks-heading">
+              <h2 id="picks-heading" className="mb-3 text-xl font-normal tracking-tight text-onbg">
+                {checkedBudget && checkedBudget < checkedPrice
+                  ? `Best picks within your ${rupees(checkedBudget)} budget`
+                  : "Cheaper alternatives"}
+              </h2>
+              <PickCards picks={result.picks} originalPrice={result.anchor_price ?? checkedPrice} />
+              {result.ai_note && <p className="mt-3 text-sm text-onbg-soft">{result.ai_note}</p>}
+            </section>
             <TrendCard trend={result.trend} />
 
             {(result.nudge || result.saving > 0) && (
@@ -201,12 +215,8 @@ export default function BuyClient() {
               </div>
             )}
 
-            <section aria-labelledby="picks-heading">
-              <h2 id="picks-heading" className="mb-3 text-xl font-normal tracking-tight text-onbg">
-                Cheaper picks
-              </h2>
-              <PickCards picks={result.picks} originalPrice={result.anchor_price ?? checkedPrice} />
-            </section>
+
+            <BudgetLinks links={result.budget_links} />
 
             <StoreLinks stores={result.stores} />
 
