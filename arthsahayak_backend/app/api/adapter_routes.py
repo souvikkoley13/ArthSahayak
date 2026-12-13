@@ -17,7 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.config import MAX_IMAGE_BYTES, UPLOAD_DIR
 from app.schemas.adapter import AnalyzeRequest, AnalyzeResponse, BuyRequest, BuyResponse
-from app.services import analyze, catalog, scam_service
+from app.services import analyze, catalog, product_ai, scam_service
 
 router = APIRouter(tags=["Frontend contract"])
 logger = logging.getLogger(__name__)
@@ -75,10 +75,29 @@ async def before_you_buy(payload: BuyRequest):
     if len(product) < 2:
         raise HTTPException(status_code=422, detail="Tell us what you want to buy.")
 
-    live: list[dict] = []
+    cap = catalog.alternatives_cap(payload.price, payload.budget)
+    # Gemini (product understanding + alternatives) and the optional live retailer search run side by side;
+    # either may come back empty, and the offline catalogue still answers.
+    if payload.demo:
+        return catalog.before_you_buy(product, payload.price, payload.budget)
+    ai_call = _ai_answer(product, payload.price, payload.budget, cap)
     if _flag("LIVE_DEALS"):
-        live = await _live_picks(product, payload.price, payload.budget)
-    return catalog.before_you_buy(product, payload.price, payload.budget, live)
+        ai, live = await asyncio.gather(ai_call, _live_picks(product, payload.price, payload.budget))
+    else:
+        ai, live = await ai_call, []
+    return catalog.before_you_buy(product, payload.price, payload.budget, live, ai=ai)
+
+
+async def _ai_answer(product: str, price: float, budget: float | None, cap: float) -> dict | None:
+    """Gemini's answer, but never wait longer than BUY_AI_WAIT_S: a slow call keeps running in its thread and
+    fills the cache, so the next identical question is instant, while this one is answered offline."""
+    try:
+        return await asyncio.wait_for(
+            run_in_threadpool(product_ai.ask, product, price, budget, cap), float(os.getenv("BUY_AI_WAIT_S", "13"))
+        )
+    except Exception:  # noqa: BLE001 - timeout or anything else: the offline answer still goes out
+        logger.warning("Before-you-buy answered without Gemini", exc_info=True)
+        return None
 
 
 async def _live_picks(product: str, price: float, budget: float | None) -> list[dict]:

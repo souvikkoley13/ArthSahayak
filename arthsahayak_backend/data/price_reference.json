@@ -97,7 +97,13 @@
     "earbuds",
     "earbud",
     "tws",
-    "airdopes"
+    "airdopes",
+    "boult",
+    "noise buds",
+    "realme buds",
+    "oneplus buds",
+    "jbl tune",
+    "redmi buds"
    ],
    "typical": 1800,
    "low": 500,
@@ -276,7 +282,18 @@
     "phone",
     "mobile",
     "samsung galaxy",
-    "galaxy"
+    "galaxy",
+    "vivo",
+    "oppo",
+    "iqoo",
+    "motorola",
+    "moto",
+    "pixel",
+    "infinix",
+    "tecno",
+    "nothing phone",
+    "lava",
+    "honor"
    ],
    "typical": 18000,
    "low": 7000,
@@ -312,6 +329,33 @@
    "electronics": true
   },
   {
+   "id": "gaming-laptop",
+   "name": "Gaming laptop",
+   "category": "laptop",
+   "phrases": [
+    "gaming laptop",
+    "victus",
+    "omen",
+    "tuf",
+    "rog",
+    "loq",
+    "legion",
+    "nitro"
+   ],
+   "typical": 75000,
+   "low": 55000,
+   "high": 200000,
+   "history": [
+    67500,
+    69000,
+    70500,
+    72000,
+    73500,
+    75000
+   ],
+   "electronics": true
+  },
+  {
    "id": "branded-laptop",
    "name": "HP / Dell / Lenovo / Asus laptop",
    "category": "laptop",
@@ -321,7 +365,14 @@
     "lenovo ideapad",
     "asus vivobook",
     "acer aspire",
-    "thinkpad"
+    "thinkpad",
+    "ideapad",
+    "vivobook",
+    "zenbook",
+    "aspire",
+    "inspiron",
+    "pavilion",
+    "thinkbook"
    ],
    "typical": 55000,
    "low": 30000,

@@ -57,6 +57,7 @@ class BuyRequest(BaseModel):
     product: str = Field(min_length=2, max_length=120)
     price: float = Field(gt=0, le=1_000_000)
     budget: float | None = Field(default=None, gt=0, le=10_000_000)
+    demo: bool = False  # the scripted Priya demo: answer from the offline catalogue only, so its numbers never change
 
 
 class Pick(BaseModel):
@@ -64,6 +65,8 @@ class Pick(BaseModel):
     price: float
     why: str
     url: str
+    source: Literal["live", "ai", "catalogue"] | None = None  # where the pick came from
+    approx: bool = False  # True when the price is an estimate (Gemini), not a checked listing
 
 
 class PriceCheck(BaseModel):
@@ -75,6 +78,24 @@ class PriceCheck(BaseModel):
     low: float
     high: float
     ratio: float
+    source: Literal["reference", "ai"] = "reference"  # curated reference, or Gemini's estimate of the usual range
+
+
+class SameItem(BaseModel):
+    status: Literal["cheaper", "not_cheaper", "unknown"]
+    text: str
+
+
+class BudgetLink(BaseModel):
+    store: str
+    label: str
+    url: str
+
+
+class Understood(BaseModel):
+    name: str
+    category: str | None = None
+    source: Literal["ai", "reference", "typed"]
 
 
 class TrendPoint(BaseModel):
@@ -122,3 +143,7 @@ class BuyResponse(BaseModel):
     trend: Trend | None = None
     advice: Advice | None = None
     stores: list[Store] = []
+    same_item: SameItem | None = None
+    budget_links: list[BudgetLink] = []
+    understood: Understood | None = None
+    ai_note: str | None = None

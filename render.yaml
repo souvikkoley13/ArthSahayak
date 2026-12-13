@@ -22,7 +22,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8   # full x.y.z; if Render rejects it, use a version from render.com/docs/python-version
       - key: GEMINI_API_KEY
-        sync: false          # you paste the value in the dashboard; never in git (needed for screenshots only)
+        sync: false          # you paste the value in the dashboard; never in git (screenshots + Before-you-buy picks)
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite   # reads + translates screenshots; probed 12 Dec 2026 (0.7 s)
       - key: LLM_FALLBACK_MODEL

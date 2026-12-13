@@ -28,8 +28,9 @@ PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
 ANALYZE_KEYS = {"score", "band", "text", "flags", "domains", "explanation", "alternatives", "signals", "mode"}
 FLAG_KEYS = {"start", "end", "type", "reason", "source"}
 SIGNAL_KEYS = {"llm", "rules", "domain", "model"}
-BUY_KEYS = {"picks", "perks", "nudge", "saving", "anchor_price", "price_check", "trend", "advice", "stores"}
-PICK_KEYS = {"name", "price", "why", "url"}
+BUY_KEYS = {"picks", "perks", "nudge", "saving", "anchor_price", "price_check", "trend", "advice", "stores",
+            "same_item", "budget_links", "understood", "ai_note"}
+PICK_KEYS = {"name", "price", "why", "url", "source", "approx"}
 
 
 @pytest.fixture(autouse=True)
@@ -223,7 +224,7 @@ def test_live_deals_are_optional_and_fail_safe(monkeypatch):
         "verified_cheaper_deals": [{"name": "Sony X", "price": 900, "url": "https://www.amazon.in/dp/B0TEST", "store": "Amazon India"}]}}})
     body = client.post("/before-you-buy", json={"product": "earbuds", "price": 4000}).json()
     assert body["picks"][0] == {"name": "Sony X", "price": 900.0, "url": "https://www.amazon.in/dp/B0TEST",
-                                "why": "Price verified on Amazon India just now"}
+                                "why": "Price verified on Amazon India just now", "source": "live", "approx": False}
     assert body["saving"] == 3100
 
     def boom(*a):

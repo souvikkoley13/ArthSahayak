@@ -154,9 +154,9 @@ def trend(item: dict) -> dict:
 
 
 def advice(check: dict | None, tr: dict | None, sale: dict | None, electronics: bool) -> dict:
-    if not check or not tr:
+    if not check:
         return {"action": "unknown", "headline": "We can't judge this price yet",
-                "detail": "This product isn't in our price reference, so compare the stores below before you pay."}
+                "detail": "We don't know this product's usual price yet, so compare the stores below before you pay."}
     verdict = check["verdict"]
     if verdict in ("robbery", "overpriced"):
         return {"action": "skip", "headline": "Don't buy at this price",
@@ -165,11 +165,12 @@ def advice(check: dict | None, tr: dict | None, sale: dict | None, electronics: 
         return {"action": "careful", "headline": "Be careful with this one",
                 "detail": "A price this low is a classic scam pattern. Paste the seller's message into Check first."}
     extra = " Compare the stores below first." if verdict == "high" else ""
-    if tr["direction"] == "rising":
+    direction = tr["direction"] if tr else "stable"
+    if tr and direction == "rising":
         return {"action": "buy_now", "headline": "Prices are rising, don't wait long",
                 "detail": f"The usual price is up {tr['change_90d']:g}% over three months. If you need it, buying "
                           f"sooner is safer.{extra}"}
-    if tr["direction"] == "falling":
+    if tr and direction == "falling":
         return {"action": "wait", "headline": "Prices are falling, wait if you can",
                 "detail": f"The usual price is down {abs(tr['change_90d']):g}% over three months and still drifting. "
                           f"Waiting a few weeks may save more.{extra}"}
@@ -178,17 +179,18 @@ def advice(check: dict | None, tr: dict | None, sale: dict | None, electronics: 
         return {"action": "wait", "headline": "A big sale is close",
                 "detail": f"Next big sale: {sale['name']}, {when}. If it isn't urgent, wait and compare then.{extra}"}
     return {"action": "ok", "headline": "No reason to rush or wait",
-            "detail": f"The usual price has been steady.{extra}"}
+            "detail": (f"The usual price has been steady.{extra}" if tr else f"Nothing suggests waiting.{extra}")}
 
 
 # ---------- other legit stores ----------
+# Search formats checked in a real browser on 13 Dec 2026 (the old /search URLs of Reliance Digital and Vijay Sales 404).
 
 STORES = [
     ("Amazon India", "https://www.amazon.in/s?k={q}", False),
     ("Flipkart", "https://www.flipkart.com/search?q={q}", False),
     ("Croma", "https://www.croma.com/searchB?q={q}&text={q}", True),
-    ("Reliance Digital", "https://www.reliancedigital.in/search?q={q}", True),
-    ("Vijay Sales", "https://www.vijaysales.com/search/{p}", True),
+    ("Reliance Digital", "https://www.reliancedigital.in/products?q={p}", True),
+    ("Vijay Sales", "https://www.vijaysales.com/search-listing?q={p}", True),
 ]
 
 
@@ -215,17 +217,39 @@ def store_links(product: str, electronics: bool = True, verified: list[dict] | N
 
 # ---------- one call for the route ----------
 
-def analyse(product: str, price: float, verified: list[dict] | None = None, today: date | None = None) -> dict:
-    """Everything new in the "Before you buy" answer. `reference` is the matched entry (or None) for the caller."""
+BROAD_RANGE = 12  # high/low above this is a whole category ("smartphone"), not one product
+
+ELECTRONIC_CATEGORIES = {"phone", "laptop", "tablet", "earbuds", "headphones", "watch", "speaker", "camera", "console",
+                         "accessory", "haircare", "appliance"}
+
+
+def analyse(product: str, price: float, verified: list[dict] | None = None, today: date | None = None,
+            ai: dict | None = None, store_query: str | None = None) -> dict:
+    """Everything new in the "Before you buy" answer. `reference` is the matched entry (or None) for the caller.
+
+    The curated reference wins when it knows the product (deterministic, has history). Otherwise Gemini's price
+    range (`ai`, see product_ai) is used for the verdict, marked as an estimate, with no trend line.
+    """
     item = match_reference(product)
-    electronics = item["electronics"] if item else True
+    if item and item["high"] / item["low"] > BROAD_RANGE and ai and ai.get("price_range"):
+        item = None  # Gemini's range for this exact product beats a whole-category range
+    if item is None and ai and ai.get("price_range"):
+        r = ai["price_range"]
+        item = {"name": ai.get("canonical") or product, "typical": r["typical"], "low": r["low"], "high": r["high"],
+                "electronics": ai.get("category") in ELECTRONIC_CATEGORIES, "history": None, "source": "ai"}
+    electronics = item["electronics"] if item else (ai.get("category") in ELECTRONIC_CATEGORIES if ai else True)
     check = price_check(item, price) if item else None
-    tr = trend(item) if item else None
+    broad = bool(item and item["high"] / item["low"] > BROAD_RANGE)
+    if check and broad and check["verdict"] not in ("robbery", "too_good"):
+        check = None  # only the extremes are safe to call on such a wide range
+    if check:
+        check["source"] = item.get("source", "reference")
+    tr = trend(item) if item and item.get("history") and not broad else None
     sale = next_sale(today or date.today()) if electronics else None
     return {
         "reference": item,
         "price_check": check,
         "trend": ({**tr, "next_sale": sale} if tr else None),
         "advice": advice(check, tr, sale, electronics),
-        "stores": store_links(product, electronics, verified),
+        "stores": store_links(store_query or product, electronics, verified),
     }
