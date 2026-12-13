@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { beforeYouBuy, ApiError, type BuyResponse } from "@/lib/api";
 import { PRIYA } from "@/lib/demo";
 import PickCards from "@/components/PickCards";
+import { PriceVerdict, StoreLinks, TrendCard } from "@/components/BuyInsights";
 
 const digitsOnly = (v: string) => v.replace(/\D/g, "").slice(0, 9);
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -73,7 +74,7 @@ export default function BuyClient() {
           Then buy.
         </h1>
         <p className="fit-lede max-w-xl leading-relaxed text-onbg-soft">
-          Tell us what you&apos;re about to buy. We find cheaper picks, student perks, and what it really costs in canteen lunches.
+          Tell us what you&apos;re about to buy. We check if the price is fair, whether to wait, cheaper picks, other trusted stores, and what it really costs in canteen lunches.
         </p>
       </header>
 
@@ -167,6 +168,9 @@ export default function BuyClient() {
 
         {result && !loading && (
           <>
+            <PriceVerdict check={result.price_check} advice={result.advice} />
+            <TrendCard trend={result.trend} />
+
             {(result.nudge || result.saving > 0) && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
                 {result.nudge && (
@@ -186,7 +190,9 @@ export default function BuyClient() {
                       result.nudge ? "sm:col-span-4" : "sm:col-span-12"
                     }`}
                   >
-                    <span className="brut-tag brut-white w-fit">Potential savings</span>
+                    <span className="brut-tag brut-white w-fit">
+                      {result.anchor_price != null && result.anchor_price < checkedPrice ? "Savings vs a normal price" : "Potential savings"}
+                    </span>
                     <p className="brut brut-lime mt-3 w-fit px-4 py-2 text-4xl font-bold tracking-tight tabular-nums">
                       {rupees(result.saving)}
                     </p>
@@ -199,8 +205,10 @@ export default function BuyClient() {
               <h2 id="picks-heading" className="mb-3 text-xl font-normal tracking-tight text-onbg">
                 Cheaper picks
               </h2>
-              <PickCards picks={result.picks} originalPrice={checkedPrice} />
+              <PickCards picks={result.picks} originalPrice={result.anchor_price ?? checkedPrice} />
             </section>
+
+            <StoreLinks stores={result.stores} />
 
             {result.perks.length > 0 && (
               <section
