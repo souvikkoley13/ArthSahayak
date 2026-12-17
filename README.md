@@ -50,7 +50,7 @@ The first round caught scam messages. The semi-final version covers the other wa
 <p align="center"><img src="docs/how-decides.svg" alt="How the new checks decide: QR rules, fake discount, wishlist, diary, voice and privacy" width="100%"></p>
 
 <details>
-<summary><img src="docs/expand.svg" alt="Click to open: full details of each rule (thresholds, limits, what goes to Gemini)" width="100%"></summary>
+<summary><b>Full details of each rule</b> (thresholds, limits, what goes to Gemini) &nbsp;<i>(click to expand)</i></summary>
 
 - **QR rules.** Each red flag has a weight and they combine like the message check (0 to 34 safe, 35 to 69 careful, 70 to 100 scam): an amount already filled in, "refund / prize / KYC" in the note, a name that doesn't match who the sender claimed to be, AutoPay or collect requests, an unusual UPI handle. Telling us *why you have the QR* changes the call: "to receive money" is red on any QR, because **a UPI QR can only take money out of your account**, while a friend's QR with "refund" in the note counts for less. We can't see who really owns a UPI ID, so this is a heuristic, not proof.
 - **Wishlist.** Items wait 48 days, long enough to reach the next big sale and for the urge to fade. Each says when its price is usually lowest: the next big sale and its date, the cheapest month of the last six, or, when we have no history, that prices are usually lowest in the big sales. Nothing tracks prices live.
