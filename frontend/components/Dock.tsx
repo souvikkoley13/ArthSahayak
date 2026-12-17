@@ -41,6 +41,18 @@ const ITEMS: Item[] = [
     ),
   },
   {
+    href: "/diary",
+    label: "Diary",
+    aria: "Money diary",
+    glyph: glyph(
+      <>
+        <path d="M4.2 2.4h7.6v11.2H4.2z" />
+        <path d="M6.6 2.4v11.2" />
+        <path d="M8.6 5.6h1.6M8.6 8h1.6" />
+      </>,
+    ),
+  },
+  {
     href: "/how",
     label: "How it works",
     aria: "How it works",
