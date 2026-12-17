@@ -57,6 +57,20 @@ export const BuyResponseSchema = z.object({
   saving: z.number(),
   /* Newer fields are optional so an older API still parses. */
   anchor_price: z.number().nullish(),
+  /* "70% off" reality check: only present when the page showed an MRP (read from a screenshot). */
+  discount_check: z
+    .object({
+      verdict: z.enum(["inflated", "real", "fair", "unknown"]),
+      headline: z.string(),
+      detail: z.string(),
+      claimed_pct: z.number(),
+      real_pct: z.number().nullish(),
+      mrp: z.number(),
+      typical: z.number().nullish(),
+      source: z.enum(["reference", "ai"]).nullish(),
+    })
+    .nullish(),
+  next_sale: z.object({ name: z.string(), in_days: z.number(), on_now: z.boolean() }).nullish(),
   price_check: z
     .object({
       verdict: z.enum(["robbery", "overpriced", "high", "fair", "good", "too_good"]),
@@ -132,6 +146,8 @@ export interface BuyRequest {
   product: string;
   price: number;
   budget?: number;
+  /** The struck-through MRP a product page showed (read from a screenshot): checked against the usual price. */
+  mrp?: number;
   /** The scripted Priya demo: the API answers from its offline catalogue so the story's numbers never change. */
   demo?: boolean;
 }
@@ -220,4 +236,49 @@ export function beforeYouBuy(req: BuyRequest): Promise<BuyResponse> {
 export function warmUp(): void {
   if (typeof window === "undefined") return;
   fetch(`${API_URL}/health`, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+}
+
+/* ---------- Semi-final features: screenshot reader and money diary ---------- */
+
+export const ProductReadSchema = z.object({
+  name: z.string(),
+  price: z.number().nullable(),
+  mrp: z.number().nullable(),
+  store: z.enum(["amazon", "flipkart", "myntra", "meesho", "ajio", "croma", "nykaa", "other"]),
+});
+export type ProductRead = z.infer<typeof ProductReadSchema>;
+
+export const SpendEntrySchema = z.object({
+  item: z.string(),
+  amount: z.number(),
+  category: z.enum(["food", "travel", "study", "phone", "fun", "shopping", "rent", "health", "other"]),
+  date: z.string(), // YYYY-MM-DD
+  kind: z.enum(["spend", "income"]),
+  source: z.enum(["rule", "ai"]),
+});
+export type SpendEntry = z.infer<typeof SpendEntrySchema>;
+export type SpendCategory = SpendEntry["category"];
+
+export const ParseSpendsSchema = z.object({
+  entries: z.array(SpendEntrySchema),
+  unparsed: z.array(z.string()),
+});
+export type ParseSpendsResponse = z.infer<typeof ParseSpendsSchema>;
+
+export const TranscribeSchema = z.object({ text: z.string() });
+export type Transcript = z.infer<typeof TranscribeSchema>;
+
+/** Voice typing: a short 16 kHz WAV voice note (base64) -> text. Gemini hears English, Hindi or Hinglish, no setting needed. */
+export function transcribe(audio_b64: string): Promise<Transcript> {
+  return post("/transcribe", { audio_b64 }, TranscribeSchema, 30_000);
+}
+
+/** Reads the product name and price from a shopping-app screenshot (Gemini vision). */
+export function readProduct(image_b64: string): Promise<ProductRead> {
+  return post("/read-product", { image_b64 }, ProductReadSchema, 25_000);
+}
+
+/** Turns "chai 20, auto 60, kal recharge 299" into diary entries. Rules first, AI only for leftovers. */
+export function parseSpends(text: string, today: string): Promise<ParseSpendsResponse> {
+  return post("/parse-spends", { text, today }, ParseSpendsSchema, 20_000);
 }
