@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 637" width="1200" height="637" role="img" aria-label="How the new checks decide: QR rules, fake discount, wishlist, diary, voice and privacy">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4036"/><stop offset="1" stop-color="#1f2a24"/></linearGradient>
+<radialGradient id="moss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7cbf5a" stop-opacity=".42"/><stop offset="1" stop-color="#7cbf5a" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".80"/><stop offset=".5" stop-color="#eef3e6" stop-opacity=".62"/><stop offset="1" stop-color="#cfe3bd" stop-opacity=".55"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".38"/></filter>
+<marker id="ah" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#f3f6f1"/></marker>
+<marker id="ai" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 Z" fill="#12150f"/></marker></defs>
+<rect width="1200" height="637" fill="url(#bg)"/>
+<circle cx="144" cy="637" r="573" fill="url(#moss)"/><circle cx="1080" cy="0" r="446" fill="url(#moss)" opacity=".7"/>
+<g><rect x="30" y="30" width="353" height="279" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="30" y="30" width="353" height="140" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="31" y="31" width="351" height="277" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="325" y="52" width="34" height="14" rx="4" fill="#12150f"/><rect x="323" y="50" width="34" height="14" rx="4" fill="#ff5a49" stroke="#12150f" stroke-width="2"/></g>
+<text x="56" y="88" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">QR rules</text>
+<text x="56" y="110" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">EXPLAINABLE FLAGS</text>
+<text x="56" y="140" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Each red flag has a weight, combined like</text>
+<text x="56" y="161" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">the message check. Amount pre-filled,</text>
+<text x="56" y="182" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">"refund" or "prize" in the note, a name</text>
+<text x="56" y="203" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">that does not match the sender, AutoPay,</text>
+<text x="56" y="224" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">odd UPI handles. "To receive money" is</text>
+<text x="56" y="245" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">red on any QR: a UPI QR can only take</text>
+<text x="56" y="266" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">money.</text>
+<g><rect x="423" y="30" width="353" height="279" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="423" y="30" width="353" height="140" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="424" y="31" width="351" height="277" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="718" y="52" width="34" height="14" rx="4" fill="#12150f"/><rect x="716" y="50" width="34" height="14" rx="4" fill="#ffd93d" stroke="#12150f" stroke-width="2"/></g>
+<text x="449" y="88" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">Fake discount</text>
+<text x="449" y="110" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">MRP VS USUAL PRICE</text>
+<text x="449" y="140" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">If the MRP is 1.4 times the usual price</text>
+<text x="449" y="161" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">or more while the price is close to</text>
+<text x="449" y="182" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">usual, it is called fake. Usual prices</text>
+<text x="449" y="203" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">are a curated table or Gemini's labelled</text>
+<text x="449" y="224" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">estimate. Not live prices.</text>
+<g><rect x="816" y="30" width="353" height="279" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="816" y="30" width="353" height="140" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="817" y="31" width="351" height="277" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="1111" y="52" width="34" height="14" rx="4" fill="#12150f"/><rect x="1109" y="50" width="34" height="14" rx="4" fill="#b8f24b" stroke="#12150f" stroke-width="2"/></g>
+<text x="842" y="88" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">Wishlist</text>
+<text x="842" y="110" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">48 DAYS</text>
+<text x="842" y="140" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Long enough to reach the next big sale</text>
+<text x="842" y="161" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">and for the urge to fade. Each item says</text>
+<text x="842" y="182" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">when its price is usually lowest: the</text>
+<text x="842" y="203" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">next sale and its date, the cheapest</text>
+<text x="842" y="224" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">recent month, or an honest "no history".</text>
+<text x="842" y="245" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Nothing tracks prices live.</text>
+<g><rect x="30" y="349" width="353" height="258" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="30" y="349" width="353" height="129" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="31" y="350" width="351" height="256" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="325" y="371" width="34" height="14" rx="4" fill="#12150f"/><rect x="323" y="369" width="34" height="14" rx="4" fill="#9bd8ff" stroke="#12150f" stroke-width="2"/></g>
+<text x="56" y="407" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">Diary</text>
+<text x="56" y="429" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">RULES FIRST</text>
+<text x="56" y="459" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Rules read amounts (rs, k, sau, hazaar,</text>
+<text x="56" y="480" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Devanagari) and days (kal, parso) and</text>
+<text x="56" y="501" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">bank SMS. Gemini only sees what rules</text>
+<text x="56" y="522" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">cannot read. 13 of 14 example lines need</text>
+<text x="56" y="543" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">no AI: a small set, a design goal, not a</text>
+<text x="56" y="564" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">benchmark.</text>
+<g><rect x="423" y="349" width="353" height="258" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="423" y="349" width="353" height="129" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="424" y="350" width="351" height="256" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="718" y="371" width="34" height="14" rx="4" fill="#12150f"/><rect x="716" y="369" width="34" height="14" rx="4" fill="#ffa9cf" stroke="#12150f" stroke-width="2"/></g>
+<text x="449" y="407" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">Voice</text>
+<text x="449" y="429" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">LIVE, PHRASE BY PHRASE</text>
+<text x="449" y="459" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">Your phone finds your pauses and sends</text>
+<text x="449" y="480" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">each phrase to Gemini, so the box fills</text>
+<text x="449" y="501" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">while you talk, about 2 to 4 seconds</text>
+<text x="449" y="522" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">behind each pause. Desktop Chrome, Edge</text>
+<text x="449" y="543" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">and Safari also show an instant, rough</text>
+<text x="449" y="564" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">"Hearing:" line. No language setting.</text>
+<g><rect x="816" y="349" width="353" height="258" rx="26" fill="url(#glass)" filter="url(#sh)"/><rect x="816" y="349" width="353" height="129" rx="26" fill="url(#gloss)" opacity=".5"/><rect x="817" y="350" width="351" height="256" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/></g>
+<g><rect x="1111" y="371" width="34" height="14" rx="4" fill="#12150f"/><rect x="1109" y="369" width="34" height="14" rx="4" fill="#b8f24b" stroke="#12150f" stroke-width="2"/></g>
+<text x="842" y="407" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="800" fill="#12150f">Privacy</text>
+<text x="842" y="429" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#4b5044" letter-spacing=".4">YOUR PHONE FIRST</text>
+<text x="842" y="459" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">The diary, wishlist and QR check stay in</text>
+<text x="842" y="480" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">your browser. What goes to Google Gemini:</text>
+<text x="842" y="501" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">screenshots, voice clips (not stored by</text>
+<text x="842" y="522" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">us), typed product names and prices, and</text>
+<text x="842" y="543" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#3a4033">diary text the rules cannot read.</text>
+</svg>
