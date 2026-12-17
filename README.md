@@ -24,11 +24,9 @@ https://github.com/user-attachments/assets/631b8c9f-b2f0-4555-97ed-eb19208791e8
 
 The first round caught scam messages. The semi-final version covers the other ways a student loses money: **catch the scam, pause the impulse, see where the money went.** Three new tools, same live app, no sign-up.
 
-| | What the student does | What they get |
-|:--|:--|:--|
-| 📷 **UPI QR check**<br>[Check → UPI QR](https://arthsahayak.vercel.app/check?mode=qr) | Scans a QR someone sent "to receive a refund" with the phone camera, or uploads a screenshot of it. | The QR is read **on the phone, nothing is uploaded**. We show who it really pays and how much would leave the account: **"Don't scan this. It would take money from you."** |
-| 🛍️ **Screenshot buy check + wishlist**<br>[Buy](https://arthsahayak.vercel.app/buy) | Drops a screenshot of any shopping page (or taps *Try a sample screenshot*). | Gemini vision reads the name, price and MRP. A **fake "60% off" is called out**, the **best time to buy** is shown, and the item can wait in a **48-day wishlist** that says when its price is usually lowest, with a *Saved by waiting* total. |
-| 📒 **Money diary**<br>[Diary](https://arthsahayak.vercel.app/diary) | Taps the mic and just talks (the box fills phrase by phrase while they speak), or types, *"chai 20, auto 60, kal recharge 299"* in **English, Hindi or Hinglish** (no language setting), or pastes a bank SMS. | Plain rules read the line **with no AI call**; the student checks the rows and saves. Tell it *"I have ₹1,800 for 12 days"* and it shows **what is safe to spend today** and warns early if the money will run short. |
+<p align="center"><img src="docs/tools.svg" alt="The three semi-final tools: UPI QR check, screenshot buy check with a wishlist, and the money diary" width="100%"></p>
+
+<p align="center"><a href="https://arthsahayak.vercel.app/check?mode=qr"><b>Open UPI QR check</b></a> &nbsp;·&nbsp; <a href="https://arthsahayak.vercel.app/buy"><b>Open Buy + wishlist</b></a> &nbsp;·&nbsp; <a href="https://arthsahayak.vercel.app/diary"><b>Open Money diary</b></a></p>
 
 <table>
 <tr>
@@ -43,11 +41,16 @@ The first round caught scam messages. The semi-final version covers the other wa
 
 **Try each in 30 seconds** (no sign-up, works on a phone)
 
-1. **QR:** open [Check → UPI QR](https://arthsahayak.vercel.app/check?mode=qr), tap *"Scan to get refund" QR*, then tap *Get a refund, prize or payment* to see the verdict harden. On a phone, tap *Scan with camera* and point it at the sample QR images linked on that page.
-2. **Buy:** open [Buy](https://arthsahayak.vercel.app/buy), tap *Try a sample screenshot*, read the *Fake discount* card, then *Add to wishlist*. For a one-minute wait to see it turn ready, use [`/buy?fast=1`](https://arthsahayak.vercel.app/buy?fast=1).
-3. **Diary:** open [Diary](https://arthsahayak.vercel.app/diary), tap *Load Priya's week*, or tap a sample line.
+<p align="center"><img src="docs/try-it.svg" alt="Try each new tool in 30 seconds: 1 the QR check, 2 the buy check, 3 the diary" width="100%"></p>
+
+<p align="center"><a href="https://arthsahayak.vercel.app/check?mode=qr">QR check</a> &nbsp;·&nbsp; <a href="https://arthsahayak.vercel.app/buy">Buy</a> (<a href="https://arthsahayak.vercel.app/buy?fast=1"><code>?fast=1</code></a> for a one-minute wait) &nbsp;·&nbsp; <a href="https://arthsahayak.vercel.app/diary">Diary</a></p>
 
 **How the new checks decide** (and what they can't know)
+
+<p align="center"><img src="docs/how-decides.svg" alt="How the new checks decide: QR rules, fake discount, wishlist, diary, voice and privacy" width="100%"></p>
+
+<details>
+<summary><b>Full details of each rule</b> (thresholds, limits, what goes to Gemini)</summary>
 
 - **QR rules.** Each red flag has a weight and they combine like the message check (0 to 34 safe, 35 to 69 careful, 70 to 100 scam): an amount already filled in, "refund / prize / KYC" in the note, a name that doesn't match who the sender claimed to be, AutoPay or collect requests, an unusual UPI handle. Telling us *why you have the QR* changes the call: "to receive money" is red on any QR, because **a UPI QR can only take money out of your account**, while a friend's QR with "refund" in the note counts for less. We can't see who really owns a UPI ID, so this is a heuristic, not proof.
 - **Wishlist.** Items wait 48 days, long enough to reach the next big sale and for the urge to fade. Each says when its price is usually lowest: the next big sale and its date, the cheapest month of the last six, or, when we have no history, that prices are usually lowest in the big sales. Nothing tracks prices live.
@@ -55,6 +58,8 @@ The first round caught scam messages. The semi-final version covers the other wa
 - **Diary.** Regex rules read amounts (₹, rs, k, sau, hazaar, Devanagari too), days (*kal*, *parso*) and bank debit or credit SMS, and pick a category. Gemini only sees the pieces the rules couldn't read (and Roman-Hindi amounts like *do sau 99* are understood too). **13 of our 14 example lines are read by rules alone** (a small set, so read it as a design goal, not a benchmark).
 - **Voice.** Tap the mic and talk; pause between items. The phone finds your pauses itself and sends each phrase to Gemini as soon as it ends, so the box fills item by item **while you are still talking** (about 2 to 4 seconds behind each pause, which is Gemini's own speed). In desktop Chrome, Edge and Safari a rough **"Hearing:" line also appears instantly**, word by word, from the browser's own recognizer, and Gemini's accurate text replaces it. Gemini hears English, Hindi or Hinglish on its own (no language setting), writes amounts as digits, and the diary rules read the result. You see and can edit the rows before anything is saved. While recording, a live level bar shows the microphone hears you, and a silent clip is never sent (a model asked to transcribe silence invents a line).
 - **Privacy.** The diary, the wishlist and the QR check keep their data in your browser only. What goes to Google Gemini: screenshots, voice clips (not stored by us), typed product names and prices (Buy), and diary text the rules can't read.
+
+</details>
 
 **Also in this version**
 
