@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { analyze, ApiError, type AnalyzeResponse, type Band, type Lang } from "@/lib/api";
 import { PRIYA } from "@/lib/demo";
 import UploadBox from "@/components/UploadBox";
@@ -13,6 +13,10 @@ import HighlightedText from "@/components/HighlightedText";
 import FlagList from "@/components/FlagList";
 import GigCards from "@/components/GigCards";
 import ShareCard from "@/components/ShareCard";
+import ModeTabs from "@/components/ModeTabs";
+import QrCheck from "@/components/QrCheck";
+
+type CheckMode = "message" | "qr";
 
 function formatSignal(v: number | null | undefined): string {
   return v === null || v === undefined ? "Not used" : `${Math.round(v)} / 100`;
@@ -87,7 +91,10 @@ function SignalBar({
 
 export default function CheckClient() {
   const params = useSearchParams();
+  const router = useRouter();
   const isDemo = params.get("demo") === "priya";
+  const mode: CheckMode = params.get("mode") === "qr" ? "qr" : "message";
+  const linkParam = (params.get("text") ?? "").slice(0, 4000); // a link handed over by the QR check
 
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | null>(null);
@@ -98,6 +105,8 @@ export default function CheckClient() {
   const [result, setResult] = useState<AnalyzeResponse | null>(null);
   const [showAllFlags, setShowAllFlags] = useState(false);
   const autoRan = useRef(false);
+  const ranLink = useRef("");
+  const [uploadKey, setUploadKey] = useState(0); // bumping it empties the screenshot box
 
   async function run(input: { text: string; image: string | null; lang: Lang }) {
     const trimmed = input.text.trim();
@@ -133,20 +142,74 @@ export default function CheckClient() {
     void run({ text: PRIYA.scam, image: null, lang: "en" });
   }, [isDemo]);
 
+  // A website found inside a QR: check it as a message straight away.
+  useEffect(() => {
+    if (!linkParam || mode !== "message" || ranLink.current === linkParam) return;
+    ranLink.current = linkParam;
+    setText(linkParam);
+    void run({ text: linkParam, image: null, lang });
+  }, [linkParam, mode, lang]);
+
+  /* The cross: empty the message, the screenshot and the result so the next check starts clean. */
+  function clearAll() {
+    setText("");
+    setImage(null);
+    setUploadKey((k) => k + 1);
+    setResult(null);
+    setError(null);
+    setUsedImage(false);
+    setShowAllFlags(false);
+    if (linkParam || isDemo) router.replace("/check", { scroll: false }); // forget ?demo= and ?text= too
+  }
+
+  function setMode(next: CheckMode) {
+    router.replace(next === "qr" ? "/check?mode=qr" : "/check", { scroll: false });
+  }
+
   const busy = loading;
 
   return (
     <div className="fit-stack">
       <header className="rise max-w-2xl">
         <h1 className="display display-fit text-onbg">
-          Paste it.
-          <br />
-          We&apos;ll check it.
+          {mode === "qr" ? (
+            <>
+              Scan it.
+              <br />
+              Before you pay.
+            </>
+          ) : (
+            <>
+              Paste it.
+              <br />
+              We&apos;ll check it.
+            </>
+          )}
         </h1>
         <p className="fit-lede max-w-xl leading-relaxed text-onbg-soft">
-          A job offer, a DM, an SMS or a screenshot. You get a score, the exact red flags, and something safer to do instead.
+          {mode === "qr"
+            ? "Someone sent you a QR \u201Cto receive\u201D a refund or a payment? Scan it here first. We show who it really pays and why it's a trap. Nothing leaves your phone."
+            : "A job offer, a DM, an SMS or a screenshot. You get a score, the exact red flags, and something safer to do instead."}
         </p>
+        <div className="mt-4">
+          <ModeTabs
+            label="What to check"
+            idPrefix="check"
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "message", label: "Message" },
+              { value: "qr", label: "UPI QR" },
+            ]}
+          />
+        </div>
       </header>
+
+      <div id="check-panel" role="tabpanel" aria-labelledby={`check-tab-${mode}`} className="fit-stack">
+        {mode === "qr" ? (
+          <QrCheck onCheckLink={(url) => router.push(`/check?text=${encodeURIComponent(url)}`)} />
+        ) : (
+          <>
 
       <form
         className="plate wipe p-4 transition focus-within:border-white/30 sm:p-6" style={{ ["--d" as string]: "80ms" }}
@@ -169,70 +232,96 @@ export default function CheckClient() {
           className="min-h-36 w-full resize-y border-0 bg-transparent p-2 text-base leading-relaxed text-onbg placeholder:text-white/55 focus:outline-none disabled:opacity-60"
         />
 
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 px-1">
-          <span className="brut-tag brut-pop brut-yellow -rotate-2" aria-hidden="true">
-            Demo
-          </span>
-          <p className="sr-only">Two demo messages to try:</p>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              setText(PRIYA.scam);
-              setImage(null);
-            }}
-            className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
-          >
-            Use Priya&apos;s scam message
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              setText(PRIYA.real);
-              setImage(null);
-            }}
-            className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
-          >
-            Use a genuine offer
-          </button>
-          <p className="ml-auto flex max-w-[19rem] items-center gap-2 text-right text-xs leading-snug text-onbg-soft">
-            <span>
-              Or <strong className="font-bold text-onbg">paste any message</strong> you want to check and we&apos;ll
-              show its scam probability.
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <UploadBox key={uploadKey} onChange={setImage} disabled={busy} />
+            {(text || image || result || error) && (
+              <button
+                type="button"
+                onClick={clearAll}
+                disabled={busy}
+                className="lg-chip inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold disabled:opacity-60"
+              >
+                <svg viewBox="0 0 20 20" fill="none" className="size-3.5" aria-hidden="true">
+                  <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                Clear
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+            <span className="brut-tag brut-pop brut-yellow -rotate-2" aria-hidden="true">
+              Demo
             </span>
+            <p className="sr-only">Two demo messages to try:</p>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setText(PRIYA.scam);
+                setImage(null);
+                setUploadKey((k) => k + 1);
+              }}
+              className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
+            >
+              Use Priya&apos;s scam message
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setText(PRIYA.real);
+                setImage(null);
+                setUploadKey((k) => k + 1);
+              }}
+              className="lg-chip inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold disabled:opacity-60"
+            >
+              Use a genuine offer
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-4 border-t border-white/10 pt-4">
+          <p className="flex max-w-[22rem] items-center gap-2 text-xs leading-snug text-onbg-soft">
             <span className="brut-tag brut-pop brut-yellow shrink-0" aria-hidden="true">
               Your turn
             </span>
+            <span>
+              <strong className="font-bold text-onbg">Paste any message</strong> you want to check and we&apos;ll show its scam
+              probability.
+            </span>
           </p>
-        </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <UploadBox onChange={setImage} disabled={busy} />
-            <LangToggle value={lang} onChange={setLang} />
+          <div className="flex w-full flex-wrap items-end justify-end gap-x-4 gap-y-3 sm:w-auto">
+            <div className="flex flex-col items-start gap-1.5">
+              <span id="lang-caption" className="px-1 text-xs font-semibold text-onbg-soft">
+                Explain the result in
+              </span>
+              <LangToggle value={lang} onChange={setLang} />
+            </div>
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="brut-btn rim-button min-h-12 w-full gap-2 px-6 disabled:opacity-60 sm:w-auto"
+              data-spec
+              suppressHydrationWarning
+            >
+              <span>{busy ? "Checking…" : "Check for scam"}</span>
+              {!busy && (
+                <svg viewBox="0 0 20 20" fill="none" className="size-4" aria-hidden="true">
+                  <path
+                    d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+            </button>
           </div>
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="brut-btn rim-button min-h-12 w-full gap-2 px-6 disabled:opacity-60 sm:w-auto"
-            data-spec
-            suppressHydrationWarning
-          >
-            <span>{busy ? "Checking…" : "Check for scam"}</span>
-            {!busy && (
-              <svg viewBox="0 0 20 20" fill="none" className="size-4" aria-hidden="true">
-                <path
-                  d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
-          </button>
         </div>
       </form>
 
@@ -378,6 +467,9 @@ export default function CheckClient() {
                 </Link>
               </div>
             )}
+          </>
+        )}
+      </div>
           </>
         )}
       </div>
