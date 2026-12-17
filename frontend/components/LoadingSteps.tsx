@@ -41,6 +41,13 @@ export default function LoadingSteps({ image = false }: Props) {
     return () => clearInterval(id);
   }, [steps.length, image]);
 
+  // Still waiting after 8 s means the free server was asleep: say so instead of looking frozen.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(true), 8000);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
     <div
       aria-live="polite"
@@ -85,6 +92,11 @@ export default function LoadingSteps({ image = false }: Props) {
           );
         })}
       </ol>
+      {slow && (
+        <p className="mt-3 text-sm text-mute">
+          The free server was asleep and is waking up. The first check can take up to 40 seconds; the next ones are quick.
+        </p>
+      )}
     </div>
   );
 }
