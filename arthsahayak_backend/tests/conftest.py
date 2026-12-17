@@ -9,3 +9,16 @@ import os
 
 # Tests never call the real Gemini for "Before you buy": they pass fake answers in explicitly.
 os.environ["BUY_AI"] = "false"
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _fresh_breakers():
+    """Gemini failures faked by one test must not make the next test skip Gemini."""
+    from app.services import breaker
+
+    breaker.reset_all()
+    yield
+    breaker.reset_all()
