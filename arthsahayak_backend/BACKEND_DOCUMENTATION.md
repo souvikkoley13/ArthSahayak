@@ -1071,3 +1071,20 @@ data in `data/`, tests in `tests/test_adapter.py`.
   evaluation numbers are unchanged.
 - **Evaluation:** `python scripts/calibrate_fusion.py` (see the root README for the numbers and their limits).
 - **Extra env vars:** `FRONTEND_ORIGIN_REGEX` (optional CORS regex), `WHOIS_LIVE`, `LIVE_DEALS`, `LIVE_DEALS_TIMEOUT_S`, `OCR_ENGINE`, `EMBEDDING_MODEL_DIR`, `VISION_TIMEOUT_S`; see `.env.example`.
+
+## 11. Semi-final additions (17 Dec 2026)
+
+Code: `app/services/{product_reader,spend_parser,speech_reader,breaker}.py`, `price_intel.discount_check`, routes in `app/api/adapter_routes.py`, models in `app/schemas/adapter.py`,
+tests in `tests/test_new_features.py`, `test_semifinal_extras.py`, `test_speech.py`, `test_breaker.py`, `test_breaker_features.py`.
+
+- **`POST /read-product`** `{image_b64}` (PNG, JPEG or WebP, up to 5 MB; same checks as `/analyze`) -> `{name, price, mrp, store}`. Gemini vision (`GEMINI_MODEL`, then `LLM_FALLBACK_MODEL`) is told the picture is untrusted
+  and must answer one JSON object; the reply is validated (links stripped, prices 10 to 1,000,000 kept, an MRP at or below the price dropped, store from a fixed list). 422 when the picture is not a product,
+  503 ("type the product and price instead") when Gemini is unavailable.
+- **`POST /parse-spends`** `{text, today?}` -> `{entries[], unparsed[]}`. Rules first (amount words in English, Roman Hindi and Devanagari; kal/parso; bank debit and credit SMS; keyword categories); only pieces with no
+  readable amount go to Gemini (`DIARY_AI=false` turns that off), as untrusted data, JSON only, every field validated. `source` tells which read each entry.
+- **`POST /before-you-buy`** also accepts `mrp` and returns `discount_check` (`inflated`, `real`, `fair` or `unknown`, with `claimed_pct`, `real_pct` against the usual price, `typical` and its `source`) and `next_sale`
+  (also when no price history exists). The scripted Priya demo (`demo: true`) ignores `mrp` and stays on the offline catalogue.
+- **`POST /transcribe`** `{audio_b64}` (WAV, MP3, OGG or FLAC by its real signature, up to `MAX_AUDIO_BYTES`, default 2 MB) -> `{text}`. Gemini (audio in; primary then fallback model) hears English, Hindi or Hinglish with no language setting and returns a one-line transcript with amounts as digits and items kept (Hindi in Roman letters); the audio is untrusted (transcribe only). A WAV whose peak is below `SPEECH_SILENCE_PEAK` (about -40 dBFS) is answered 422 without calling Gemini, because a model asked to transcribe silence invents a plausible line. 422 silence or a bad recording, 413 too long, 415 unsupported, 503 when Gemini is unavailable. The browser converts its recording to 16 kHz mono WAV first.
+- **Circuit breaker** (`app/services/breaker.py`): one breaker each for the Buy AI, the screenshot reader, the voice reader and the diary leftovers. Two failures in a row open it for 45 s (`GEMINI_BREAKER_FAILS`,
+  `GEMINI_BREAKER_COOLDOWN_S`): the Buy route answers offline at once, the reader answers 503 at once, the diary hands the leftover back to the student. A "not a product" answer counts as success.
+- **Tests:** 195 pass in CI (3 skip without the ML stack; 197 pass with it). Gemini is faked everywhere; `tests/conftest.py` resets the breakers between tests.

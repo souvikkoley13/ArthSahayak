@@ -14,6 +14,10 @@ The original non-AI deal-finder implementation is preserved in `model2.py`. The 
 - `POST /analyze`: text or a base64 screenshot -> `{ score, band, text, flags[], domains[], explanation, alternatives[], signals, mode }`
 - `POST /before-you-buy`: `{ product, price, budget? }` -> `{ picks[], perks[], nudge, saving }`
 
+Semi-final additions (same contract file): `POST /read-product` (a product screenshot to `{name, price, mrp, store}` with Gemini vision) and `POST /parse-spends` (the money diary:
+rules first, Gemini only for the leftovers) and `POST /transcribe` (voice typing: a short voice note to text with Gemini, no language setting); `POST /before-you-buy` also takes `mrp` and returns `discount_check` and `next_sale`. A circuit breaker (`app/services/breaker.py`) stops the Gemini-backed
+features from calling Gemini for 45 s after two failures in a row. See `docs/DETAILS.md` ("Semi-final additions") at the repo root.
+
 They mirror `frontend/lib/api.ts` field for field and are built from the saved classifier, the red-flag rules (`app/services/red_flags.py`),
 domain age (`app/services/domain_age.py`), fusion (`app/services/analyze.py`) and the catalogue (`app/services/catalog.py`).
 See section 10 of `BACKEND_DOCUMENTATION.md`. `python scripts/calibrate_fusion.py` reproduces the evaluation numbers.
