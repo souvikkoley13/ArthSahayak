@@ -818,6 +818,53 @@
     .scroll{ left:calc(702 * var(--u)); top:calc(470 * var(--u)); }
     .ghost{ font-size:calc(184 * var(--u)); letter-spacing:calc(14 * var(--u)); bottom:calc(660 * var(--u)); left:calc(-10 * var(--u)); }
   }
+
+  /* ── what's new in the final build (z 4): a small glass panel above the headline ── */
+  .whatsnew{
+    position:absolute; z-index:4;
+    left:calc(46 * var(--u)); top:calc(66 * var(--u)); width:calc(470 * var(--u));
+    padding:calc(12 * var(--u)) calc(13 * var(--u)) calc(13 * var(--u));
+    border-radius:calc(26 * var(--u));
+    background:
+      radial-gradient(120% 120% at 4% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 66%),
+      rgba(224,236,212,.05);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.14),
+      inset calc(2 * var(--u)) calc(2 * var(--u)) calc(3 * var(--u)) calc(-1 * var(--u)) rgba(255,255,255,.5),
+      0 calc(18 * var(--u)) calc(50 * var(--u)) rgba(10,14,8,.30);
+  }
+  .wn-head{ all:unset; box-sizing:border-box; cursor:pointer; width:100%; display:flex; align-items:center; gap:calc(10 * var(--u)); font-size:calc(14 * var(--u)); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
+  .wn-tag{ background:#b8f24b; color:#12150f; font-weight:700; letter-spacing:.1em; padding:calc(3 * var(--u)) calc(10 * var(--u)); border-radius:99px; }
+  .wn-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:calc(8 * var(--u)); margin-top:calc(10 * var(--u)); }
+  .wn-item{
+    display:block; text-align:center; padding:calc(9 * var(--u)) calc(6 * var(--u)); border-radius:calc(18 * var(--u));
+    line-height:1.2;
+    background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+    color:var(--ink); text-decoration:none; transition:background .35s var(--ease), transform .35s var(--ease);
+  }
+  .wn-item:hover,.wn-item:focus-visible{ background:rgba(255,255,255,.16); transform:translateY(calc(-2 * var(--u))); outline:none; }
+
+  .whatsnew{ transition:width .55s var(--ease), padding .55s var(--ease), opacity 1.3s var(--ease) var(--d,0ms); }
+  .wn-head:focus-visible{ outline:2px solid rgba(184,242,75,.8); outline-offset:calc(3 * var(--u)); border-radius:99px; }
+  .wn-chev{ margin-left:auto; width:calc(8 * var(--u)); height:calc(8 * var(--u)); border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-15%) rotate(-135deg); transition:transform .45s var(--ease); }
+  .wn-item b{ display:block; font-size:calc(14.5 * var(--u)); font-weight:600; }
+  .wn-item small{ display:block; margin-top:calc(3 * var(--u)); font-size:calc(11.5 * var(--u)); font-weight:300; color:var(--ink-soft); }
+  .wn-row{ max-height:calc(150 * var(--u)); overflow:hidden; transition:max-height .55s var(--ease), margin-top .55s var(--ease), opacity .4s var(--ease), visibility 0s linear 0s; }
+  .whatsnew.is-collapsed{ width:calc(196 * var(--u)); }
+  .whatsnew.is-collapsed .wn-row{ max-height:0; margin-top:0; opacity:0; visibility:hidden; transition:max-height .55s var(--ease), margin-top .55s var(--ease), opacity .3s var(--ease), visibility 0s linear .55s; }
+  .whatsnew.is-collapsed .wn-chev{ transform:translateY(-15%) rotate(45deg); }
+  @media (prefers-reduced-motion:reduce){ .whatsnew,.wn-row,.wn-chev{ transition:none !important; } }
+  @media (max-width:900px){
+    .stage{ height:calc(2090 * var(--u)); }
+    .whatsnew{ left:calc(34 * var(--u)); top:calc(1870 * var(--u)); width:calc(692 * var(--u)); padding:calc(24 * var(--u)); border-radius:calc(40 * var(--u)); }
+    .wn-head{ font-size:max(11px, calc(19 * var(--u))); }
+    .wn-row{ grid-template-columns:repeat(3,1fr); gap:calc(12 * var(--u)); margin-top:calc(18 * var(--u)); }
+    .wn-item{ min-height:44px; padding:calc(16 * var(--u)) calc(22 * var(--u)); border-radius:calc(28 * var(--u)); }
+    .wn-item b{ font-size:max(13px, calc(24 * var(--u))); }
+    .wn-item small{ font-size:max(11px, calc(19 * var(--u))); }
+    .wn-row{ max-height:calc(220 * var(--u)); }
+    .whatsnew.is-collapsed{ width:calc(330 * var(--u)); }
+  }
 </style>
 </head>
 <body>
@@ -885,6 +932,15 @@
     </div>
 
     <div class="ghost fade" style="--d:1150ms" aria-hidden="true">ARTH</div>
+
+    <aside class="whatsnew fade" id="whatsnew" style="--d:1300ms" aria-label="What's new">
+      <button class="wn-head" id="wn-toggle" type="button" aria-expanded="true" aria-controls="wn-row"><span class="wn-tag">New</span><span>What's new</span><i class="wn-chev" aria-hidden="true"></i></button>
+      <div class="wn-row" id="wn-row">
+        <a class="wn-item" href="/check?mode=qr"><b>QR check</b><small>Scan before you pay</small></a>
+        <a class="wn-item" href="/buy"><b>Buy + wishlist</b><small>Spots fake discounts</small></a>
+        <a class="wn-item" href="/diary"><b>Money diary</b><small>Speak what you spent</small></a>
+      </div>
+    </aside>
 
     <!-- card 1 sits *behind* the canvas so the moss drapes over its shoulder -->
     <article class="card card--about mask" id="how" data-spec style="--d:760ms; --pd:10; --pr:2.2">
@@ -4635,6 +4691,24 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-href]');
   if (b) location.href = b.getAttribute('data-href');
 });
+</script>
+<script>
+/* What's new: starts open, folds into a small tab after 32 s, tap to open again (folds again after 32 s) */
+(function(){
+  var box=document.getElementById('whatsnew'), btn=document.getElementById('wn-toggle'), row=document.getElementById('wn-row');
+  if(!box||!btn||!row) return;
+  var t=0, MS=32000;
+  function set(open){
+    box.classList.toggle('is-collapsed',!open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){ row.removeAttribute('inert'); } else { row.setAttribute('inert',''); }
+    clearTimeout(t); if(open) t=setTimeout(function(){ set(false); },MS);
+  }
+  btn.addEventListener('click',function(){ set(box.classList.contains('is-collapsed')); });
+  box.addEventListener('pointerenter',function(){ if(!box.classList.contains('is-collapsed')){ clearTimeout(t); } });
+  box.addEventListener('pointerleave',function(){ if(!box.classList.contains('is-collapsed')){ clearTimeout(t); t=setTimeout(function(){ set(false); },MS); } });
+  set(true);
+})();
 </script>
 </body>
 </html>
