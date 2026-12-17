@@ -1,21 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 500" font-family="Lexend, 'Segoe UI', system-ui, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34452f"/><stop offset="1" stop-color="#202a1f"/></linearGradient>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fbf6a" stop-opacity=".3"/><stop offset="1" stop-color="#8fbf6a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4d34"/><stop offset="1" stop-color="#1b251a"/></linearGradient>
+    <radialGradient id="g1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fd37a" stop-opacity=".34"/><stop offset="1" stop-color="#9fd37a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a49" stop-opacity=".22"/><stop offset="1" stop-color="#ff5a49" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
   </defs>
   <rect width="1240" height="500" fill="url(#bg)"/>
-  <circle cx="620" cy="250" r="270" fill="url(#glow)"/>
-  <g transform="translate(620 250) rotate(-90)">
-    <circle r="148" fill="rgba(0,0,0,.2)" stroke="#3b4a37" stroke-width="34"/>
-    <circle r="148" fill="none" stroke="#ef5b4b" stroke-width="34" stroke-linecap="round" stroke-dasharray="929.9 0"/>
+  <circle cx="250" cy="260" r="300" fill="url(#g1)"/><circle cx="1010" cy="250" r="280" fill="url(#g2)"/>
+  <g transform="translate(620 250) scale(0.84) translate(-620 -250)">
+  <rect x="64" y="56" width="436" height="388" rx="52" fill="url(#glass)"/><rect x="65.5" y="57.5" width="433" height="385" rx="51" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <text x="104" y="124" font-size="30" font-weight="600" letter-spacing="4" fill="#c4cab8">SCORE OUT OF 100</text>
+  <text x="96" y="312" font-size="190" font-weight="700" fill="#f7f8f3" letter-spacing="-6">100</text>
+  
+  
+  <g transform="rotate(-2.5 830 160)"><rect x="564" y="90" width="630" height="176" rx="34" fill="#12150f"/><rect x="552" y="78" width="630" height="176" rx="34" fill="#ff5a49" stroke="#12150f" stroke-width="7"/>
+  <text x="591" y="170" font-size="78" font-weight="800" fill="#12150f" letter-spacing="-1.5">Likely a scam</text>
+  <text x="593" y="226" font-size="32" font-weight="600" fill="#12150f" opacity=".75">Don't pay. Here is why:</text></g>
+  <rect x="568" y="304" width="290" height="90" rx="45" fill="#12150f"/><rect x="560" y="296" width="290" height="90" rx="45" fill="#f7f8f3" stroke="#12150f" stroke-width="5"/><circle cx="612" cy="341" r="15" fill="#ff5a49" stroke="#12150f" stroke-width="4"/><text x="644" y="358" font-size="40" font-weight="700" fill="#12150f">Pay first</text>
+  <rect x="898" y="304" width="266" height="90" rx="45" fill="#12150f"/><rect x="890" y="296" width="266" height="90" rx="45" fill="#ffd93d" stroke="#12150f" stroke-width="5"/><circle cx="942" cy="341" r="15" fill="#ff5a49" stroke="#12150f" stroke-width="4"/><text x="974" y="358" font-size="40" font-weight="700" fill="#12150f">Urgency</text>
+  <text x="562" y="442" font-size="34" font-weight="500" fill="#d9dfce">Every flag tied to the exact words</text>
+  <rect x="104" y="360" width="356" height="30" rx="15" fill="#12150f" opacity=".45"/><rect x="104" y="360" width="356" height="30" rx="15" fill="#ff5a49" stroke="#12150f" stroke-width="4"/><rect x="118" y="367" width="300" height="6" rx="3" fill="#fff" opacity=".35"/>
   </g>
-  <text x="620" y="282" text-anchor="middle" font-size="124" font-weight="700" fill="#f7f8f3">100</text>
-  <text x="620" y="352" text-anchor="middle" font-size="42" font-weight="500" fill="#c4cab8">/ 100</text>
-  <g font-size="46" font-weight="600" fill="#f7f8f3">
-    <rect x="110" y="150" width="318" height="84" rx="42" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><circle cx="154" cy="192" r="13" fill="#ef5b4b"/><text x="184" y="208">Pay first</text>
-    <rect x="110" y="266" width="318" height="84" rx="42" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><circle cx="154" cy="308" r="13" fill="#f0b85a"/><text x="184" y="324">Urgency</text>
-  </g>
-  <text x="840" y="228" font-size="80" font-weight="700" fill="#ff8f7e">Likely</text>
-  <text x="840" y="312" font-size="80" font-weight="700" fill="#ff8f7e">a scam</text>
-  <text x="842" y="372" font-size="44" font-weight="500" fill="#e1e6d6">Don't pay.</text>
 </svg>
