@@ -1,6 +1,3 @@
-
-
-
 <p align="center">
   <img src="docs/banner.svg" alt="ArthSahayak: check it before you pay" width="100%">
 </p>
@@ -18,9 +15,7 @@
 
 **Semi-final demo (2 min 49 s):** the three new tools, the round-1 recap and the live app.
 
-<p align="center">
-  <video src="https://github.com/souvikkoley13/ArthSahayak/raw/main/docs/demo-semifinal.mp4" poster="docs/demo-poster.jpg" controls muted width="100%"></video>
-</p>
+https://github.com/user-attachments/assets/cb253e62-bd24-4521-9473-a4990622563b
 
 <p align="center"><a href="docs/demo-semifinal.mp4"><b>▶ Open the semi-final video</b></a> (MP4, 9.4 MB, plays in any browser)</p>
 
