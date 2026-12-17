@@ -208,8 +208,11 @@ def _same_item_note(price: float, budget: float | None, ai: dict | None, check: 
 
 
 def before_you_buy(product: str, price: float, budget: float | None, live_picks: list[dict] | None = None,
-                   today: date | None = None, ai: dict | None = None) -> dict:
-    """The whole "Before you buy" answer. `ai` is Gemini's cleaned answer (product_ai.ask) or None (offline)."""
+                   today: date | None = None, ai: dict | None = None, mrp: float | None = None) -> dict:
+    """The whole "Before you buy" answer. `ai` is Gemini's cleaned answer (product_ai.ask) or None (offline).
+
+    `mrp` is the struck-through price a product page shows (read from a screenshot): it is checked against the
+    product's usual price so a fake "70% off" is called out."""
     store_query = ai["canonical"] if ai and ai.get("is_specific_model") and ai.get("canonical") else product
     info = price_intel.analyse(product, price, live_picks, today, ai=ai, store_query=store_query)
     ref = info.pop("reference")
@@ -252,6 +255,7 @@ def before_you_buy(product: str, price: float, budget: float | None, live_picks:
     uses_ai = bool(ai_picks and any(p["source"] == "ai" for p in picks)) or bool(check and check.get("source") == "ai")
     return {
         "picks": picks, "perks": perks, "nudge": nudge, "saving": max(saving, 0), "anchor_price": anchor, **info,
+        "discount_check": price_intel.discount_check(price, mrp, check),
         "same_item": _same_item_note(price, budget, ai, check, bool(picks)),
         "budget_links": budget_links(thing, cap),
         "understood": understood,

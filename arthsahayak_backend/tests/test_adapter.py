@@ -28,8 +28,8 @@ PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
 ANALYZE_KEYS = {"score", "band", "text", "flags", "domains", "explanation", "alternatives", "signals", "mode"}
 FLAG_KEYS = {"start", "end", "type", "reason", "source"}
 SIGNAL_KEYS = {"llm", "rules", "domain", "model"}
-BUY_KEYS = {"picks", "perks", "nudge", "saving", "anchor_price", "price_check", "trend", "advice", "stores",
-            "same_item", "budget_links", "understood", "ai_note"}
+BUY_KEYS = {"picks", "perks", "nudge", "saving", "anchor_price", "discount_check", "price_check", "trend", "next_sale",
+            "advice", "stores", "same_item", "budget_links", "understood", "ai_note"}
 PICK_KEYS = {"name", "price", "why", "url", "source", "approx"}
 
 

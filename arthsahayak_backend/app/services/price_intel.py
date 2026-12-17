@@ -106,6 +106,52 @@ def price_check(item: dict, price: float) -> dict:
     }
 
 
+# ---------- "70% off" reality check ----------
+
+INFLATED_MRP = 1.4   # an MRP this far above the usual price is not a price anyone really pays
+REAL_DISCOUNT = 0.85  # a price at least this far below the usual price is a real saving
+BIG_CLAIM_PCT = 40    # without a usual price to compare, only a loud discount is worth a warning
+
+
+def discount_check(price: float, mrp: float | None, check: dict | None) -> dict | None:
+    """Compare the page's discount with the product's usual price. None when the page shows no real discount.
+
+    `check` is the price check from `price_check()` (its `typical` is the yardstick), or None when we do not
+    know the product's usual price; then only a big claimed discount gets a gentle "can't tell" note.
+    """
+    if not mrp or mrp <= price * 1.05:
+        return None
+    claimed = round(100 * (1 - price / mrp))
+    if check is None:
+        if claimed < BIG_CLAIM_PCT:
+            return None
+        return {
+            "verdict": "unknown", "headline": "Big discount, check it", "claimed_pct": claimed, "real_pct": None,
+            "mrp": float(mrp), "typical": None, "source": None,
+            "detail": (f"The page shows {claimed}% off {rupees(mrp)}. An MRP is often set far above what a product really "
+                       f"sells for, and we don't know this product's usual price, so compare the stores below."),
+        }
+    typical = check["typical"]
+    real = round(100 * (1 - price / typical))
+    base = {"claimed_pct": claimed, "real_pct": real, "mrp": float(mrp), "typical": float(typical),
+            "source": check.get("source", "reference")}
+    if mrp >= typical * INFLATED_MRP and price >= typical * REAL_DISCOUNT:
+        if real >= 3:
+            tail = f"Against the usual price you save about {real}%."
+        elif real > -3:
+            tail = "Against the usual price you save nothing."
+        else:
+            tail = f"The price is actually {abs(real)}% above the usual price."
+        return {**base, "verdict": "inflated", "headline": "Fake discount",
+                "detail": f"The page shows {claimed}% off {rupees(mrp)}, but this usually sells for about {rupees(typical)}. {tail}"}
+    if price < typical * REAL_DISCOUNT:
+        return {**base, "verdict": "real", "headline": "A real discount",
+                "detail": (f"The page shows {claimed}% off {rupees(mrp)}, and the price is about {real}% below what this "
+                           f"usually sells for ({rupees(typical)}).")}
+    return {**base, "verdict": "fair", "headline": "The discount looks normal",
+            "detail": f"The {claimed}% off {rupees(mrp)} is close to the usual price of about {rupees(typical)}."}
+
+
 # ---------- trend and timing ----------
 
 def _labels(n: int) -> list[str]:
@@ -250,6 +296,7 @@ def analyse(product: str, price: float, verified: list[dict] | None = None, toda
         "reference": item,
         "price_check": check,
         "trend": ({**tr, "next_sale": sale} if tr else None),
+        "next_sale": sale,  # also without a price history, so the wishlist can time a purchase around a big sale
         "advice": advice(check, tr, sale, electronics),
         "stores": store_links(store_query or product, electronics, verified),
     }
