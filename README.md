@@ -16,7 +16,20 @@
 
 ## Watch the demo
 
+**Semi-final demo (2 min 49 s):** the three new tools, the round-1 recap and the live app.
+
+<p align="center">
+  <video src="https://github.com/souvikkoley13/ArthSahayak/raw/main/docs/demo-semifinal.mp4" poster="docs/demo-poster.jpg" controls muted width="100%"></video>
+</p>
+
+<p align="center"><a href="docs/demo-semifinal.mp4"><b>▶ Open the semi-final video</b></a> (MP4, 9.4 MB, plays in any browser)</p>
+
+<details>
+<summary><b>Round 1 demo</b> (the scam checker) <i>(click to expand)</i></summary>
+
 https://github.com/user-attachments/assets/631b8c9f-b2f0-4555-97ed-eb19208791e8
+
+</details>
 
 ## 🆕 What's new in the semi-final
 
