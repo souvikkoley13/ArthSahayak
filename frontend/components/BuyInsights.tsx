@@ -21,6 +21,52 @@ const ACTION_LABEL: Record<NonNullable<BuyResponse["advice"]>["action"], { text:
   unknown: { text: "Compare", tag: "brut-white" },
 };
 
+const DISCOUNT_STYLE: Record<NonNullable<BuyResponse["discount_check"]>["verdict"], { mesh: string; border: string; tag: string; label: string }> = {
+  inflated: { mesh: "mesh-scam", border: "border-rose-200/80", tag: "brut-red", label: "Fake discount" },
+  real: { mesh: "mesh-safe", border: "border-emerald-200/80", tag: "brut-lime", label: "Real discount" },
+  fair: { mesh: "mesh-safe", border: "border-emerald-200/80", tag: "brut-lime", label: "Normal discount" },
+  unknown: { mesh: "mesh-caution", border: "border-amber-200/80", tag: "brut-yellow", label: "Check this discount" },
+};
+
+/** "70% off" on a product page, compared with what the product usually sells for. Only shown when a screenshot had an MRP. */
+export function DiscountCheck({ check }: { check?: BuyResponse["discount_check"] }) {
+  if (!check) return null;
+  const style = DISCOUNT_STYLE[check.verdict];
+  return (
+    <section
+      aria-labelledby="discount-heading"
+      className={`${style.mesh} rounded-[34px] border ${style.border} p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6`}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={`brut-tag ${style.tag}`}>{style.label}</span>
+        {check.source === "ai" && <span className="brut-tag brut-white normal-case tracking-normal">Estimated usual price</span>}
+      </div>
+      <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-[auto_1fr] sm:gap-6">
+        <div className="flex items-end gap-4" aria-hidden="true">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-ink/70">Page says</p>
+            <p className="brut-num text-4xl tabular-nums">{check.claimed_pct}%</p>
+            <p className="text-sm tabular-nums text-ink/70 line-through">{rupees(check.mrp)}</p>
+          </div>
+          {check.real_pct != null && (
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-ink/70">Really</p>
+              <p className="brut-num text-4xl tabular-nums">{check.real_pct > 0 ? `${check.real_pct}%` : "0%"}</p>
+              {check.typical != null && <p className="text-sm tabular-nums text-ink/70">vs {rupees(check.typical)}</p>}
+            </div>
+          )}
+        </div>
+        <div>
+          <h2 id="discount-heading" className="brut-headline text-2xl sm:text-3xl">
+            {check.headline}
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-ink">{check.detail}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** The verdict on the price the student typed, plus a wait-or-buy call. Shown first: it is the answer. */
 export function PriceVerdict({ check, advice }: { check?: BuyResponse["price_check"]; advice?: BuyResponse["advice"] }) {
   if (!check && (!advice || advice.action === "unknown")) return null;
@@ -43,7 +89,10 @@ export function PriceVerdict({ check, advice }: { check?: BuyResponse["price_che
         )}
         {advice && action && (
           <div className={check ? "sm:border-l sm:border-ink/10 sm:pl-5" : "sm:col-span-2"}>
-            <span className={`brut-tag ${action.tag}`}>{action.text}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="brut-tag brut-white">Best time to buy</span>
+              <span className={`brut-tag ${action.tag}`}>{action.text}</span>
+            </div>
             <h2 id={check ? undefined : "verdict-heading"} className="brut-headline mt-3 text-xl sm:text-2xl">
               {advice.headline}
             </h2>
