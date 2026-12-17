@@ -23,7 +23,10 @@ import threading
 import time
 from collections import OrderedDict
 
+from app.services.breaker import Breaker
+
 logger = logging.getLogger(__name__)
+_breaker = Breaker("product_ai")
 
 CATEGORIES = [
     "phone", "laptop", "tablet", "earbuds", "headphones", "watch", "speaker", "camera", "console", "accessory",
@@ -154,7 +157,7 @@ def clean(data: dict, price: float, cap: float) -> dict | None:
 
 def ask(product: str, price: float, budget: float | None, cap: float) -> dict | None:
     """Gemini's cleaned answer, or None when it is disabled, slow, or unusable. Never raises."""
-    if not enabled():
+    if not enabled() or not _breaker.allow():  # Gemini is off, or failed twice just now: answer offline at once
         return None
     key = _key(product, price, budget)
     now = time.monotonic()
@@ -195,6 +198,7 @@ def ask(product: str, price: float, budget: float | None, cap: float) -> dict | 
         except Exception as exc:  # noqa: BLE001 - next attempt (ungrounded, then the fallback model)
             logger.warning("Before-you-buy Gemini attempt failed (%s, grounded=%s): %s", model, grounded, exc)
             continue
+        _breaker.success()
         if result is None:
             return None  # the model says this is not a product: no point asking again
         result["grounded"] = grounded
@@ -203,4 +207,5 @@ def ask(product: str, price: float, budget: float | None, cap: float) -> dict | 
             while len(_CACHE) > CACHE_MAX:
                 _CACHE.popitem(last=False)
         return result
+    _breaker.failure()  # every model and attempt failed
     return None

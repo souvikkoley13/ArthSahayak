@@ -55,6 +55,30 @@ const BANDS = [
   { range: "70 – 100", label: "Likely a scam", tone: "brut-red", text: "Do not pay or reply. Report the number at cybercrime.gov.in." },
 ] as const;
 
+const TOOLS = [
+  {
+    tag: "Check \u00B7 UPI QR",
+    title: "Scan before you pay",
+    body: "Point your phone at a QR someone sent. It is read on your phone, nothing is uploaded, and we say who it really pays, how much would leave your account and why it is a trap. A UPI QR can only send money, never receive it. We look for a filled-in amount, \u201Crefund\u201D or \u201Cprize\u201D in the note, a name that does not match the sender, AutoPay mandates and odd UPI handles.",
+    href: "/check?mode=qr",
+    cta: "Check a QR",
+  },
+  {
+    tag: "Buy \u00B7 screenshot + wishlist",
+    title: "Think first, then buy",
+    body: "Drop a screenshot of any shopping page. Gemini reads the name, price and MRP; we compare the \u201C70% off\u201D with what the product usually sells for, call out a fake discount, and say whether to buy now or wait for a sale. Not sure? Park it in the wishlist for 48 days: each item says when its price is usually lowest, and what you drop counts as money kept. Price ranges are curated or estimated, never live prices.",
+    href: "/buy",
+    cta: "Before you buy",
+  },
+  {
+    tag: "Diary \u00B7 budget",
+    title: "Say it, we note it",
+    body: "Type or speak in Hinglish, \u201Cchai 20, auto 60, kal recharge 299\u201D, or paste a bank SMS. Plain rules read most lines with no AI call; Gemini only helps with what the rules cannot. Tell it how much money you have for how many days and see what is safe to spend today. Saved only on your phone.",
+    href: "/diary",
+    cta: "Open the diary",
+  },
+] as const;
+
 const delay = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 export default function HowPage() {
@@ -138,19 +162,29 @@ export default function HowPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="buy-h" className="pt-[clamp(1.5rem,6svh,4rem)]">
-        <h2 id="buy-h" className="display text-[clamp(1.8rem,5vw,3rem)] text-onbg">Before you buy, too</h2>
-        <div className="plate mt-6 p-6 sm:p-8">
-          <p className="max-w-2xl leading-relaxed text-onbg-soft">
-            Tell us what you are about to buy and the price. We show cheaper picks and student perks, and translate the price into
-            something real: how many canteen lunches it costs you.
-          </p>
-          <p className="mt-4 text-sm text-onbg-soft">
-            <span className="brut-tag brut-white mr-2">Limits</span>
-            What we are upfront about: the dataset is synthetic, rules are patterns that can miss new wording, WHOIS can fail, and
-            English plus Hinglish only. A low score is a signal, never a guarantee.
-          </p>
-        </div>
+      <section aria-labelledby="tools-h" className="pt-[clamp(1.5rem,6svh,4rem)]">
+        <h2 id="tools-h" className="display text-[clamp(1.8rem,5vw,3rem)] text-onbg">Beyond messages</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-onbg-soft">
+          Students lose money in more ways than one fake job. Three more tools, same rule: explain every call, never pretend to be sure.
+        </p>
+        <ul className="mt-6 grid gap-4 lg:grid-cols-3">
+          {TOOLS.map((t) => (
+            <li key={t.title} className="plate flex flex-col p-5 sm:p-6">
+              <span className="brut-tag brut-white w-fit normal-case tracking-normal">{t.tag}</span>
+              <h3 className="mt-3 text-xl font-light text-onbg">{t.title}</h3>
+              <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-onbg-soft">{t.body}</p>
+              <Link href={t.href} className="lg-chip mt-4 inline-flex min-h-11 w-fit items-center rounded-full px-5 text-sm font-semibold">
+                {t.cta}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-onbg-soft">
+          <span className="brut-tag brut-white mr-2">Limits</span>
+          What we are upfront about: the dataset is synthetic, rules are patterns that can miss new wording, WHOIS can fail, and
+          English plus Hinglish only. We cannot see who really owns a UPI ID, and a QR check is a heuristic, not proof. A low score
+          is a signal, never a guarantee.
+        </p>
       </section>
 
       <div className="flex flex-wrap gap-3 pt-[clamp(1rem,4svh,2.5rem)]">
@@ -177,6 +211,14 @@ export default function HowPage() {
           className="lg-chip rim-button inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold"
         >
           Before you buy
+        </Link>
+        <Link
+          href="/diary"
+          data-spec
+          suppressHydrationWarning
+          className="lg-chip rim-button inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold"
+        >
+          Money diary
         </Link>
       </div>
     </div>

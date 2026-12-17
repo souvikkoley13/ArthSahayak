@@ -4,7 +4,9 @@
 
 **Check it before you pay.** Paste a job offer, a DM, an SMS or a screenshot and ArthSahayak scores the scam risk from 0 to 100,
 highlights the exact words that look wrong, explains each red flag in English or Hinglish, and points you to something safer.
-A second tool, **Before you buy**, finds cheaper picks and shows what a purchase really costs in canteen lunches.
+A second tool, **Before you buy**, finds cheaper picks, shows what a purchase really costs in canteen lunches, reads product screenshots and
+calls out a fake "70% off". The semi-final added a **UPI QR check**, a **wishlist** with a 48-day wait and a **money diary** (see
+[Semi-final additions](#semi-final-additions-17-dec-2026)).
 
 Built for **Rack It Up 2026**, Theme 02: Student Life & Learning. Team **Merge Conflict Squad**:
 Souvik Koley (leader), Sahil Vishwasrao, Sarthak Dey, Ankit Anand.
@@ -39,11 +41,12 @@ Total: **Rs 2,601 saved and one scam avoided, in under a minute.** Try it with `
 | Page | What it does |
 |---|---|
 | `/` | Landing page: a living-moss 3D hero that fits any screen, with a floating dock to every tool. The play button opens Before you buy. |
-| `/check` | Paste a message or upload a screenshot. Score dial, highlighted red flags, safer gigs, a shareable result card. |
-| `/buy` | **Before you buy**: cheaper picks, student perks, and the price in canteen lunches. |
+| `/check` | Two modes: **Message** (paste a message or upload a screenshot: score dial, highlighted red flags, safer gigs, a shareable result card) and **UPI QR** (scan or upload a QR: who it really pays, why it is a trap). `/check?mode=qr` opens the QR mode. |
+| `/buy` | **Before you buy**: price check, fake-discount check, best time to buy, cheaper picks, trusted stores, student perks, the price in canteen lunches. Drop a product screenshot instead of typing. A second view, **Wishlist** (`/buy?view=wishlist`), holds things for 48 days. |
+| `/diary` | **Money diary**: say or type what you spent, see what is safe to spend today, where it went, export a CSV. |
 | `/how` | How the score is built: four signals, the 11 red flags, what each score band means. |
 
-- Reads **screenshots**: Gemini (vision) reads the text and translates it to English, then it is scored like a pasted message.
+- Reads **screenshots**: Gemini (vision) reads the text and translates it to English, then it is scored like a pasted message. The same vision reader reads product pages in Before you buy.
 - Works in **English and Hinglish**, with a toggle for the explanations.
 - The result card shares only the score and a link, never the message.
 - Accessible by default: skip link, labelled controls, 44 px touch targets, `aria-live` results, reduced-motion support.
@@ -90,8 +93,15 @@ The frontend uses these (contract mirrored by zod in `frontend/lib/api.ts`):
   `{ score, band, text, flags[{start,end,type,reason,source}], domains[], explanation, alternatives[], signals{llm,rules,domain,model}, mode }`.
   Flag offsets are positions in the returned `text` (UTF-16 units, so emoji don't shift highlights), sorted and never overlapping.
   A screenshot wins over text; `text` is then the English text read from the picture.
-- `POST /before-you-buy` takes `{ product, price, budget? }` and returns `{ picks[], perks[], nudge, saving }` from a curated catalogue
-  (set `LIVE_DEALS=true` to also try the live retailer search).
+- `POST /before-you-buy` takes `{ product, price, budget?, mrp?, demo? }` and returns `{ picks[], perks[], nudge, saving, price_check, trend, next_sale, advice, discount_check, stores[], same_item, budget_links[], understood, ai_note }`.
+  Gemini (when a key is set) names the product, estimates its usual price and proposes alternatives; the curated catalogue and `data/price_reference.json` always answer
+  offline. `mrp` (the struck-through price a page shows) adds `discount_check`. `demo: true` pins the scripted Priya numbers to the offline catalogue.
+  Set `LIVE_DEALS=true` to also try the live retailer search.
+- `POST /transcribe` takes `{ audio_b64 }` (a short voice note as base64 WAV, MP3, OGG or FLAC, up to 2 MB) and returns `{ text }`, the transcript as one line with amounts as digits. 422 for silence or a bad recording, 413 too long, 415 unsupported format, 503 ("type what you spent instead") when Gemini is unavailable.
+- `POST /read-product` takes `{ image_b64 }` (a product-page screenshot, PNG/JPEG/WebP up to 5 MB) and returns `{ name, price, mrp, store }` read by Gemini vision
+  (primary model, then the fallback model). 422 when the picture is not a product, 503 with "type it instead" when Gemini is unavailable.
+- `POST /parse-spends` takes `{ text (max 2,000 chars), today? }` and returns `{ entries[{item, amount, category, date, kind, source}], unparsed[] }`. Rules read most lines;
+  only pieces they cannot read go to Gemini (`source: "ai"`). `today` is the student's own date so *kal* means their yesterday.
 - `GET /health` returns `{ status, service }`. Errors are `{ "detail": "human readable" }` (422 bad input, 413 too large, 415 wrong file type, 503 engine unavailable).
 
 The lower-level routes `POST /api/scam/text`, `POST /api/scam/image` and `POST /api/deals/search` stay available; see
@@ -101,10 +111,14 @@ The lower-level routes `POST /api/scam/text`, `POST /api/scam/image` and `POST /
 
 | Switch | Effect |
 |---|---|
-| missing `GEMINI_API_KEY` | text checks work; screenshots answer 503 |
+| missing `GEMINI_API_KEY` | text checks, the QR check, the wishlist and the rule-read diary work; screenshots answer 503, Buy answers offline |
 | `OCR_ENGINE=easyocr` | original local OCR instead of Gemini (needs `requirements-ocr.txt`, about 1 GB more RAM) |
 | `WHOIS_LIVE=false` | use cached domain ages only |
 | `LIVE_DEALS=true` | "Before you buy" also tries the live retailer search (slow, may be blocked) |
+| `BUY_AI=false` | "Before you buy" answers from the offline catalogue only (no Gemini) |
+| `DIARY_AI=false` | the diary parser uses rules only (pieces it can't read are handed back to the student) |
+| `SPEECH_TIMEOUT_S` / `MAX_AUDIO_BYTES` | voice typing: how long to wait for Gemini (default 20 s) and the largest clip accepted (default 2 MB) |
+| `GEMINI_BREAKER_FAILS` / `GEMINI_BREAKER_COOLDOWN_S` | after this many failures in a row (default 2) the Gemini-backed features skip Gemini for this long (default 45 s) |
 | delete `arthsahayak_backend/scam_classifier.pkl` | `rules_only` mode |
 
 ---
@@ -171,7 +185,7 @@ What this shows, without spin:
   misses 2 more scams.
 - Weak spots: new wording with no visible red flag (the classifier's verdict is capped below "likely a scam"), and genuine messages
   that mention fees, Telegram or deadlines.
-- No LLM is used for scoring. Gemini only translates the text read from a screenshot.
+- No LLM is used for the scam score. Gemini only reads and translates screenshots, and (semi-final) powers the Before-you-buy product expert, the product-page reader and the diary's leftover lines. All of those fall back offline.
 
 ---
 
@@ -179,10 +193,79 @@ What this shows, without spin:
 
 | Area | State |
 |---|---|
-| Frontend (landing, `/check`, `/buy`, `/how`) | Built. Lint, typecheck and production build pass. |
-| API (`arthsahayak_backend/`): classifier, OCR, rules, fusion, domain age, catalogue, frontend adapter | Built, 42 tests pass, run end to end against the frontend locally. |
+| Frontend (landing, `/check` with QR mode, `/buy` with wishlist, `/diary`, `/how`) | Built and deployed on Vercel. Lint, typecheck, 115 unit tests and the production build pass. |
+| API (`arthsahayak_backend/`): classifier, rules, fusion, domain age, catalogue, screenshot reader, diary parser, frontend adapter | Built and deployed on Render (free plan). 195 tests pass (3 skip without the ML stack). |
 | Dataset pipeline and evaluation data (`arthsahayak_backend/data/eval/`) | Built; used for the evaluation above. |
-| Deployment (Vercel + Render free), live URL, demo video | Config ready (`render.yaml`, keep-alive workflow); not deployed yet. |
+| Deployment | Live: https://arthsahayak.vercel.app and https://arthsahayak-api.onrender.com. A self-restarting GitHub heartbeat plus a ping from open tabs keep the free server awake. |
+
+---
+
+## Semi-final additions (17 Dec 2026)
+
+Three tools were added to the same app, plus resilience work. All three keep their data in the browser (localStorage) and have no accounts.
+
+### UPI QR check (`/check?mode=qr`)
+
+- **Reading the QR** (`frontend/lib/qr.ts`, `components/QrScanner.tsx`): the browser's `BarcodeDetector` where it exists, else [jsQR](https://github.com/cozmo/jsQR). A phone opens a modal camera pop-up that
+  reads a frame every ~350 ms and closes itself on the first code; a photo or screenshot upload works too (and is the fallback when the camera is blocked). Nothing is uploaded.
+- **Judging it** (`frontend/lib/upi.ts`): the `upi://pay` link is parsed (`pa` UPI ID, `pn` name, `am` amount, `tn` note, `mc` merchant code) and scored like the message check: each flag has a weight,
+  combined with a noisy-OR (`score = 100 * (1 - product(1 - w/100))`), same bands (0 to 34 safe, 35 to 69 careful, 70 to 100 scam).
+
+| Flag | Weight | Notes |
+|---|---|---|
+| you were told this QR pays you | 92 | The student's answer to *Why do you have this QR?* is "refund, prize or payment". A UPI QR can only send money. |
+| AutoPay mandate / collect request | 70 | `upi://mandate` and `upi://collect` links |
+| "refund", "prize", "KYC", "OLX"... in the note or name | 65 (25 when the student says it is a friend) | |
+| name does not match who the sender claimed to be | 55 | optional field *Who says they sent it?* |
+| name sounds official but there is no shop code | 40 | |
+| amount already filled in, paying a person | 35 (15 for a friend; 10 for a registered shop) | |
+| malformed (no UPI ID) | 60 | |
+| unusual UPI handle | 15 | not one of the common bank or app handles |
+| pays a person, not a registered shop | 10 | not shown for a friend; "shop" intent shows a softer 15 |
+
+  A QR that holds a website is handed to the message check (`/check?text=...`), which runs it straight away. Three demo QRs (refund scam 94 when the sender is claimed to be Amazon and 88 without a claim, OLX scam 80, canteen 0)
+  exist as sample buttons and as PNGs in `frontend/public/samples/` (made by `tools/make_sample_qrs.py`). Limits: we cannot see who owns a UPI ID, and a merchant code can be faked.
+
+### Screenshot buy check, fake discount and best time (`/buy`)
+
+- `POST /read-product` (above) reads a product page into `{name, price, mrp, store}`. The reply is untrusted: JSON only, links stripped, prices validated, an MRP at or below the price dropped.
+- `POST /before-you-buy` with `mrp` adds `discount_check` (`app/services/price_intel.py`, `discount_check()`): it compares the page's discount with the product's **usual price**.
+
+| Case | Verdict |
+|---|---|
+| MRP is 1.4x the usual price or more **and** the price is within 15% below usual or higher | `inflated` ("Fake discount"), with the real saving against the usual price (or "nothing", or "X% above") |
+| price is more than 15% below usual | `real` |
+| otherwise | `fair` |
+| usual price unknown and the page claims 40% off or more | `unknown` (a gentle "check it") |
+
+  The usual price is the curated reference (`data/price_reference.json`, with six monthly points) or, for products not in it, Gemini's estimate, labelled as an estimate. **These are not live prices.**
+- The **best time to buy** is the existing advice engine (`advice`: buy soon, wait, skip, careful, fine), now labelled as such, plus `next_sale` (the next big Indian online sale, for electronics) sent even without a price history.
+- `frontend/components/Wishlist.tsx`, `frontend/lib/wishlist.ts`: an item waits 48 days (`/buy?fast=1` makes it one minute for demos). It remembers the usual price, the cheapest month of the six-month history, the advice and the sale date from the check, shows a
+  *Best time to buy* call, lets the student **Update price** (re-runs the check, shows "Rs 300 lower than when you saved it"), **Remind me** (an `.ics` calendar file for the end of the cool-off and, when the advice is
+  "wait", for the sale), and counts dropped items as **Saved by waiting**. It does not track prices by itself.
+
+### Money diary (`/diary`)
+
+- `POST /parse-spends` (`app/services/spend_parser.py`): rules first. A bank or UPI debit SMS is read by one pattern; other text is split into pieces (comma, "aur", "and", "+", new line, Devanagari "और"), each piece needs one amount
+  (`₹120`, `rs 120`, `1.2k`, `2 sau`, `1 hazaar`, Devanagari `सौ` and `हज़ार`) and the words around it become the item, whose keywords pick a category. *kal* and *parso* (and कल, परसों) set the date from the
+  student's own today. Roman-Hindi number words are understood too (*do sau 99* = 299, *dedh hazaar* = 1,500, *ek hazaar 200* = 1,200). Only pieces with no readable amount go to Gemini, as untrusted data, JSON only. Every entry says `source: "rule" | "ai"`.
+  **13 of the 14 example lines in `tests/test_new_features.py` are read by rules alone** (a small set; a test keeps it at 85% or more).
+- `frontend/lib/diary.ts`: entries plus a plan (*"I have Rs 1,800 for 12 days"*). Safe to spend today = (money not yet spent before today) / days left. Pace: at the average spend so far, how many days the money lasts and
+  how far short that is (shown only after 2 days of data). Last 7 days, categories, CSV export (cells that start with `=`, `+`, `-` or `@` are neutralised), *Load Priya's week* sample.
+- **Voice typing** (`POST /transcribe`, `app/services/speech_reader.py`, `frontend/lib/audio.ts`, `useVoiceNote.ts`): the browser reads the microphone as raw samples (an AudioWorklet, with a ScriptProcessor fallback), `lib/phrases.ts` finds the **pauses** (50 ms frames, a 0.6 s pause ends a phrase, the first 0.3 s teaches it the room's noise, a short blip is ignored, a monologue is cut at 15 s) and each phrase is resampled to 16 kHz mono WAV and sent to `POST /transcribe` **while the student is still talking** (at most 2 calls at once); the API hands it to Gemini (audio in) with a prompt that asks for a one-line transcript with amounts as digits, items kept, Hindi in Roman letters. No language is chosen: Gemini hears English, Hindi and Hinglish, even mixed. Each phrase's text is added to the box in the order spoken (an item still waiting for its amount joins the next phrase, a lone "rupees" stays with the amount before it); after Stop the whole text goes through the normal parser and the student edits the rows before saving. Where the browser has speech recognition (`lib/speechPreview.ts`: desktop Chrome, Edge, Safari; not Firefox, and not phones, where running it next to our own capture can silence one of them) a rough instant **"Hearing:" line** shows the words as they are said and is replaced by Gemini's text. If no pause is ever found the whole recording goes as one clip. Lag is the 0.6 s pause plus Gemini's 1.5 to 4 s per phrase. The prompt treats the audio as untrusted; recordings are capped at 60 s, each phrase at 2 MB, nothing is stored; a Gemini breaker makes it fail fast ("type it instead") during an outage. **A silent clip never reaches Gemini**: the browser checks the loudness after decoding and the server checks a WAV's peak (`SPEECH_SILENCE_PEAK`), because a model asked to transcribe silence invents a plausible line (it once returned "maggi 20"). While recording, a live level bar proves the microphone hears you, a "can't hear any sound" hint appears after a few silent seconds, and a failed microphone (blocked, none found, busy, not on https) is explained right under the Speak button.
+- **Money kept** (`frontend/lib/impact.ts`): Saved by waiting (wishlist) plus the scam QRs the student scanned or uploaded (not the demo buttons), shown on the diary.
+
+### Clear buttons and layout
+
+Every input screen has a **Clear** (cross) chip that appears once there is something to clear: Check (message, screenshot and result), the QR mode, Before you buy and the diary box. The demo chips sit on the right of each form, and the Check form shows "Explain the result in" above the English / Hinglish switch, next to the Check button.
+
+### Resilience
+
+- **Gemini circuit breaker** (`app/services/breaker.py`): the Before-you-buy AI, the screenshot reader, the voice reader and the diary leftovers each stop calling Gemini for 45 s after two failures in a row (503 "high demand", timeouts,
+  quota), so an outage never makes a request wait out the model's timeout. A model answering "that is not a product" is not an outage.
+- **Free-server wake-up:** `.github/workflows/keepalive.yml` is a chain (one run pings `/health` every 4 minutes for about 5h40m, then starts the next run), because GitHub's own cron ran it only about 6 times in 4 days.
+  The web app also pings `/health` every 4 minutes while a tab is visible, and the Check loading card says plainly when the server is waking up.
+- **Local storage is safe to fail:** `frontend/lib/store.ts` validates what it reads, survives corrupt data and blocked or full storage (it keeps the data in memory for the visit), and updates every open tab.
 
 ---
 
@@ -211,21 +294,23 @@ build time. A free service sleeps after 15 minutes without traffic, so `.github/
 ## Tests and checks
 
 ```bash
-cd arthsahayak_backend && pip install -r requirements-test.txt && python -m pytest -q   # 42 tests, no ML stack needed
+cd arthsahayak_backend && pip install -r requirements-test.txt && python -m pytest -q   # 195 tests (3 skip without the ML stack), no ML stack needed
 cd arthsahayak_backend && python scripts/prepare_dataset.py --check
-cd frontend && npm run lint && npm run typecheck && npm run build
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build              # 115 unit tests
+cd frontend && LIVE_API=http://localhost:8000 npm test                                    # also checks the running API against the app's schemas (LIVE_VISION=1 adds one real Gemini read)
 ```
 
-CI (`.github/workflows/ci.yml`) runs the three jobs `backend` and `frontend` on every pull request and every push to `main`.
+CI (`.github/workflows/ci.yml`) runs the jobs `backend` (pytest + dataset check) and `frontend` (lint, typecheck, unit tests, build) on every pull request and every push to `main`.
 
 ## Repository map
 
 ```
 arthsahayak_backend/  the API: FastAPI app, classifier module, slim embedder, red-flag rules, fusion, catalogue, tests
-frontend/             Next.js 16 app: app/ (pages), components/ (Dock, Ambient, cards), lib/ (API client, zod contract, demo data)
-                      public/landing/  the static 3D landing page, with its licences
+frontend/             Next.js 16 app: app/ (check, buy, diary, how), components/ (Dock, Ambient, QrCheck, QrScanner, Wishlist, cards),
+                      lib/ (API client + zod contract, upi, qr, diary, wishlist, store), tests/ (vitest)
+                      public/landing/  the static 3D landing page, with its licences; public/samples/  demo QR codes and a sample product page
 render.yaml           Render blueprint for the API
-tools/                scaffold helper
+tools/                make_sample_qrs.py, make_sample_product.py (regenerate the demo images)
 ```
 
 ## Known limits
@@ -233,7 +318,10 @@ tools/                scaffold helper
 - The dataset is synthetic and templated; real-world wording varies more (see the hard set).
 - Rules are patterns and can miss new wording; the classifier is over-confident on genuine messages. A low score is a signal, never a guarantee.
 - WHOIS can fail or be blocked (cached demo domains still work). Screenshot reading depends on Gemini's free-tier quota; text checks do not.
-- English and Hinglish only. Catalogue prices are approximate. The demo domains `earn-daily.xyz` and `quick-task-pay.top` use cached ages (9 and 4 days).
+- English and Hinglish only (the diary also reads common Hindi words in Devanagari). Catalogue prices are approximate; usual prices are curated or estimated ranges, not live prices, and the wishlist does not track prices.
+- The QR check cannot see who owns a UPI ID and a merchant code can be faked: it is a heuristic. Camera scanning needs a secure page (the live site is); iPhone Safari uses the jsQR fallback.
+- Diary, wishlist and the money-kept tally live in the browser: clearing site data erases them (the diary exports to CSV). Voice typing needs a microphone, a browser that can record, and Gemini reachable (it says "type it instead" otherwise).
+- Gemini's free tier has bad minutes (503, 504, 429): the circuit breaker makes the app fall back quickly, but screenshot reading can answer "type it instead". The demo domains `earn-daily.xyz` and `quick-task-pay.top` use cached ages (9 and 4 days).
 - The saved classifier (`scam_classifier.pkl`) was trained by a teammate on separate labelled data whose provenance still needs to be written up.
 
 ## Credits and licences

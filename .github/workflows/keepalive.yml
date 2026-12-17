@@ -1,18 +1,44 @@
-# Render's free plan puts a service to sleep after 15 minutes without traffic; waking it takes long
-# enough to time out the first request. This pings /health every 10 minutes so it never sleeps.
-# (GitHub's scheduler can run a few minutes late, which is why it is 10 and not 14.)
+# Render's free plan puts a service to sleep after 15 minutes without traffic; waking it takes 20+ seconds,
+# long enough to time out a visitor's first request. GitHub's own cron is not a reliable heartbeat: it ran
+# this job only ~6 times in 4 days (scheduled workflows are throttled under load).
+#
+# So the heartbeat is a chain: one run pings /health every 4 minutes for about 5h40m, then starts the next
+# run itself (workflow_dispatch), so it does not depend on the scheduler. The schedule below is only a safety
+# net that restarts the chain if it ever breaks; `concurrency` keeps at most one run going plus one waiting.
+#
 # Setup, once the API is deployed: GitHub repo > Settings > Secrets and variables > Actions >
 # Variables > New repository variable  API_URL = https://<your-service>.onrender.com  (no trailing slash).
-# Scheduled workflows run from the default branch (main).
+# Start the first run: Actions > keep-alive > Run workflow (or `gh workflow run keep-alive.yml`).
+# Stop it after Demo Day: Actions > keep-alive > "..." > Disable workflow, then cancel the running job.
+# Scheduled and dispatched workflows run from the default branch (main).
 name: keep-alive
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/20 * * * *"
   workflow_dispatch:
+permissions:
+  actions: write   # lets the last step start the next run with the built-in token
+  contents: read
+concurrency:
+  group: keep-alive-chain
+  cancel-in-progress: false
 jobs:
   ping:
     if: ${{ vars.API_URL != '' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      API_URL: ${{ vars.API_URL }}
     steps:
-      - name: Ping /health
-        run: curl -fsS --retry 3 --retry-delay 15 --max-time 90 "${{ vars.API_URL }}/health"
+      - name: Ping /health every 4 minutes for ~5h40m
+        run: |
+          end=$((SECONDS + 20400))
+          while [ "$SECONDS" -lt "$end" ]; do
+            curl -fsS --retry 3 --retry-delay 15 --max-time 90 "$API_URL/health" \
+              && echo " ok at $(date -u +%H:%M:%S)" || echo "ping failed at $(date -u +%H:%M:%S)"
+            sleep 240
+          done
+      - name: Hand over to the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run keep-alive.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}"

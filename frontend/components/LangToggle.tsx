@@ -28,7 +28,7 @@ export default function LangToggle({ value, onChange }: Props) {
   return (
     <div
       role="radiogroup"
-      aria-label="Explanation language"
+      aria-labelledby="lang-caption"
       className="lg-chip inline-flex items-center gap-1 rounded-full p-2"
     >
       {OPTIONS.map((opt) => {
