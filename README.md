@@ -17,8 +17,6 @@
 
 https://github.com/user-attachments/assets/cb253e62-bd24-4521-9473-a4990622563b
 
-<p align="center"><a href="docs/demo-semifinal.mp4"><b>▶ Open the semi-final video</b></a> (MP4, 9.4 MB, plays in any browser)</p>
-
 <details>
 <summary><b>Round 1 demo</b> (the scam checker) <i>(click to expand)</i></summary>
 
