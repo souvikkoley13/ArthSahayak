@@ -8,7 +8,7 @@
 #
 # Setup, once the API is deployed: GitHub repo > Settings > Secrets and variables > Actions >
 # Variables > New repository variable  API_URL = https://<your-service>.onrender.com  (no trailing slash).
-# Start the first run: Actions > keep-alive > Run workflow (or `gh workflow run keep-alive.yml`).
+# Start the first run: Actions > keep-alive > Run workflow (or `gh workflow run keepalive.yml`).
 # Stop it after Demo Day: Actions > keep-alive > "..." > Disable workflow, then cancel the running job.
 # Scheduled and dispatched workflows run from the default branch (main).
 name: keep-alive
@@ -41,4 +41,4 @@ jobs:
       - name: Hand over to the next run
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run keep-alive.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}"
+        run: gh workflow run keepalive.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}"
